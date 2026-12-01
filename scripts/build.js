@@ -137,9 +137,10 @@ const CLINIC = {
     { day: '週日', period: '上午', time: '09:00–12:00', note: '隔週' },
   ],
   // Sunday clinics every other week (隔週), from 2026-10-11 (every 14 days)
-  sundayDates: ['2026-10-11', '2026-10-25', '2026-11-08', '2026-11-22',
-    '2026-12-06', '2026-12-20'],
-  sundayPeriodLabel: '2026 年 10–12 月',
+  sundayDates: ['2026-12-06', '2026-12-20',
+    '2027-01-03', '2027-01-17', '2027-01-31', '2027-02-14', '2027-02-28',
+    '2027-03-14', '2027-03-28'],
+  sundayPeriodLabel: '2026 年 12 月–2027 年 3 月',
 };
 
 const slug = id => id.replace(/^article-/, '');
