@@ -374,6 +374,9 @@
             "desc": "會不會上癮、什麼情況可以減藥,自己停藥的風險。"
           },
           {
+            "post": "chronic-cough-heart"
+          },
+          {
             "post": "bp-medication-timing"
           },
           {
