@@ -270,20 +270,21 @@ function navActiveFor(f) {
 function renderFeaturedBand(featured) {
   if (!featured || !featured.length) return '';
   const f = featured[0];
+  const toPost = !!featuredCanonical(f);
   return `<section class="band">
 <div class="wrap">
 <div class="sec-head">
 <div><div class="kicker">Weekly Reading</div><h2>每周精選閱讀</h2></div>
 <a href="featured.html" class="more">看全部精選 →</a>
 </div>
-<a class="weekly-card" href="featured/${f.slug}.html">
+<a class="weekly-card" href="${featuredHref(f)}">
 <div class="weekly-badge"><span class="wk">本周</span><span class="lbl">精選</span></div>
 <div class="weekly-body">
 <span class="card-tag reading">${escHtml(f.tagLabel || '精選閱讀')}</span>
 <h3 class="weekly-title">${escHtml(f.title)}</h3>
 <p class="weekly-lead">${escHtml(f.lead || '')}</p>
 <div class="weekly-meta"><span>來源 ${escHtml(f.sourceLabel || f.source || '')}</span><span>${escHtml(f.date || '')}</span></div>
-<span class="read-btn">讀重點導讀 →</span>
+<span class="read-btn">${toPost ? '讀全文 →' : '讀重點導讀 →'}</span>
 </div>
 </a>
 </div>
@@ -528,6 +529,51 @@ function relatedBlock(a) {
 ${rel.map(b => `<li><a href="${escAttr(b.slug)}.html">${escHtml(b.title)}</a></li>`).join('\n')}
 </ul></nav>`;
 }
+// E-E-A-T 文章模板(2026-12-03):標題下作者列 + 可見「發布｜最後更新」日期;文末選填三塊
+// 更新日:articles.json 的 dateModified 或 updated(舊欄位),都沒有 = 發布日。只在真的改內容時才填。
+const isoDate = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? String(d) : null;
+function postModified(a) {
+  const pub = isoDate(a.date);
+  const mod = isoDate(a.dateModified) || isoDate(a.updated);
+  if (mod && pub && mod < pub) return pub;
+  return mod || pub;
+}
+function postByline(a) {
+  const pub = isoDate(a.date);
+  const mod = postModified(a);
+  return `<div class="article-byline"><span class="byline-author">撰文:<a href="../about.html" rel="author">呂侑穎醫師</a>｜台安醫院心臟內科主治醫師</span>
+<span class="article-dates">發布 <time datetime="${pub}">${pub}</time>｜最後更新 <time datetime="${mod}">${mod}</time></span></div>`;
+}
+// 文末選填區塊:只在 articles.json 有填才顯示,不自動產生醫療內容
+//   practice: ["門診實務一點", ...]
+//   references: ["純文字或網址", {label, url}, ...]
+//   changelog: [{date:'YYYY-MM-DD', note:'改了什麼'}, ...]
+function postExtras(a) {
+  const out = [];
+  if (Array.isArray(a.practice) && a.practice.length) out.push(`<section class="article-extra article-practice"><h2>門診實務(醫師觀點)</h2><ul>
+${a.practice.map(p => `<li>${autoLink(escHtml(p))}</li>`).join('\n')}
+</ul></section>`);
+  if (Array.isArray(a.references) && a.references.length) out.push(`<section class="article-extra article-references"><h2>參考資料</h2><ol>
+${a.references.map(r => typeof r === 'string' ? `<li>${autoLink(escHtml(r))}</li>` : `<li>${escHtml(r.label || r.url)}${r.url ? ` <a href="${escAttr(r.url)}" target="_blank" rel="noopener">${escHtml(r.url)}</a>` : ''}</li>`).join('\n')}
+</ol></section>`);
+  if (Array.isArray(a.changelog) && a.changelog.length) out.push(`<section class="article-extra article-changelog"><h2>更新紀錄</h2><ul>
+${a.changelog.map(c => `<li><time datetime="${escAttr(c.date || '')}">${escHtml(c.date || '')}</time> ${escHtml(c.note || '')}</li>`).join('\n')}
+</ul></section>`);
+  return out.length ? out.join('\n') + '\n' : '';
+}
+// 承諾檢查(ops/commitments.md):每篇文章都要有發布日,成品頁都要看得到「發布｜最後更新」那一行,否則 build 失敗
+function assertPostDates(articles) {
+  const bad = [];
+  for (const a of articles) {
+    if (!isoDate(a.date)) { bad.push(`${a.slug}: articles.json 缺 date`); continue; }
+    const p = path.join(ROOT, 'posts', a.slug + '.html');
+    const html = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+    if (!/class="article-dates">發布 <time datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time>｜最後更新 <time datetime="\d{4}-\d{2}-\d{2}">/.test(html)) bad.push(`${a.slug}: 頁面缺可見日期列`);
+    if (!html.includes('class="byline-author"')) bad.push(`${a.slug}: 頁面缺作者列`);
+  }
+  if (bad.length) { console.error('  ✗ assertPostDates:\n    ' + bad.join('\n    ')); process.exit(1); }
+  console.log(`  ✓ assertPostDates: ${articles.length} posts 都有作者列+發布/更新日`);
+}
 function renderPost(a) {
   const url = `${BASE_URL}/posts/${a.slug}.html`;
   const ogImg = `${BASE_URL}/img/og/${a.slug}.png`;
@@ -538,7 +584,7 @@ function renderPost(a) {
     headline: a.title, name: a.title, description: desc, url, inLanguage: 'zh-TW', image: ogImg,
     author: { '@type': 'Person', name: '呂侑穎', jobTitle: '心臟內科醫師', url: `${BASE_URL}/about.html`, sameAs: ['https://www.tahsda.org.tw/doctors/doctorcard.php?doctorid=058', 'https://www.threads.com/@aluminum001'] },
     publisher: { '@type': 'Organization', name: '台安醫院心臟內科。呂侑穎醫師。臨床筆記' },
-    dateModified: a.updated || a.date || undefined, mainEntityOfPage: url,
+    dateModified: postModified(a) || undefined, mainEntityOfPage: url,
   };
   if (a.date) jsonld.datePublished = a.date;
 
@@ -581,13 +627,14 @@ ${shellHeader(null, '../')}
 <div class="article-head">
 <span class="card-tag ${a.tagCls}">${escHtml(a.tagLabel)}</span>
 <h1>${escHtml(a.title)}</h1>
+${postByline(a)}
 <div class="article-meta">
 ${metaHtml}
 </div>
 </div>
 <div class="content-card">
 ${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager">\n` : ''}${(a.figures || []).map(f => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" loading="lazy"></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${autoLink(escHtml(a.body))}</div>
-</div>
+${postExtras(a)}</div>
 ${hubsFor(a.slug).map(h => `<div class="hub-banner-wrap">${hubBanner(h, '../')}</div>`).join('\n')}
 ${relatedBlock(a)}
 </div>
@@ -624,14 +671,24 @@ ${notes}
   }).join('\n');
 }
 // 精選導讀若與站內文章/衛教頁同題(同 slug),canonical 指向那一頁,避免兩頁互搶排名
+// featured.json 項目可設 "post": "<slug>",直接指向既有文章(不另產 featured/ 導讀頁、不進 sitemap)
 function featuredCanonical(f) {
+  if (f.post) return `${BASE_URL}/posts/${f.post}.html`;
   if (fs.existsSync(path.join(ROOT, 'posts', f.slug + '.html')) || ARTICLE_SLUGS.has(f.slug)) return `${BASE_URL}/posts/${f.slug}.html`;
   if (fs.existsSync(path.join(ROOT, f.slug + '.html'))) return `${BASE_URL}/${f.slug}.html`;
   return null;
 }
+// 站內連結:有 canonical 的精選直接連到 canonical 頁(相對路徑,prefix 為頁面到根目錄的前綴)
+function featuredHref(f, prefix = '') {
+  const c = featuredCanonical(f);
+  return c ? prefix + c.slice(BASE_URL.length + 1) : `${prefix}featured/${f.slug}.html`;
+}
 function renderFeaturedPost(f) {
-  const url = `${BASE_URL}/featured/${f.slug}.html`;
-  const canon = featuredCanonical(f) || url;
+  const selfUrl = `${BASE_URL}/featured/${f.slug}.html`;
+  const canon = featuredCanonical(f) || selfUrl;
+  // 同題重複頁:og:url / JSON-LD url 一律寫 canonical,並 noindex,follow(GitHub Pages 無法 301)
+  const dup = canon !== selfUrl;
+  const url = canon;
   const desc = toDesc(f.lead || f.body);
   const srcLabel = f.sourceLabel || f.source || '原文';
   const ogImg = f.image ? `${BASE_URL}/${f.image}` : OG_IMAGE;
@@ -655,7 +712,7 @@ function renderFeaturedPost(f) {
 <title>${escHtml(f.title)} — 每周精選閱讀 — 呂侑穎醫師</title>
 <meta name="description" content="${escAttr(desc)}">
 <meta name="author" content="呂侑穎醫師">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${dup ? 'noindex, follow' : 'index, follow'}">
 <link rel="canonical" href="${canon}">
 <meta property="og:title" content="${escAttr(f.title)}">
 <meta property="og:description" content="${escAttr(desc)}">
@@ -710,14 +767,14 @@ ${shellFooter('../')}
 // weekly featured reading — archive list (featured.html)
 // ---------------------------------------------------------------------------
 function renderFeaturedArchive(featured) {
-  const cards = featured.map(f => `<a class="card" href="featured/${f.slug}.html">
+  const cards = featured.map(f => `<a class="card" href="${featuredHref(f)}">
 <div class="card-header">
 <span class="card-tag reading">${escHtml(f.tagLabel || '精選閱讀')}</span>
 <div class="card-title">${escHtml(f.title)}</div>
 <div class="card-subtitle">${escHtml(f.lead || '')}</div>
 <div class="card-meta"><span>來源 ${escHtml(f.sourceLabel || f.source || '')}</span><span>${escHtml(f.date || '')}</span></div>
 </div>
-<div class="card-footer"><span class="read-btn">讀重點導讀 →</span></div>
+<div class="card-footer"><span class="read-btn">${featuredCanonical(f) ? '讀全文 →' : '讀重點導讀 →'}</span></div>
 </a>`).join('\n');
 
   const jsonld = {
@@ -1483,7 +1540,7 @@ function renderSitemap(articles, featured, quizzes) {
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`);
-  for (const f of featured) urls.push(`  <url>
+  for (const f of featured.filter(x => !featuredCanonical(x))) urls.push(`  <url>
     <loc>${BASE_URL}/featured/${f.slug}.html</loc>${lm(f.updated || f.date)}
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1804,8 +1861,9 @@ function main() {
   if (featured.length) {
     write('featured.html', renderFeaturedArchive(featured));
     fs.mkdirSync(path.join(ROOT, 'featured'), { recursive: true });
-    for (const f of featured) write(`featured/${f.slug}.html`, renderFeaturedPost(f));
-    console.log(`  generated featured.html + ${featured.length} featured/`);
+    const fPages = featured.filter(f => !f.post);
+    for (const f of fPages) write(`featured/${f.slug}.html`, renderFeaturedPost(f));
+    console.log(`  generated featured.html + ${fPages.length} featured/ (${featured.length - fPages.length} 筆直接指向文章)`);
   }
 
   const videos = loadVideos();
@@ -1849,7 +1907,8 @@ function main() {
   placeOgImages();
 
   write('sitemap.xml', renderSitemap(articles, featured, quizzes));
-  console.log(`  sitemap.xml: ${BASE_PAGES.length + 2 + articles.length + featured.length} urls`);
+  console.log(`  sitemap.xml: ${(fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length} urls`);
+  assertPostDates(articles);
   console.log('done.');
 }
 
