@@ -26,7 +26,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BC1Z8X6BQT"></script>
@@ -42,8 +44,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <header>
 <div class="wrap nav-row">
 <a href="index.html" class="brand"><span class="mark">台安醫院<span class="dept">心臟內科</span><em>。</em>呂侑穎醫師<em>。</em>臨床筆記</span><span class="sub">Cardiology Notes</span></a>
-<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
-<label for="nav-check" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
+<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">
+<label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 <a href="posts.html">全部</a>
 <a href="trials.html">臨床試驗</a>
@@ -61,6 +63,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </nav>
 </div>
 </header>
+<main id="main">
 
 <div class="hero">
 <h1>長壽專區</h1>
@@ -357,7 +360,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <div class="hub-sec-head"><span class="hub-num">06</span><div><h2>衛教短影音</h2><p>兩分鐘看懂重點,可以直接播放。</p></div></div>
 <div class="video-grid hub-videos">
 <article class="video-card" id="coffee-chocolate-skin">
-<button class="yt-lite" data-yt="zj3xsryKVSg" aria-label="播放影片:愛喝咖啡或愛吃巧克力,皮膚會變黑嗎?"><img src="video/coffee-chocolate-skin.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="zj3xsryKVSg" aria-label="播放影片:愛喝咖啡或愛吃巧克力,皮膚會變黑嗎?"><img src="video/coffee-chocolate-skin.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">愛喝咖啡或愛吃巧克力,皮膚會變黑嗎?</h2>
 <div class="video-meta"><span>2026-11-05</span><span>2:50</span></div>
@@ -371,7 +374,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="coffee-liver">
-<button class="yt-lite" data-yt="mgwmsnLt5VY" aria-label="播放影片:喝咖啡護肝,是真的嗎?"><img src="video/coffee-liver.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="mgwmsnLt5VY" aria-label="播放影片:喝咖啡護肝,是真的嗎?"><img src="video/coffee-liver.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">喝咖啡護肝,是真的嗎?</h2>
 <div class="video-meta"><span>2026-10-03</span><span>1:48</span></div>
@@ -385,7 +388,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="flavonoid-vascular">
-<button class="yt-lite" data-yt="RF770M6NT6k" aria-label="播放影片:喝茶、吃莓果,對血管有幫助嗎?"><img src="video/flavonoid-vascular.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="RF770M6NT6k" aria-label="播放影片:喝茶、吃莓果,對血管有幫助嗎?"><img src="video/flavonoid-vascular.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">喝茶、吃莓果,對血管有幫助嗎?</h2>
 <div class="video-meta"><span>2026-10-06</span><span>1:28</span></div>
@@ -399,7 +402,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="fish-oil-story">
-<button class="yt-lite" data-yt="KcFZAurrV0c" aria-label="播放影片:魚油到底能不能顧心臟?50 多年的研究一次說清楚"><img src="video/fish-oil-story.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KcFZAurrV0c" aria-label="播放影片:魚油到底能不能顧心臟?50 多年的研究一次說清楚"><img src="video/fish-oil-story.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">魚油到底能不能顧心臟?50 多年的研究一次說清楚</h2>
 <div class="video-meta"><span>2026-10-06</span><span>9:45</span></div>
@@ -413,7 +416,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="dha-brain">
-<button class="yt-lite" data-yt="thCo1i10pDI" aria-label="播放影片:每天吃高劑量魚油 DHA,能顧大腦嗎?"><img src="video/dha-brain.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="thCo1i10pDI" aria-label="播放影片:每天吃高劑量魚油 DHA,能顧大腦嗎?"><img src="video/dha-brain.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">每天吃高劑量魚油 DHA,能顧大腦嗎?</h2>
 <div class="video-meta"><span>2026-10-13</span><span>1:31</span></div>
@@ -427,7 +430,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="staree-statin-elderly-2026">
-<button class="yt-lite" data-yt="mdWPaWRICuE" aria-label="播放影片:70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?"><img src="video/staree-statin-elderly-2026.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="mdWPaWRICuE" aria-label="播放影片:70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?"><img src="video/staree-statin-elderly-2026.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?</h2>
 <div class="video-meta"><span>2026-10-10</span><span>2:00</span></div>
@@ -441,7 +444,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="mced-blood-cancer-screening">
-<button class="yt-lite" data-yt="nJYWowuOD9I" aria-label="播放影片:抽一管血,就能篩檢多種癌症?"><img src="video/mced-blood-cancer-screening.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="nJYWowuOD9I" aria-label="播放影片:抽一管血,就能篩檢多種癌症?"><img src="video/mced-blood-cancer-screening.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">抽一管血,就能篩檢多種癌症?</h2>
 <div class="video-meta"><span>2026-10-09</span><span>2:26</span></div>
@@ -464,6 +467,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdrluyy.com%2Flongevity.html" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>
 
+</main>
 <footer>
 <div class="foot-grid">
 <div>
@@ -471,7 +475,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <p>心臟醫學的臨床筆記與實證衛教，整理自 ACC／AHA／ESC 等國際會議與指南。內容依公開醫療資源整理，不構成個別診療建議。</p>
 </div>
 <div class="col">
-<h5>內容</h5>
+<h2>內容</h2>
 <a href="trials.html">臨床試驗</a>
 <a href="guidelines.html">臨床指南</a>
 <a href="meetings.html">會議重點</a>
@@ -484,7 +488,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a href="posts.html">全部文章</a>
 </div>
 <div class="col">
-<h5>衛教</h5>
+<h2>衛教</h2>
 <a href="health.html">衛教專區</a>
 <a href="glp1.html">瘦瘦針專區</a>
 <a href="cholesterol.html">膽固醇專區</a>

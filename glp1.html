@@ -26,7 +26,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BC1Z8X6BQT"></script>
@@ -42,8 +44,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <header>
 <div class="wrap nav-row">
 <a href="index.html" class="brand"><span class="mark">台安醫院<span class="dept">心臟內科</span><em>。</em>呂侑穎醫師<em>。</em>臨床筆記</span><span class="sub">Cardiology Notes</span></a>
-<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
-<label for="nav-check" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
+<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">
+<label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 <a href="posts.html">全部</a>
 <a href="trials.html">臨床試驗</a>
@@ -61,6 +63,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </nav>
 </div>
 </header>
+<main id="main">
 
 <div class="hero">
 <h1>瘦瘦針專區</h1>
@@ -233,7 +236,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <div class="hub-sec-head"><span class="hub-num">03</span><div><h2>衛教短影音</h2><p>兩分鐘看懂重點,可以直接播放。</p></div></div>
 <div class="video-grid hub-videos">
 <article class="video-card" id="kids-glp1-semaglutide">
-<button class="yt-lite" data-yt="EkRW6RYvhJk" aria-label="播放影片:小孩能不能打瘦瘦針?"><img src="video/kids-glp1-semaglutide.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="EkRW6RYvhJk" aria-label="播放影片:小孩能不能打瘦瘦針?"><img src="video/kids-glp1-semaglutide.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">小孩能不能打瘦瘦針?</h2>
 <div class="video-meta"><span>2026-11-17</span><span>2:59</span></div>
@@ -247,7 +250,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-knee-oa">
-<button class="yt-lite" data-yt="WMqqFFvPlD4" aria-label="播放影片:瘦瘦針減重,膝蓋痛會好嗎?"><img src="video/glp1-knee-oa.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="WMqqFFvPlD4" aria-label="播放影片:瘦瘦針減重,膝蓋痛會好嗎?"><img src="video/glp1-knee-oa.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">瘦瘦針減重,膝蓋痛會好嗎?</h2>
 <div class="video-meta"><span>2026-11-11</span><span>1:48</span></div>
@@ -261,7 +264,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="wegovy-to-mounjaro">
-<button class="yt-lite" data-yt="AmbljqRvZpU" aria-label="播放影片:週纖達換猛健樂,要從最低劑量重來嗎?"><img src="video/wegovy-to-mounjaro.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="AmbljqRvZpU" aria-label="播放影片:週纖達換猛健樂,要從最低劑量重來嗎?"><img src="video/wegovy-to-mounjaro.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">週纖達換猛健樂,要從最低劑量重來嗎?</h2>
 <div class="video-meta"><span>2026-11-07</span><span>2:41</span></div>
@@ -275,7 +278,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-pmos">
-<button class="yt-lite" data-yt="X8KhSDqwk10" aria-label="播放影片:瘦瘦針能治多囊性卵巢症候群嗎?"><img src="video/glp1-pmos.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="X8KhSDqwk10" aria-label="播放影片:瘦瘦針能治多囊性卵巢症候群嗎?"><img src="video/glp1-pmos.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">瘦瘦針能治多囊性卵巢症候群嗎?</h2>
 <div class="video-meta"><span>2026-11-02</span><span>2:06</span></div>
@@ -289,7 +292,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="fatty-liver-fibrosis">
-<button class="yt-lite" data-yt="_iGdzHWspUo" aria-label="播放影片:健檢發現脂肪肝,下一步怎麼做?"><img src="video/fatty-liver-fibrosis.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="_iGdzHWspUo" aria-label="播放影片:健檢發現脂肪肝,下一步怎麼做?"><img src="video/fatty-liver-fibrosis.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">健檢發現脂肪肝,下一步怎麼做?</h2>
 <div class="video-meta"><span>2026-11-01</span><span>1:47</span></div>
@@ -303,7 +306,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="creatine-middle-age">
-<button class="yt-lite" data-yt="sg2trtZiZL8" aria-label="播放影片:中年以後吃肌酸,有用嗎?"><img src="video/creatine-middle-age.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="sg2trtZiZL8" aria-label="播放影片:中年以後吃肌酸,有用嗎?"><img src="video/creatine-middle-age.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">中年以後吃肌酸,有用嗎?</h2>
 <div class="video-meta"><span>2026-10-30</span><span>1:47</span></div>
@@ -317,7 +320,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="retatrutide-triumph">
-<button class="yt-lite" data-yt="iKn4wxnBPVI" aria-label="播放影片:三重促效劑 retatrutide:TRIUMPH 試驗的效果與限制"><img src="video/retatrutide-triumph.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="iKn4wxnBPVI" aria-label="播放影片:三重促效劑 retatrutide:TRIUMPH 試驗的效果與限制"><img src="video/retatrutide-triumph.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">三重促效劑 retatrutide:TRIUMPH 試驗的效果與限制</h2>
 <div class="video-meta"><span>2026-10-21</span><span>1:34</span></div>
@@ -331,7 +334,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="orforglipron-achieve">
-<button class="yt-lite" data-yt="8tZHRYTUfC8" aria-label="播放影片:新的禮來口服瘦瘦藥,ACHIEVE 試驗告訴我們什麼?"><img src="video/orforglipron-achieve.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="8tZHRYTUfC8" aria-label="播放影片:新的禮來口服瘦瘦藥,ACHIEVE 試驗告訴我們什麼?"><img src="video/orforglipron-achieve.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">新的禮來口服瘦瘦藥,ACHIEVE 試驗告訴我們什麼?</h2>
 <div class="video-meta"><span>2026-10-20</span><span>2:10</span></div>
@@ -345,7 +348,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="mounjaro-wegovy">
-<button class="yt-lite" data-yt="75S89--sKAg" aria-label="播放影片:猛健樂和週纖達,差在哪?"><img src="video/mounjaro-wegovy.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="75S89--sKAg" aria-label="播放影片:猛健樂和週纖達,差在哪?"><img src="video/mounjaro-wegovy.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">猛健樂和週纖達,差在哪?</h2>
 <div class="video-meta"><span>2026-10-18</span><span>1:58</span></div>
@@ -359,7 +362,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="wegovy-rybelsus">
-<button class="yt-lite" data-yt="J0c1Dv6jX7k" aria-label="播放影片:週纖達和瑞倍適,差在哪?"><img src="video/wegovy-rybelsus.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="J0c1Dv6jX7k" aria-label="播放影片:週纖達和瑞倍適,差在哪?"><img src="video/wegovy-rybelsus.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">週纖達和瑞倍適,差在哪?</h2>
 <div class="video-meta"><span>2026-10-19</span><span>2:04</span></div>
@@ -373,7 +376,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-sleep-apnea">
-<button class="yt-lite" data-yt="Pxpix6kGh5w" aria-label="播放影片:打瘦瘦針,能改善睡眠呼吸中止嗎?"><img src="video/glp1-sleep-apnea.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="Pxpix6kGh5w" aria-label="播放影片:打瘦瘦針,能改善睡眠呼吸中止嗎?"><img src="video/glp1-sleep-apnea.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">打瘦瘦針,能改善睡眠呼吸中止嗎?</h2>
 <div class="video-meta"><span>2026-10-08</span><span>2:06</span></div>
@@ -387,7 +390,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-diet">
-<button class="yt-lite" data-yt="KoX4XHuXgGQ" aria-label="播放影片:打瘦瘦針期間,該怎麼吃?"><img src="video/glp1-diet.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KoX4XHuXgGQ" aria-label="播放影片:打瘦瘦針期間,該怎麼吃?"><img src="video/glp1-diet.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">打瘦瘦針期間,該怎麼吃?</h2>
 <div class="video-meta"><span>2026-10-04</span><span>2:05</span></div>
@@ -480,6 +483,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdrluyy.com%2Fglp1.html" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>
 
+</main>
 <footer>
 <div class="foot-grid">
 <div>
@@ -487,7 +491,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <p>心臟醫學的臨床筆記與實證衛教，整理自 ACC／AHA／ESC 等國際會議與指南。內容依公開醫療資源整理，不構成個別診療建議。</p>
 </div>
 <div class="col">
-<h5>內容</h5>
+<h2>內容</h2>
 <a href="trials.html">臨床試驗</a>
 <a href="guidelines.html">臨床指南</a>
 <a href="meetings.html">會議重點</a>
@@ -500,7 +504,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a href="posts.html">全部文章</a>
 </div>
 <div class="col">
-<h5>衛教</h5>
+<h2>衛教</h2>
 <a href="health.html">衛教專區</a>
 <a href="glp1.html">瘦瘦針專區</a>
 <a href="cholesterol.html">膽固醇專區</a>

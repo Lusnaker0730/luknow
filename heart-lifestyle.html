@@ -33,7 +33,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BC1Z8X6BQT"></script>
@@ -49,8 +51,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <header>
 <div class="wrap nav-row">
 <a href="index.html" class="brand"><span class="mark">台安醫院<span class="dept">心臟內科</span><em>。</em>呂侑穎醫師<em>。</em>臨床筆記</span><span class="sub">Cardiology Notes</span></a>
-<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
-<label for="nav-check" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
+<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">
+<label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 <a href="posts.html">全部</a>
 <a href="trials.html">臨床試驗</a>
@@ -72,7 +74,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <nav class="crumb" aria-label="breadcrumb"><a href="index.html">首頁</a><span class="sep">›</span><a href="health.html">衛教專區</a><span class="sep">›</span><span class="cur">護心從生活開始：CKM 與七個長壽習慣</span></nav>
 
 <div class="hero">
-<img class="topic-illo" src="img/illo/le8.jpg" alt="護心生活型態衛教插畫" width="168" height="168">
+<img class="topic-illo" src="img/illo/le8-336w.webp" alt="護心生活型態衛教插畫" width="168" height="168" decoding="async">
 <h1>護心從生活開始：CKM 與七個長壽習慣</h1>
 <p>心血管疾病其實從「脂肪堆錯地方」開始。用心腎代謝症候群（CKM）的分期，加上長壽村的七個生活習慣，講清楚運動、體重、飲食、血壓、膽固醇怎麼一起護你的心</p>
 <p class="page-updated">最後更新：2026 年 9 月</p>

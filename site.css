@@ -6,10 +6,10 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --paper:#f4f0e8; --paper-2:#ece5d8; --card:#fffdf9;
-  --ink:#14323a; --ink-2:#3c5158; --muted:#7d8a8c;
+  --ink:#14323a; --ink-2:#3c5158; --muted:#5c6668;
   --line:#e3dbcc; --accent:#c43d34; --accent-deep:#9c2f28; --teal:#0f7a82;
-  --serif:"Fraunces","Noto Serif TC",Georgia,serif;
-  --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Fraunces","Noto Serif TC",Georgia,"Noto Serif CJK TC","Songti TC",serif;
+  --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;
   --maxw:1080px; --readw:760px;
   --shadow:0 22px 44px -26px rgba(20,50,58,.4);
 }
@@ -48,7 +48,7 @@ nav.top a.cta:hover{background:var(--accent);color:#fff}
 .hero{max-width:var(--maxw);margin:0 auto;padding:58px 28px 6px;text-align:center;position:relative;z-index:2}
 .hero h1{font-family:var(--serif);font-size:clamp(2rem,4.2vw,2.9rem);font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px;line-height:1.12}
 .hero p{color:var(--ink-2);max-width:36em;margin:0 auto;font-size:1.02rem}
-.hero p.page-updated{color:var(--ink-2);opacity:.6;font-size:.82rem;margin-top:.9em;letter-spacing:.02em}
+.hero p.page-updated{color:var(--ink-2);opacity:.85;font-size:.82rem;margin-top:.9em;letter-spacing:.02em}
 .topic-illo{display:block;width:168px;height:168px;object-fit:contain;margin:0 auto 4px;mix-blend-mode:multiply}
 @media(max-width:520px){.topic-illo{width:132px;height:132px}}
 .card-illo{display:block;width:100%;height:130px;object-fit:contain;padding:14px 14px 0;mix-blend-mode:multiply}
@@ -62,13 +62,13 @@ nav.top a.cta:hover{background:var(--accent);color:#fff}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d9cfba}
 .card-header{padding:24px 24px 14px;flex:1}
 .card-tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:3px 11px;border-radius:999px;margin-bottom:12px}
-.card-tag.guideline,.card-tag.risk{background:#f6ecd9;color:#a9762a}
-.card-tag.trial,.card-tag.exam{background:rgba(15,122,130,.1);color:var(--teal)}
-.card-tag.podcast,.card-tag.prevent{background:rgba(15,122,130,.1);color:var(--teal)}
+.card-tag.guideline,.card-tag.risk{background:#f6ecd9;color:#8c6223}
+.card-tag.trial,.card-tag.exam{background:rgba(15,122,130,.1);color:#0e767d}
+.card-tag.podcast,.card-tag.prevent{background:rgba(15,122,130,.1);color:#0e767d}
 .card-tag.meeting{background:#efe2f3;color:#7a4a8c}
-.card-tag.disease{background:rgba(196,61,52,.1);color:var(--accent)}
+.card-tag.disease{background:rgba(196,61,52,.1);color:#be3b32}
 .card-tag.reading{background:rgba(20,50,58,.08);color:var(--ink)}
-.card-tag.news{background:#fbe6da;color:#c05a2a}
+.card-tag.news{background:#fbe6da;color:#a74e25}
 .card-tag.symptom{background:#eef3ef;color:#4a6b60}
 .card-tag.health,.card-tag.treatment{background:#e3efe7;color:#2f7a53}
 .card-tag.treatment{background:rgba(58,90,156,.1);color:#3a5a9c}
@@ -157,7 +157,7 @@ footer{position:relative;z-index:2;background:var(--paper-2);border-top:1px soli
 .foot-grid .fmark{font-family:var(--serif);font-size:1.3rem;font-weight:600;margin-bottom:10px;color:var(--ink)}
 .foot-grid .fmark em{font-style:normal;color:var(--accent)}
 .foot-grid p{font-size:.85rem;color:var(--ink-2);max-width:28em}
-.foot-grid h5{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:13px;font-weight:700}
+.foot-grid h5,.foot-grid h2{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:13px;font-weight:700}
 .foot-grid .col a{display:block;font-size:.88rem;color:var(--ink-2);padding:5px 0;transition:.2s}
 .foot-grid .col a:hover{color:var(--accent)}
 .foot-bottom{max-width:var(--maxw);margin:0 auto;padding:20px 28px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
@@ -205,7 +205,7 @@ section.band{position:relative;z-index:2;padding:30px 0}
 @media(max-width:760px){.about{grid-template-columns:1fr;padding:36px 28px}}
 .about::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(196,61,52,.3),transparent 65%)}
 .about .lbl{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#d98b84;font-weight:700;margin-bottom:16px}
-.about h3{font-family:var(--serif);font-size:1.8rem;font-weight:500;line-height:1.3;margin-bottom:8px;color:#fff}
+.about h3,.about h2{font-family:var(--serif);font-size:1.8rem;font-weight:500;line-height:1.3;margin-bottom:8px;color:#fff}
 .about p{color:#cfd8d6;font-size:.98rem;position:relative;z-index:2}
 .about .principles{display:flex;flex-direction:column;gap:18px;position:relative;z-index:2}
 .about .principles .pr{display:flex;gap:14px;align-items:flex-start}
@@ -218,10 +218,10 @@ section.band{position:relative;z-index:2;padding:30px 0}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;transition:.25s}
 .tile:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d9cfba}
 .tile .tag{font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;display:inline-block;margin-bottom:14px}
-.tag.prevent{background:rgba(15,122,130,.1);color:var(--teal)}
-.tag.risk{background:#f6ecd9;color:#a9762a}
-.tag.disease{background:rgba(196,61,52,.1);color:var(--accent)}
-.tag.exam{background:rgba(15,122,130,.1);color:var(--teal)}
+.tag.prevent{background:rgba(15,122,130,.1);color:#0e767d}
+.tag.risk{background:#f6ecd9;color:#8c6223}
+.tag.disease{background:rgba(196,61,52,.1);color:#be3b32}
+.tag.exam{background:rgba(15,122,130,.1);color:#0e767d}
 /* 衛教快速測驗 quiz */
 .quiz-intro{max-width:760px;margin:0 auto;padding:0 28px;color:var(--ink-2);font-size:1rem}
 .quiz-wrap{max-width:760px;margin:0 auto;padding:8px 28px 40px}
@@ -259,7 +259,7 @@ section.band{position:relative;z-index:2;padding:30px 0}
 .comments-note{font-size:.85rem;color:var(--ink-2);line-height:1.6;margin-bottom:16px}
 .comments-note strong{color:var(--accent-deep)}
 #cusdis_thread{margin-top:6px}
-.tile h4{font-family:var(--serif);font-size:1.18rem;font-weight:600;color:var(--ink);margin-bottom:7px;letter-spacing:-.01em}
+.tile h4,.tile h3{font-family:var(--serif);font-size:1.18rem;font-weight:600;color:var(--ink);margin-bottom:7px;letter-spacing:-.01em}
 .tile p{font-size:.86rem;color:var(--ink-2);line-height:1.6}
 .tile .go{margin-top:14px;font-size:.82rem;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
 .tile:hover .go{gap:11px}
@@ -299,8 +299,8 @@ section.band{position:relative;z-index:2;padding:30px 0}
 .share-label{font-size:.9rem;color:var(--muted);font-weight:500}
 .share-btn{display:inline-flex;align-items:center;padding:7px 17px;border-radius:999px;font-size:.85rem;font-weight:600;color:#fff;text-decoration:none;transition:opacity .15s,transform .15s}
 .share-btn:hover{opacity:.9;transform:translateY(-1px)}
-.share-btn.line{background:#06C755}
-.share-btn.fb{background:#1877F2}
+.share-btn.line{background:#04873A}
+.share-btn.fb{background:#0D6FED}
 .share-btn.x{background:#111}
 
 /* ---------- featured 導讀: lead figure ---------- */
@@ -398,9 +398,11 @@ section.band{position:relative;z-index:2;padding:30px 0}
 .calc-result .risk-note{font-size:.9rem;color:var(--ink-2);margin-top:14px;line-height:1.8;text-align:left}
 
 /* ---------- 手機漢堡選單（純 CSS，checkbox 技巧） ---------- */
-.nav-check{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.nav-check{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;display:none}
 .nav-burger{display:none}
 @media(max-width:860px){
+  .nav-check{display:block}
+  .nav-check:focus-visible ~ .nav-burger{outline:2px solid var(--accent);outline-offset:2px}
   .nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:40px;margin-left:auto;padding:8px 9px;box-sizing:border-box;cursor:pointer;border-radius:10px}
   .nav-burger:hover{background:rgba(196,61,52,.06)}
   .nav-burger span{display:block;width:100%;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}

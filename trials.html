@@ -27,7 +27,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BC1Z8X6BQT"></script>
@@ -43,8 +45,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <header>
 <div class="wrap nav-row">
 <a href="index.html" class="brand"><span class="mark">台安醫院<span class="dept">心臟內科</span><em>。</em>呂侑穎醫師<em>。</em>臨床筆記</span><span class="sub">Cardiology Notes</span></a>
-<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
-<label for="nav-check" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
+<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">
+<label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 <a href="posts.html">全部</a>
 <a href="trials.html" class="active">臨床試驗</a>
@@ -62,6 +64,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </nav>
 </div>
 </header>
+<main id="main">
 
 <div class="hero">
 <h1>Late-breaker Trials</h1>
@@ -640,6 +643,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </a>
 </div>
 
+</main>
 <footer>
 <div class="foot-grid">
 <div>
@@ -647,7 +651,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <p>心臟醫學的臨床筆記與實證衛教，整理自 ACC／AHA／ESC 等國際會議與指南。內容依公開醫療資源整理，不構成個別診療建議。</p>
 </div>
 <div class="col">
-<h5>內容</h5>
+<h2>內容</h2>
 <a href="trials.html">臨床試驗</a>
 <a href="guidelines.html">臨床指南</a>
 <a href="meetings.html">會議重點</a>
@@ -660,7 +664,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a href="posts.html">全部文章</a>
 </div>
 <div class="col">
-<h5>衛教</h5>
+<h2>衛教</h2>
 <a href="health.html">衛教專區</a>
 <a href="glp1.html">瘦瘦針專區</a>
 <a href="cholesterol.html">膽固醇專區</a>

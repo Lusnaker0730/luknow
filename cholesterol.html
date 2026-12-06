@@ -26,7 +26,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BC1Z8X6BQT"></script>
@@ -42,8 +44,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <header>
 <div class="wrap nav-row">
 <a href="index.html" class="brand"><span class="mark">台安醫院<span class="dept">心臟內科</span><em>。</em>呂侑穎醫師<em>。</em>臨床筆記</span><span class="sub">Cardiology Notes</span></a>
-<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
-<label for="nav-check" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
+<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">
+<label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 <a href="posts.html">全部</a>
 <a href="trials.html">臨床試驗</a>
@@ -61,6 +63,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </nav>
 </div>
 </header>
+<main id="main">
 
 <div class="hero">
 <h1>膽固醇專區</h1>
@@ -312,7 +315,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <div class="hub-sec-head"><span class="hub-num">04</span><div><h2>衛教短影音</h2><p>兩分鐘看懂重點,可以直接播放。</p></div></div>
 <div class="video-grid hub-videos">
 <article class="video-card" id="zeus-full">
-<button class="yt-lite" data-yt="TyozAbD5m0c" aria-label="播放影片:發炎指標降了,心臟病為什麼沒有減少?"><img src="video/zeus-full.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="TyozAbD5m0c" aria-label="播放影片:發炎指標降了,心臟病為什麼沒有減少?"><img src="video/zeus-full.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">發炎指標降了,心臟病為什麼沒有減少?</h2>
 <div class="video-meta"><span>2026-11-09</span><span>2:25</span></div>
@@ -326,7 +329,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="lpa-horizon-full">
-<button class="yt-lite" data-yt="KrS4jmsALaI" aria-label="播放影片:脂蛋白(a) 降了快八成,心臟病為什麼沒有少?"><img src="video/lpa-horizon-full.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KrS4jmsALaI" aria-label="播放影片:脂蛋白(a) 降了快八成,心臟病為什麼沒有少?"><img src="video/lpa-horizon-full.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">脂蛋白(a) 降了快八成,心臟病為什麼沒有少?</h2>
 <div class="video-meta"><span>2026-11-08</span><span>2:59</span></div>
@@ -340,7 +343,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="statin-stop-elderly">
-<button class="yt-lite" data-yt="tpU744q4Dgk" aria-label="播放影片:70 歲以上沒有心血管疾病,史他汀可以停嗎?"><img src="video/statin-stop-elderly.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="tpU744q4Dgk" aria-label="播放影片:70 歲以上沒有心血管疾病,史他汀可以停嗎?"><img src="video/statin-stop-elderly.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">70 歲以上沒有心血管疾病,史他汀可以停嗎?</h2>
 <div class="video-meta"><span>2026-11-08</span><span>2:59</span></div>
@@ -354,7 +357,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="familial-hypercholesterolemia">
-<button class="yt-lite" data-yt="vt46XyHY6Qw" aria-label="播放影片:什麼是家族性高膽固醇血症?什麼人可能是?要怎麼治療?"><img src="video/familial-hypercholesterolemia.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="vt46XyHY6Qw" aria-label="播放影片:什麼是家族性高膽固醇血症?什麼人可能是?要怎麼治療?"><img src="video/familial-hypercholesterolemia.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">什麼是家族性高膽固醇血症?什麼人可能是?要怎麼治療?</h2>
 <div class="video-meta"><span>2026-11-06</span><span>2:52</span></div>
@@ -368,7 +371,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="leqvio-inclisiran">
-<button class="yt-lite" data-yt="L6pUwAg3FX4" aria-label="播放影片:一針 6 到 7 萬的樂脂益,誰適合?誰不適合?"><img src="video/leqvio-inclisiran.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="L6pUwAg3FX4" aria-label="播放影片:一針 6 到 7 萬的樂脂益,誰適合?誰不適合?"><img src="video/leqvio-inclisiran.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">一針 6 到 7 萬的樂脂益,誰適合?誰不適合?</h2>
 <div class="video-meta"><span>2026-11-05</span><span>2:49</span></div>
@@ -382,7 +385,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="flowpromote-plaque-regression">
-<button class="yt-lite" data-yt="dLcG3_s0_3A" aria-label="播放影片:膽固醇降更低,斑塊真的會變小?"><img src="video/flowpromote-plaque-regression.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="dLcG3_s0_3A" aria-label="播放影片:膽固醇降更低,斑塊真的會變小?"><img src="video/flowpromote-plaque-regression.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">膽固醇降更低,斑塊真的會變小?</h2>
 <div class="video-meta"><span>2026-10-31</span><span>1:43</span></div>
@@ -396,7 +399,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="ldl-apheresis">
-<button class="yt-lite" data-yt="dD_TW2wW0_s" aria-label="播放影片:洗血能把膽固醇洗掉嗎?脂蛋白分離術"><img src="video/ldl-apheresis.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="dD_TW2wW0_s" aria-label="播放影片:洗血能把膽固醇洗掉嗎?脂蛋白分離術"><img src="video/ldl-apheresis.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">洗血能把膽固醇洗掉嗎?脂蛋白分離術</h2>
 <div class="video-meta"><span>2026-10-24</span><span>2:41</span></div>
@@ -410,7 +413,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="vesalius">
-<button class="yt-lite" data-yt="oA353BOJJY0" aria-label="播放影片:還沒心肌梗塞,就該積極降膽固醇嗎?VESALIUS-CV 試驗"><img src="video/vesalius.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="oA353BOJJY0" aria-label="播放影片:還沒心肌梗塞,就該積極降膽固醇嗎?VESALIUS-CV 試驗"><img src="video/vesalius.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">還沒心肌梗塞,就該積極降膽固醇嗎?VESALIUS-CV 試驗</h2>
 <div class="video-meta"><span>2026-10-22</span><span>1:41</span></div>
@@ -424,7 +427,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="staree-statin-elderly-2026">
-<button class="yt-lite" data-yt="mdWPaWRICuE" aria-label="播放影片:70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?"><img src="video/staree-statin-elderly-2026.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="mdWPaWRICuE" aria-label="播放影片:70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?"><img src="video/staree-statin-elderly-2026.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?</h2>
 <div class="video-meta"><span>2026-10-10</span><span>2:00</span></div>
@@ -438,7 +441,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="statin-side-effects">
-<button class="yt-lite" data-yt="ObqJvSkbOhU" aria-label="播放影片:吃降膽固醇藥(史他汀),副作用很多?"><img src="video/statin-side-effects.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="ObqJvSkbOhU" aria-label="播放影片:吃降膽固醇藥(史他汀),副作用很多?"><img src="video/statin-side-effects.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">吃降膽固醇藥(史他汀),副作用很多?</h2>
 <div class="video-meta"><span>2026-10-07</span><span>2:00</span></div>
@@ -452,7 +455,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="liver-statin">
-<button class="yt-lite" data-yt="5VcXApn2E60" aria-label="播放影片:肝指數異常,還能吃降膽固醇藥嗎?"><img src="video/liver-statin.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="5VcXApn2E60" aria-label="播放影片:肝指數異常,還能吃降膽固醇藥嗎?"><img src="video/liver-statin.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">肝指數異常,還能吃降膽固醇藥嗎?</h2>
 <div class="video-meta"><span>2026-10-16</span><span>2:05</span></div>
@@ -466,7 +469,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="cac-statin">
-<button class="yt-lite" data-yt="egnMrVLr9qc" aria-label="播放影片:吃了降膽固醇藥,鈣化分數怎麼反而變高?"><img src="video/cac-statin.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="egnMrVLr9qc" aria-label="播放影片:吃了降膽固醇藥,鈣化分數怎麼反而變高?"><img src="video/cac-statin.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">吃了降膽固醇藥,鈣化分數怎麼反而變高?</h2>
 <div class="video-meta"><span>2026-10-13</span><span>1:37</span></div>
@@ -480,7 +483,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="ldl-cumulative-exposure">
-<button class="yt-lite" data-yt="v6VvtDtNB6M" aria-label="播放影片:膽固醇的風險,是累積出來的"><img src="video/ldl-cumulative-exposure.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="v6VvtDtNB6M" aria-label="播放影片:膽固醇的風險,是累積出來的"><img src="video/ldl-cumulative-exposure.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">膽固醇的風險,是累積出來的</h2>
 <div class="video-meta"><span>2026-10-05</span><span>2:02</span></div>
@@ -494,7 +497,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="lipoprotein-a">
-<button class="yt-lite" data-yt="NuIPrM_tmhw" aria-label="播放影片:脂蛋白(a):藏在基因裡的隱形兇手"><img src="video/lipoprotein-a.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="NuIPrM_tmhw" aria-label="播放影片:脂蛋白(a):藏在基因裡的隱形兇手"><img src="video/lipoprotein-a.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">脂蛋白(a):藏在基因裡的隱形兇手</h2>
 <div class="video-meta"><span>2026-10-01</span><span>1:42</span></div>
@@ -508,7 +511,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="fish-oil-story">
-<button class="yt-lite" data-yt="KcFZAurrV0c" aria-label="播放影片:魚油到底能不能顧心臟?50 多年的研究一次說清楚"><img src="video/fish-oil-story.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KcFZAurrV0c" aria-label="播放影片:魚油到底能不能顧心臟?50 多年的研究一次說清楚"><img src="video/fish-oil-story.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">魚油到底能不能顧心臟?50 多年的研究一次說清楚</h2>
 <div class="video-meta"><span>2026-10-06</span><span>9:45</span></div>
@@ -522,7 +525,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="dha-brain">
-<button class="yt-lite" data-yt="thCo1i10pDI" aria-label="播放影片:每天吃高劑量魚油 DHA,能顧大腦嗎?"><img src="video/dha-brain.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="thCo1i10pDI" aria-label="播放影片:每天吃高劑量魚油 DHA,能顧大腦嗎?"><img src="video/dha-brain.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">每天吃高劑量魚油 DHA,能顧大腦嗎?</h2>
 <div class="video-meta"><span>2026-10-13</span><span>1:31</span></div>
@@ -607,6 +610,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdrluyy.com%2Fcholesterol.html" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>
 
+</main>
 <footer>
 <div class="foot-grid">
 <div>
@@ -614,7 +618,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <p>心臟醫學的臨床筆記與實證衛教，整理自 ACC／AHA／ESC 等國際會議與指南。內容依公開醫療資源整理，不構成個別診療建議。</p>
 </div>
 <div class="col">
-<h5>內容</h5>
+<h2>內容</h2>
 <a href="trials.html">臨床試驗</a>
 <a href="guidelines.html">臨床指南</a>
 <a href="meetings.html">會議重點</a>
@@ -627,7 +631,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a href="posts.html">全部文章</a>
 </div>
 <div class="col">
-<h5>衛教</h5>
+<h2>衛教</h2>
 <a href="health.html">衛教專區</a>
 <a href="glp1.html">瘦瘦針專區</a>
 <a href="cholesterol.html">膽固醇專區</a>

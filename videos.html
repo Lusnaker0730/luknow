@@ -26,7 +26,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BC1Z8X6BQT"></script>
@@ -42,8 +44,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <header>
 <div class="wrap nav-row">
 <a href="index.html" class="brand"><span class="mark">台安醫院<span class="dept">心臟內科</span><em>。</em>呂侑穎醫師<em>。</em>臨床筆記</span><span class="sub">Cardiology Notes</span></a>
-<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
-<label for="nav-check" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
+<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">
+<label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 <a href="posts.html">全部</a>
 <a href="trials.html">臨床試驗</a>
@@ -61,6 +63,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </nav>
 </div>
 </header>
+<main id="main">
 
 <div class="hero">
 <h1>衛教短影音</h1>
@@ -70,7 +73,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 
 <div class="video-grid">
 <article class="video-card wide" id="statin-coq10-long">
-<button class="yt-lite" data-yt="l0EsqnMk1tQ" aria-label="播放影片:醫生,吃降膽固醇藥,一定要配 Q10 嗎?(完整版)"><img src="video/statin-coq10-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="l0EsqnMk1tQ" aria-label="播放影片:醫生,吃降膽固醇藥,一定要配 Q10 嗎?(完整版)"><img src="video/statin-coq10-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,吃降膽固醇藥,一定要配 Q10 嗎?(完整版)</h2>
 <div class="video-meta"><span>2026-12-06</span><span>8:15</span></div>
@@ -84,7 +87,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="calorie-restriction-vs-time-restricted-eating-long">
-<button class="yt-lite" data-yt="zSyvydwkKcY" aria-label="播放影片:醫生,我要減肥,是少吃比較有效,還是 168 斷食比較有效?(完整版)"><img src="video/calorie-restriction-vs-time-restricted-eating-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="zSyvydwkKcY" aria-label="播放影片:醫生,我要減肥,是少吃比較有效,還是 168 斷食比較有效?(完整版)"><img src="video/calorie-restriction-vs-time-restricted-eating-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我要減肥,是少吃比較有效,還是 168 斷食比較有效?(完整版)</h2>
 <div class="video-meta"><span>2026-12-05</span><span>6:59</span></div>
@@ -98,7 +101,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="adult-asthma-cat-allergy-long">
-<button class="yt-lite" data-yt="2k9urhp96Gk" aria-label="播放影片:醫生,我四十歲才得氣喘,會是家裡的貓嗎?(完整版)"><img src="video/adult-asthma-cat-allergy-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="2k9urhp96Gk" aria-label="播放影片:醫生,我四十歲才得氣喘,會是家裡的貓嗎?(完整版)"><img src="video/adult-asthma-cat-allergy-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我四十歲才得氣喘,會是家裡的貓嗎?(完整版)</h2>
 <div class="video-meta"><span>2026-12-04</span><span>5:38</span></div>
@@ -112,7 +115,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="heart-diet-mediterranean-dash-long">
-<button class="yt-lite" data-yt="6IpwE3H2Gmc" aria-label="播放影片:醫生,炸排骨淋橄欖油算地中海飲食嗎?(完整版)"><img src="video/heart-diet-mediterranean-dash-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="6IpwE3H2Gmc" aria-label="播放影片:醫生,炸排骨淋橄欖油算地中海飲食嗎?(完整版)"><img src="video/heart-diet-mediterranean-dash-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,炸排骨淋橄欖油算地中海飲食嗎?(完整版)</h2>
 <div class="video-meta"><span>2026-12-03</span><span>5:44</span></div>
@@ -126,7 +129,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="chronic-cough-heart-long">
-<button class="yt-lite" data-yt="Ywsb1WIKvM0" aria-label="播放影片:醫生,我咳嗽咳好久,可能是什麼問題?(完整版)"><img src="video/chronic-cough-heart-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="Ywsb1WIKvM0" aria-label="播放影片:醫生,我咳嗽咳好久,可能是什麼問題?(完整版)"><img src="video/chronic-cough-heart-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我咳嗽咳好久,可能是什麼問題?(完整版)</h2>
 <div class="video-meta"><span>2026-12-02</span><span>6:15</span></div>
@@ -140,7 +143,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="dental-antibiotic-prophylaxis-heart-long">
-<button class="yt-lite" data-yt="_MF5sdzRcmI" aria-label="播放影片:醫生,看牙前要不要先吃抗生素?二尖瓣脫垂、支架、節律器、人工關節(完整版)"><img src="video/dental-antibiotic-prophylaxis-heart-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="_MF5sdzRcmI" aria-label="播放影片:醫生,看牙前要不要先吃抗生素?二尖瓣脫垂、支架、節律器、人工關節(完整版)"><img src="video/dental-antibiotic-prophylaxis-heart-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,看牙前要不要先吃抗生素?二尖瓣脫垂、支架、節律器、人工關節(完整版)</h2>
 <div class="video-meta"><span>2026-12-01</span><span>5:38</span></div>
@@ -154,7 +157,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="ccta-coronary-ct-who-needs-long">
-<button class="yt-lite" data-yt="ITUoYQDV_b8" aria-label="播放影片:醫生,什麼是冠狀動脈電腦斷層?什麼人適合做?鈣化分數差在哪?(完整版)"><img src="video/ccta-coronary-ct-who-needs-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="ITUoYQDV_b8" aria-label="播放影片:醫生,什麼是冠狀動脈電腦斷層?什麼人適合做?鈣化分數差在哪?(完整版)"><img src="video/ccta-coronary-ct-who-needs-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,什麼是冠狀動脈電腦斷層?什麼人適合做?鈣化分數差在哪?(完整版)</h2>
 <div class="video-meta"><span>2026-11-30</span><span>5:15</span></div>
@@ -168,7 +171,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="lower-is-better-health-numbers-long">
-<button class="yt-lite" data-yt="jU08SXRavSc" aria-label="播放影片:醫生,血壓是越低越好嗎?血糖、膽固醇、三酸甘油酯、蛋白尿呢?(完整版)"><img src="video/lower-is-better-health-numbers-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="jU08SXRavSc" aria-label="播放影片:醫生,血壓是越低越好嗎?血糖、膽固醇、三酸甘油酯、蛋白尿呢?(完整版)"><img src="video/lower-is-better-health-numbers-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,血壓是越低越好嗎?血糖、膽固醇、三酸甘油酯、蛋白尿呢?(完整版)</h2>
 <div class="video-meta"><span>2026-11-28</span><span>4:22</span></div>
@@ -182,7 +185,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="fasting-blood-test-cholesterol-long">
-<button class="yt-lite" data-yt="XOkm6Ji3wR4" aria-label="播放影片:醫生,我抽血那天忘了空腹,這樣還能抽嗎?(完整版)"><img src="video/fasting-blood-test-cholesterol-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="XOkm6Ji3wR4" aria-label="播放影片:醫生,我抽血那天忘了空腹,這樣還能抽嗎?(完整版)"><img src="video/fasting-blood-test-cholesterol-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我抽血那天忘了空腹,這樣還能抽嗎?(完整版)</h2>
 <div class="video-meta"><span>2026-11-27</span><span>4:56</span></div>
@@ -196,7 +199,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="hypertension-how-to-lower-long">
-<button class="yt-lite" data-yt="dkGJ_6Qp9nA" aria-label="播放影片:醫生,怎麼知道我有高血壓?要怎麼降下來?(完整版)"><img src="video/hypertension-how-to-lower-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="dkGJ_6Qp9nA" aria-label="播放影片:醫生,怎麼知道我有高血壓?要怎麼降下來?(完整版)"><img src="video/hypertension-how-to-lower-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,怎麼知道我有高血壓?要怎麼降下來?(完整版)</h2>
 <div class="video-meta"><span>2026-11-26</span><span>5:24</span></div>
@@ -210,7 +213,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="daily-steps-long">
-<button class="yt-lite" data-yt="9vbnceeZNUU" aria-label="播放影片:醫生,每天要走幾步才夠?(完整版)"><img src="video/daily-steps-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="9vbnceeZNUU" aria-label="播放影片:醫生,每天要走幾步才夠?(完整版)"><img src="video/daily-steps-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,每天要走幾步才夠?(完整版)</h2>
 <div class="video-meta"><span>2026-11-25</span><span>4:50</span></div>
@@ -224,7 +227,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="hypnotics-addiction-long">
-<button class="yt-lite" data-yt="Ci-_zzewweY" aria-label="播放影片:醫生,安眠藥都一樣嗎?(完整版)"><img src="video/hypnotics-addiction-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="Ci-_zzewweY" aria-label="播放影片:醫生,安眠藥都一樣嗎?(完整版)"><img src="video/hypnotics-addiction-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,安眠藥都一樣嗎?(完整版)</h2>
 <div class="video-meta"><span>2026-11-24</span><span>3:35</span></div>
@@ -238,7 +241,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="snoring-sleep-test-long">
-<button class="yt-lite" data-yt="fnz_XGw2yNk" aria-label="播放影片:醫生,打呼要不要做睡眠檢查?(完整版)"><img src="video/snoring-sleep-test-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="fnz_XGw2yNk" aria-label="播放影片:醫生,打呼要不要做睡眠檢查?(完整版)"><img src="video/snoring-sleep-test-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,打呼要不要做睡眠檢查?(完整版)</h2>
 <div class="video-meta"><span>2026-11-23</span><span>3:29</span></div>
@@ -252,7 +255,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="hs-crp-long">
-<button class="yt-lite" data-yt="e7tBmSobIy0" aria-label="播放影片:醫生,hs-CRP 升高怎麼辦?(完整版)"><img src="video/hs-crp-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="e7tBmSobIy0" aria-label="播放影片:醫生,hs-CRP 升高怎麼辦?(完整版)"><img src="video/hs-crp-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,hs-CRP 升高怎麼辦?(完整版)</h2>
 <div class="video-meta"><span>2026-11-22</span><span>3:07</span></div>
@@ -266,7 +269,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="bp-home-measure-long">
-<button class="yt-lite" data-yt="WQU47QW2r9M" aria-label="播放影片:醫生,血壓要怎麼量?(完整版)"><img src="video/bp-home-measure-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="WQU47QW2r9M" aria-label="播放影片:醫生,血壓要怎麼量?(完整版)"><img src="video/bp-home-measure-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,血壓要怎麼量?(完整版)</h2>
 <div class="video-meta"><span>2026-11-21</span><span>2:29</span></div>
@@ -280,7 +283,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="glp1-alcohol-long">
-<button class="yt-lite" data-yt="jG-g-sbZ4c0" aria-label="播放影片:醫生,我想戒酒,瘦瘦針有用嗎?(完整版)"><img src="video/glp1-alcohol-long.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="jG-g-sbZ4c0" aria-label="播放影片:醫生,我想戒酒,瘦瘦針有用嗎?(完整版)"><img src="video/glp1-alcohol-long.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我想戒酒,瘦瘦針有用嗎?(完整版)</h2>
 <div class="video-meta"><span>2026-11-20</span><span>2:45</span></div>
@@ -294,7 +297,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="twic-2026-11-15">
-<button class="yt-lite" data-yt="K1_1c0lmYXM" aria-label="播放影片:醫師版心臟研究導覽 2026/11/15–21"><img src="video/twic-2026-11-15.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="K1_1c0lmYXM" aria-label="播放影片:醫師版心臟研究導覽 2026/11/15–21"><img src="video/twic-2026-11-15.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫師版心臟研究導覽 2026/11/15–21</h2>
 <div class="video-meta"><span>2026-11-16</span><span>8:20</span></div>
@@ -308,7 +311,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="twic-2026-11-08">
-<button class="yt-lite" data-yt="RFagfuWqkak" aria-label="播放影片:醫師版心臟研究導覽 2026/11/8–14"><img src="video/twic-2026-11-08.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="RFagfuWqkak" aria-label="播放影片:醫師版心臟研究導覽 2026/11/8–14"><img src="video/twic-2026-11-08.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫師版心臟研究導覽 2026/11/8–14</h2>
 <div class="video-meta"><span>2026-11-09</span><span>11:26</span></div>
@@ -322,7 +325,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="twic-2026-11-01">
-<button class="yt-lite" data-yt="VxfkLsAkHBw" aria-label="播放影片:醫師版心臟研究導覽 2026/11/1–7"><img src="video/twic-2026-11-01.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="VxfkLsAkHBw" aria-label="播放影片:醫師版心臟研究導覽 2026/11/1–7"><img src="video/twic-2026-11-01.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫師版心臟研究導覽 2026/11/1–7</h2>
 <div class="video-meta"><span>2026-11-01</span><span>9:37</span></div>
@@ -336,7 +339,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="twic-2026-10-25">
-<button class="yt-lite" data-yt="HkgomX5AU4Y" aria-label="播放影片:醫師版心臟研究導覽 2026/10/25–31"><img src="video/twic-2026-10-25.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="HkgomX5AU4Y" aria-label="播放影片:醫師版心臟研究導覽 2026/10/25–31"><img src="video/twic-2026-10-25.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫師版心臟研究導覽 2026/10/25–31</h2>
 <div class="video-meta"><span>2026-10-26</span><span>11:34</span></div>
@@ -350,7 +353,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="twic-2026-10-18">
-<button class="yt-lite" data-yt="cpDcj-nbhw4" aria-label="播放影片:醫師版每週心臟研究導覽 2026/10/18–24"><img src="video/twic-2026-10-18.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="cpDcj-nbhw4" aria-label="播放影片:醫師版每週心臟研究導覽 2026/10/18–24"><img src="video/twic-2026-10-18.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫師版每週心臟研究導覽 2026/10/18–24</h2>
 <div class="video-meta"><span>2026-10-22</span><span>10:21</span></div>
@@ -364,7 +367,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="fish-oil-story">
-<button class="yt-lite" data-yt="KcFZAurrV0c" aria-label="播放影片:魚油到底能不能顧心臟?50 多年的研究一次說清楚"><img src="video/fish-oil-story.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KcFZAurrV0c" aria-label="播放影片:魚油到底能不能顧心臟?50 多年的研究一次說清楚"><img src="video/fish-oil-story.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">魚油到底能不能顧心臟?50 多年的研究一次說清楚</h2>
 <div class="video-meta"><span>2026-10-06</span><span>9:45</span></div>
@@ -378,7 +381,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card wide" id="cardiac-catheterization">
-<button class="yt-lite" data-yt="DuPJldnihe4" aria-label="播放影片:要做心導管了?從準備到回家,一次看懂(完整版)"><img src="video/cardiac-catheterization.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="DuPJldnihe4" aria-label="播放影片:要做心導管了?從準備到回家,一次看懂(完整版)"><img src="video/cardiac-catheterization.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">要做心導管了?從準備到回家,一次看懂(完整版)</h2>
 <div class="video-meta"><span>2026-10-02</span><span>5:44</span></div>
@@ -392,7 +395,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="statin-coq10">
-<button class="yt-lite" data-yt="r2LJuc6e5Vs" aria-label="播放影片:醫生,吃降膽固醇藥,一定要配 Q10 嗎?"><img src="video/statin-coq10.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="r2LJuc6e5Vs" aria-label="播放影片:醫生,吃降膽固醇藥,一定要配 Q10 嗎?"><img src="video/statin-coq10.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,吃降膽固醇藥,一定要配 Q10 嗎?</h2>
 <div class="video-meta"><span>2026-12-06</span><span>1:35</span></div>
@@ -406,7 +409,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="calorie-restriction-vs-time-restricted-eating">
-<button class="yt-lite" data-yt="aQheMlaWu1U" aria-label="播放影片:醫生,我要減肥,是少吃比較有效,還是 168 斷食比較有效?"><img src="video/calorie-restriction-vs-time-restricted-eating.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="aQheMlaWu1U" aria-label="播放影片:醫生,我要減肥,是少吃比較有效,還是 168 斷食比較有效?"><img src="video/calorie-restriction-vs-time-restricted-eating.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我要減肥,是少吃比較有效,還是 168 斷食比較有效?</h2>
 <div class="video-meta"><span>2026-12-05</span><span>1:31</span></div>
@@ -420,7 +423,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="adult-asthma-cat-allergy">
-<button class="yt-lite" data-yt="m5rBQYAqozM" aria-label="播放影片:醫生,我四十歲才得氣喘,會是家裡的貓害的嗎?"><img src="video/adult-asthma-cat-allergy.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="m5rBQYAqozM" aria-label="播放影片:醫生,我四十歲才得氣喘,會是家裡的貓害的嗎?"><img src="video/adult-asthma-cat-allergy.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我四十歲才得氣喘,會是家裡的貓害的嗎?</h2>
 <div class="video-meta"><span>2026-12-04</span><span>1:34</span></div>
@@ -434,7 +437,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="heart-diet-mediterranean-dash">
-<button class="yt-lite" data-yt="0IY_2r9q3H0" aria-label="播放影片:醫生,炸排骨便當淋橄欖油配紅酒,算地中海飲食嗎?"><img src="video/heart-diet-mediterranean-dash.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="0IY_2r9q3H0" aria-label="播放影片:醫生,炸排骨便當淋橄欖油配紅酒,算地中海飲食嗎?"><img src="video/heart-diet-mediterranean-dash.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,炸排骨便當淋橄欖油配紅酒,算地中海飲食嗎?</h2>
 <div class="video-meta"><span>2026-12-03</span><span>1:30</span></div>
@@ -448,7 +451,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="chronic-cough-heart">
-<button class="yt-lite" data-yt="3Qhsuvo7YoA" aria-label="播放影片:醫生,我咳嗽咳好久,可能是什麼問題?"><img src="video/chronic-cough-heart.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="3Qhsuvo7YoA" aria-label="播放影片:醫生,我咳嗽咳好久,可能是什麼問題?"><img src="video/chronic-cough-heart.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我咳嗽咳好久,可能是什麼問題?</h2>
 <div class="video-meta"><span>2026-12-02</span><span>1:35</span></div>
@@ -462,7 +465,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="dental-antibiotic-prophylaxis-heart">
-<button class="yt-lite" data-yt="npjyg4FtPf8" aria-label="播放影片:醫生說我有二尖瓣膜脫垂,看牙齒需要先吃抗生素嗎?"><img src="video/dental-antibiotic-prophylaxis-heart.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="npjyg4FtPf8" aria-label="播放影片:醫生說我有二尖瓣膜脫垂,看牙齒需要先吃抗生素嗎?"><img src="video/dental-antibiotic-prophylaxis-heart.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生說我有二尖瓣膜脫垂,看牙齒需要先吃抗生素嗎?</h2>
 <div class="video-meta"><span>2026-12-01</span><span>1:35</span></div>
@@ -476,7 +479,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="ccta-coronary-ct-who-needs">
-<button class="yt-lite" data-yt="xBXYxkTkQRA" aria-label="播放影片:醫生,什麼是冠狀動脈電腦斷層?什麼人適合做?"><img src="video/ccta-coronary-ct-who-needs.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="xBXYxkTkQRA" aria-label="播放影片:醫生,什麼是冠狀動脈電腦斷層?什麼人適合做?"><img src="video/ccta-coronary-ct-who-needs.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,什麼是冠狀動脈電腦斷層?什麼人適合做?</h2>
 <div class="video-meta"><span>2026-11-30</span><span>1:37</span></div>
@@ -490,7 +493,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="low-risk-blood-pressure-treatment">
-<button class="yt-lite" data-yt="mBwwhRH3vOg" aria-label="播放影片:醫生,我血壓只是有點高,真的要治療嗎?"><img src="video/low-risk-blood-pressure-treatment.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="mBwwhRH3vOg" aria-label="播放影片:醫生,我血壓只是有點高,真的要治療嗎?"><img src="video/low-risk-blood-pressure-treatment.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我血壓只是有點高,真的要治療嗎?</h2>
 <div class="video-meta"><span>2026-11-29</span><span>1:34</span></div>
@@ -504,7 +507,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="lower-is-better-health-numbers">
-<button class="yt-lite" data-yt="AuGCnQpfsWE" aria-label="播放影片:醫生,血壓越低越好嗎?那血糖、膽固醇呢?"><img src="video/lower-is-better-health-numbers.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="AuGCnQpfsWE" aria-label="播放影片:醫生,血壓越低越好嗎?那血糖、膽固醇呢?"><img src="video/lower-is-better-health-numbers.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,血壓越低越好嗎?那血糖、膽固醇呢?</h2>
 <div class="video-meta"><span>2026-11-28</span><span>1:36</span></div>
@@ -518,7 +521,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="fasting-blood-test-cholesterol">
-<button class="yt-lite" data-yt="QXPWyO8roiY" aria-label="播放影片:醫生,我抽血那天忘了空腹,這樣還能抽嗎?"><img src="video/fasting-blood-test-cholesterol.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="QXPWyO8roiY" aria-label="播放影片:醫生,我抽血那天忘了空腹,這樣還能抽嗎?"><img src="video/fasting-blood-test-cholesterol.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我抽血那天忘了空腹,這樣還能抽嗎?</h2>
 <div class="video-meta"><span>2026-11-27</span><span>1:31</span></div>
@@ -532,7 +535,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="hypertension-how-to-lower">
-<button class="yt-lite" data-yt="eQnVdRenTPU" aria-label="播放影片:醫生,怎麼知道我有高血壓?要怎麼降下來?"><img src="video/hypertension-how-to-lower.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="eQnVdRenTPU" aria-label="播放影片:醫生,怎麼知道我有高血壓?要怎麼降下來?"><img src="video/hypertension-how-to-lower.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,怎麼知道我有高血壓?要怎麼降下來?</h2>
 <div class="video-meta"><span>2026-11-26</span><span>1:33</span></div>
@@ -546,7 +549,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="daily-steps">
-<button class="yt-lite" data-yt="UsBLfillgeI" aria-label="播放影片:醫生,每天要走幾步才夠?"><img src="video/daily-steps.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="UsBLfillgeI" aria-label="播放影片:醫生,每天要走幾步才夠?"><img src="video/daily-steps.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,每天要走幾步才夠?</h2>
 <div class="video-meta"><span>2026-11-25</span><span>1:22</span></div>
@@ -560,7 +563,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="hypnotics-addiction">
-<button class="yt-lite" data-yt="1aIOLQpj240" aria-label="播放影片:醫生,安眠藥都一樣嗎?"><img src="video/hypnotics-addiction.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="1aIOLQpj240" aria-label="播放影片:醫生,安眠藥都一樣嗎?"><img src="video/hypnotics-addiction.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,安眠藥都一樣嗎?</h2>
 <div class="video-meta"><span>2026-11-24</span><span>1:30</span></div>
@@ -574,7 +577,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="snoring-sleep-test">
-<button class="yt-lite" data-yt="1jpzqSHIqoo" aria-label="播放影片:醫生,打呼要不要做睡眠檢查?"><img src="video/snoring-sleep-test.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="1jpzqSHIqoo" aria-label="播放影片:醫生,打呼要不要做睡眠檢查?"><img src="video/snoring-sleep-test.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,打呼要不要做睡眠檢查?</h2>
 <div class="video-meta"><span>2026-11-23</span><span>1:30</span></div>
@@ -588,7 +591,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="hs-crp">
-<button class="yt-lite" data-yt="nA000xEdMQ4" aria-label="播放影片:醫生,hs-CRP 升高怎麼辦?"><img src="video/hs-crp.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="nA000xEdMQ4" aria-label="播放影片:醫生,hs-CRP 升高怎麼辦?"><img src="video/hs-crp.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,hs-CRP 升高怎麼辦?</h2>
 <div class="video-meta"><span>2026-11-22</span><span>1:16</span></div>
@@ -602,7 +605,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="bp-home-measure">
-<button class="yt-lite" data-yt="OVKGkM3L3rQ" aria-label="播放影片:醫生,血壓要怎麼量?量哪一手?什麼時候量?"><img src="video/bp-home-measure.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="OVKGkM3L3rQ" aria-label="播放影片:醫生,血壓要怎麼量?量哪一手?什麼時候量?"><img src="video/bp-home-measure.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,血壓要怎麼量?量哪一手?什麼時候量?</h2>
 <div class="video-meta"><span>2026-11-21</span><span>1:09</span></div>
@@ -616,7 +619,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-alcohol">
-<button class="yt-lite" data-yt="DAKnE5R5Vkw" aria-label="播放影片:醫生,我想戒酒,瘦瘦針有用嗎?"><img src="video/glp1-alcohol.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="DAKnE5R5Vkw" aria-label="播放影片:醫生,我想戒酒,瘦瘦針有用嗎?"><img src="video/glp1-alcohol.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">醫生,我想戒酒,瘦瘦針有用嗎?</h2>
 <div class="video-meta"><span>2026-11-20</span><span>1:01</span></div>
@@ -630,7 +633,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-naion">
-<button class="yt-lite" data-yt="4xhOY2D12F8" aria-label="播放影片:打瘦瘦針會失明嗎?FDA 新警語:NAION"><img src="video/glp1-naion.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="4xhOY2D12F8" aria-label="播放影片:打瘦瘦針會失明嗎?FDA 新警語:NAION"><img src="video/glp1-naion.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">打瘦瘦針會失明嗎?FDA 新警語:NAION</h2>
 <div class="video-meta"><span>2026-11-19</span><span>2:22</span></div>
@@ -644,7 +647,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="tmao-heart">
-<button class="yt-lite" data-yt="fGwTDaoUdpc" aria-label="播放影片:TMAO 是心臟病新兇手?吃蛋、紅肉、魚要擔心嗎?"><img src="video/tmao-heart.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="fGwTDaoUdpc" aria-label="播放影片:TMAO 是心臟病新兇手?吃蛋、紅肉、魚要擔心嗎?"><img src="video/tmao-heart.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">TMAO 是心臟病新兇手?吃蛋、紅肉、魚要擔心嗎?</h2>
 <div class="video-meta"><span>2026-11-19</span><span>2:30</span></div>
@@ -658,7 +661,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="lean-fatty-liver">
-<button class="yt-lite" data-yt="Us_olKx86xc" aria-label="播放影片:不胖也會脂肪肝:瘦子的脂肪肝比較沒關係嗎?"><img src="video/lean-fatty-liver.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="Us_olKx86xc" aria-label="播放影片:不胖也會脂肪肝:瘦子的脂肪肝比較沒關係嗎?"><img src="video/lean-fatty-liver.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">不胖也會脂肪肝:瘦子的脂肪肝比較沒關係嗎?</h2>
 <div class="video-meta"><span>2026-11-18</span><span>2:24</span></div>
@@ -672,7 +675,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="nr-parkinson-nopark">
-<button class="yt-lite" data-yt="W16x5VpSoX0" aria-label="播放影片:抗老保健品 NR 治帕金森氏症有效嗎?"><img src="video/nr-parkinson-nopark.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="W16x5VpSoX0" aria-label="播放影片:抗老保健品 NR 治帕金森氏症有效嗎?"><img src="video/nr-parkinson-nopark.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">抗老保健品 NR 治帕金森氏症有效嗎?</h2>
 <div class="video-meta"><span>2026-11-18</span><span>2:59</span></div>
@@ -686,7 +689,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="kids-glp1-semaglutide">
-<button class="yt-lite" data-yt="EkRW6RYvhJk" aria-label="播放影片:小孩能不能打瘦瘦針?"><img src="video/kids-glp1-semaglutide.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="EkRW6RYvhJk" aria-label="播放影片:小孩能不能打瘦瘦針?"><img src="video/kids-glp1-semaglutide.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">小孩能不能打瘦瘦針?</h2>
 <div class="video-meta"><span>2026-11-17</span><span>2:59</span></div>
@@ -700,7 +703,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="early-onset-crc-obesity">
-<button class="yt-lite" data-yt="1YSMlv9wcg8" aria-label="播放影片:50 歲前得大腸癌的人變多,和肥胖有關嗎?"><img src="video/early-onset-crc-obesity.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="1YSMlv9wcg8" aria-label="播放影片:50 歲前得大腸癌的人變多,和肥胖有關嗎?"><img src="video/early-onset-crc-obesity.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">50 歲前得大腸癌的人變多,和肥胖有關嗎?</h2>
 <div class="video-meta"><span>2026-11-16</span><span>2:51</span></div>
@@ -714,7 +717,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="microplastics-cancer">
-<button class="yt-lite" data-yt="Ky3d4mj47lE" aria-label="播放影片:塑膠微粒、塑化劑會傷身嗎?證據與怎麼避免"><img src="video/microplastics-cancer.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="Ky3d4mj47lE" aria-label="播放影片:塑膠微粒、塑化劑會傷身嗎?證據與怎麼避免"><img src="video/microplastics-cancer.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">塑膠微粒、塑化劑會傷身嗎?證據與怎麼避免</h2>
 <div class="video-meta"><span>2026-11-15</span><span>2:46</span></div>
@@ -728,7 +731,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="bariatric-vs-glp1-lean-mass">
-<button class="yt-lite" data-yt="gqaG2krijrA" aria-label="播放影片:減重手術 vs 瘦瘦針:瘦下來的是油還是肌肉?"><img src="video/bariatric-vs-glp1-lean-mass.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="gqaG2krijrA" aria-label="播放影片:減重手術 vs 瘦瘦針:瘦下來的是油還是肌肉?"><img src="video/bariatric-vs-glp1-lean-mass.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">減重手術 vs 瘦瘦針:瘦下來的是油還是肌肉?</h2>
 <div class="video-meta"><span>2026-11-14</span><span>2:08</span></div>
@@ -742,7 +745,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="hpylori-gastric-cancer">
-<button class="yt-lite" data-yt="CfIUDbhz7s0" aria-label="播放影片:國健署糞便抗原檢測胃幽門螺旋桿菌,我應該做嗎?"><img src="video/hpylori-gastric-cancer.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="CfIUDbhz7s0" aria-label="播放影片:國健署糞便抗原檢測胃幽門螺旋桿菌,我應該做嗎?"><img src="video/hpylori-gastric-cancer.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">國健署糞便抗原檢測胃幽門螺旋桿菌,我應該做嗎?</h2>
 <div class="video-meta"><span>2026-11-14</span><span>2:21</span></div>
@@ -756,7 +759,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="dysautonomia">
-<button class="yt-lite" data-yt="yOMImjIUYvA" aria-label="播放影片:自律神經失調是什麼病?"><img src="video/dysautonomia.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="yOMImjIUYvA" aria-label="播放影片:自律神經失調是什麼病?"><img src="video/dysautonomia.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">自律神經失調是什麼病?</h2>
 <div class="video-meta"><span>2026-11-14</span><span>2:37</span></div>
@@ -770,7 +773,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="zoster-vaccine-dementia">
-<button class="yt-lite" data-yt="qtm2BrQxAtQ" aria-label="播放影片:打皮蛇疫苗可以防失智嗎?"><img src="video/zoster-vaccine-dementia.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="qtm2BrQxAtQ" aria-label="播放影片:打皮蛇疫苗可以防失智嗎?"><img src="video/zoster-vaccine-dementia.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">打皮蛇疫苗可以防失智嗎?</h2>
 <div class="video-meta"><span>2026-11-12</span><span>2:06</span></div>
@@ -784,7 +787,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="hair-loss-minoxidil">
-<button class="yt-lite" data-yt="nM2xpUoEopk" aria-label="播放影片:頭髮一直掉怎麼辦?口服生髮藥可以吃嗎?"><img src="video/hair-loss-minoxidil.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="nM2xpUoEopk" aria-label="播放影片:頭髮一直掉怎麼辦?口服生髮藥可以吃嗎?"><img src="video/hair-loss-minoxidil.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">頭髮一直掉怎麼辦?口服生髮藥可以吃嗎?</h2>
 <div class="video-meta"><span>2026-11-12</span><span>2:43</span></div>
@@ -798,7 +801,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-knee-oa">
-<button class="yt-lite" data-yt="WMqqFFvPlD4" aria-label="播放影片:瘦瘦針減重,膝蓋痛會好嗎?"><img src="video/glp1-knee-oa.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="WMqqFFvPlD4" aria-label="播放影片:瘦瘦針減重,膝蓋痛會好嗎?"><img src="video/glp1-knee-oa.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">瘦瘦針減重,膝蓋痛會好嗎?</h2>
 <div class="video-meta"><span>2026-11-11</span><span>1:48</span></div>
@@ -812,7 +815,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="stroke-warning-signs">
-<button class="yt-lite" data-yt="vvAAxzkKbDk" aria-label="播放影片:中風前兆有哪些?這種「很快就好」的最危險"><img src="video/stroke-warning-signs.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="vvAAxzkKbDk" aria-label="播放影片:中風前兆有哪些?這種「很快就好」的最危險"><img src="video/stroke-warning-signs.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">中風前兆有哪些?這種「很快就好」的最危險</h2>
 <div class="video-meta"><span>2026-11-11</span><span>2:15</span></div>
@@ -826,7 +829,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="psa-high-not-cancer">
-<button class="yt-lite" data-yt="7DOmQqtB3l4" aria-label="播放影片:健檢 PSA 紅字,是攝護腺癌嗎?"><img src="video/psa-high-not-cancer.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="7DOmQqtB3l4" aria-label="播放影片:健檢 PSA 紅字,是攝護腺癌嗎?"><img src="video/psa-high-not-cancer.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">健檢 PSA 紅字,是攝護腺癌嗎?</h2>
 <div class="video-meta"><span>2026-11-10</span><span>2:48</span></div>
@@ -840,7 +843,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="optimal-stroke-bp">
-<button class="yt-lite" data-yt="6y2hKJ2efN8" aria-label="播放影片:中風過的病人,血壓降到 120 以下會更好嗎?"><img src="video/optimal-stroke-bp.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="6y2hKJ2efN8" aria-label="播放影片:中風過的病人,血壓降到 120 以下會更好嗎?"><img src="video/optimal-stroke-bp.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">中風過的病人,血壓降到 120 以下會更好嗎?</h2>
 <div class="video-meta"><span>2026-11-09</span><span>2:30</span></div>
@@ -854,7 +857,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="zeus-full">
-<button class="yt-lite" data-yt="TyozAbD5m0c" aria-label="播放影片:發炎指標降了,心臟病為什麼沒有減少?"><img src="video/zeus-full.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="TyozAbD5m0c" aria-label="播放影片:發炎指標降了,心臟病為什麼沒有減少?"><img src="video/zeus-full.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">發炎指標降了,心臟病為什麼沒有減少?</h2>
 <div class="video-meta"><span>2026-11-09</span><span>2:25</span></div>
@@ -868,7 +871,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="optimal-diabetes-bp">
-<button class="yt-lite" data-yt="m8IBkKEDcsk" aria-label="播放影片:有糖尿病,血壓降到 120 以下會更好嗎?"><img src="video/optimal-diabetes-bp.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="m8IBkKEDcsk" aria-label="播放影片:有糖尿病,血壓降到 120 以下會更好嗎?"><img src="video/optimal-diabetes-bp.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">有糖尿病,血壓降到 120 以下會更好嗎?</h2>
 <div class="video-meta"><span>2026-11-08</span><span>2:48</span></div>
@@ -882,7 +885,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="lpa-horizon-full">
-<button class="yt-lite" data-yt="KrS4jmsALaI" aria-label="播放影片:脂蛋白(a) 降了快八成,心臟病為什麼沒有少?"><img src="video/lpa-horizon-full.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KrS4jmsALaI" aria-label="播放影片:脂蛋白(a) 降了快八成,心臟病為什麼沒有少?"><img src="video/lpa-horizon-full.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">脂蛋白(a) 降了快八成,心臟病為什麼沒有少?</h2>
 <div class="video-meta"><span>2026-11-08</span><span>2:59</span></div>
@@ -896,7 +899,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="statin-stop-elderly">
-<button class="yt-lite" data-yt="tpU744q4Dgk" aria-label="播放影片:70 歲以上沒有心血管疾病,史他汀可以停嗎?"><img src="video/statin-stop-elderly.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="tpU744q4Dgk" aria-label="播放影片:70 歲以上沒有心血管疾病,史他汀可以停嗎?"><img src="video/statin-stop-elderly.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">70 歲以上沒有心血管疾病,史他汀可以停嗎?</h2>
 <div class="video-meta"><span>2026-11-08</span><span>2:59</span></div>
@@ -910,7 +913,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="er-chest-pain">
-<button class="yt-lite" data-yt="Q6ZOMFxH8zY" aria-label="播放影片:胸痛掛急診,為什麼抽兩次血還要等五小時?"><img src="video/er-chest-pain.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="Q6ZOMFxH8zY" aria-label="播放影片:胸痛掛急診,為什麼抽兩次血還要等五小時?"><img src="video/er-chest-pain.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">胸痛掛急診,為什麼抽兩次血還要等五小時?</h2>
 <div class="video-meta"><span>2026-11-07</span><span>2:57</span></div>
@@ -924,7 +927,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="wegovy-to-mounjaro">
-<button class="yt-lite" data-yt="AmbljqRvZpU" aria-label="播放影片:週纖達換猛健樂,要從最低劑量重來嗎?"><img src="video/wegovy-to-mounjaro.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="AmbljqRvZpU" aria-label="播放影片:週纖達換猛健樂,要從最低劑量重來嗎?"><img src="video/wegovy-to-mounjaro.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">週纖達換猛健樂,要從最低劑量重來嗎?</h2>
 <div class="video-meta"><span>2026-11-07</span><span>2:41</span></div>
@@ -938,7 +941,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="familial-hypercholesterolemia">
-<button class="yt-lite" data-yt="vt46XyHY6Qw" aria-label="播放影片:什麼是家族性高膽固醇血症?什麼人可能是?要怎麼治療?"><img src="video/familial-hypercholesterolemia.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="vt46XyHY6Qw" aria-label="播放影片:什麼是家族性高膽固醇血症?什麼人可能是?要怎麼治療?"><img src="video/familial-hypercholesterolemia.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">什麼是家族性高膽固醇血症?什麼人可能是?要怎麼治療?</h2>
 <div class="video-meta"><span>2026-11-06</span><span>2:52</span></div>
@@ -952,7 +955,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="coffee-chocolate-skin">
-<button class="yt-lite" data-yt="zj3xsryKVSg" aria-label="播放影片:愛喝咖啡或愛吃巧克力,皮膚會變黑嗎?"><img src="video/coffee-chocolate-skin.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="zj3xsryKVSg" aria-label="播放影片:愛喝咖啡或愛吃巧克力,皮膚會變黑嗎?"><img src="video/coffee-chocolate-skin.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">愛喝咖啡或愛吃巧克力,皮膚會變黑嗎?</h2>
 <div class="video-meta"><span>2026-11-05</span><span>2:50</span></div>
@@ -966,7 +969,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="leqvio-inclisiran">
-<button class="yt-lite" data-yt="L6pUwAg3FX4" aria-label="播放影片:一針 6 到 7 萬的樂脂益,誰適合?誰不適合?"><img src="video/leqvio-inclisiran.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="L6pUwAg3FX4" aria-label="播放影片:一針 6 到 7 萬的樂脂益,誰適合?誰不適合?"><img src="video/leqvio-inclisiran.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">一針 6 到 7 萬的樂脂益,誰適合?誰不適合?</h2>
 <div class="video-meta"><span>2026-11-05</span><span>2:49</span></div>
@@ -980,7 +983,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="troponin-false-high">
-<button class="yt-lite" data-yt="_TG0YEvY-lM" aria-label="播放影片:健檢驗出心肌旋轉蛋白偏高?先別慌"><img src="video/troponin-false-high.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="_TG0YEvY-lM" aria-label="播放影片:健檢驗出心肌旋轉蛋白偏高?先別慌"><img src="video/troponin-false-high.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">健檢驗出心肌旋轉蛋白偏高?先別慌</h2>
 <div class="video-meta"><span>2026-11-04</span><span>2:18</span></div>
@@ -994,7 +997,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="kidney-stone-diet">
-<button class="yt-lite" data-yt="I4E9GTi9AFw" aria-label="播放影片:腎結石怎麼吃?不用嚴格戒草酸"><img src="video/kidney-stone-diet.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="I4E9GTi9AFw" aria-label="播放影片:腎結石怎麼吃?不用嚴格戒草酸"><img src="video/kidney-stone-diet.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">腎結石怎麼吃?不用嚴格戒草酸</h2>
 <div class="video-meta"><span>2026-11-03</span><span>2:42</span></div>
@@ -1008,7 +1011,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-pmos">
-<button class="yt-lite" data-yt="X8KhSDqwk10" aria-label="播放影片:瘦瘦針能治多囊性卵巢症候群嗎?"><img src="video/glp1-pmos.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="X8KhSDqwk10" aria-label="播放影片:瘦瘦針能治多囊性卵巢症候群嗎?"><img src="video/glp1-pmos.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">瘦瘦針能治多囊性卵巢症候群嗎?</h2>
 <div class="video-meta"><span>2026-11-02</span><span>2:06</span></div>
@@ -1022,7 +1025,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="fatty-liver-fibrosis">
-<button class="yt-lite" data-yt="_iGdzHWspUo" aria-label="播放影片:健檢發現脂肪肝,下一步怎麼做?"><img src="video/fatty-liver-fibrosis.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="_iGdzHWspUo" aria-label="播放影片:健檢發現脂肪肝,下一步怎麼做?"><img src="video/fatty-liver-fibrosis.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">健檢發現脂肪肝,下一步怎麼做?</h2>
 <div class="video-meta"><span>2026-11-01</span><span>1:47</span></div>
@@ -1036,7 +1039,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="flowpromote-plaque-regression">
-<button class="yt-lite" data-yt="dLcG3_s0_3A" aria-label="播放影片:膽固醇降更低,斑塊真的會變小?"><img src="video/flowpromote-plaque-regression.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="dLcG3_s0_3A" aria-label="播放影片:膽固醇降更低,斑塊真的會變小?"><img src="video/flowpromote-plaque-regression.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">膽固醇降更低,斑塊真的會變小?</h2>
 <div class="video-meta"><span>2026-10-31</span><span>1:43</span></div>
@@ -1050,7 +1053,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="high-dose-flu-vaccine">
-<button class="yt-lite" data-yt="9d88Au_grPM" aria-label="播放影片:長輩要打高劑量流感疫苗嗎?"><img src="video/high-dose-flu-vaccine.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="9d88Au_grPM" aria-label="播放影片:長輩要打高劑量流感疫苗嗎?"><img src="video/high-dose-flu-vaccine.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">長輩要打高劑量流感疫苗嗎?</h2>
 <div class="video-meta"><span>2026-10-31</span><span>1:58</span></div>
@@ -1064,7 +1067,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="osteosarcopenia">
-<button class="yt-lite" data-yt="xju0dt1xTjo" aria-label="播放影片:骨鬆加肌少:長輩跌倒骨折的雙重危機"><img src="video/osteosarcopenia.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="xju0dt1xTjo" aria-label="播放影片:骨鬆加肌少:長輩跌倒骨折的雙重危機"><img src="video/osteosarcopenia.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">骨鬆加肌少:長輩跌倒骨折的雙重危機</h2>
 <div class="video-meta"><span>2026-10-30</span><span>2:36</span></div>
@@ -1078,7 +1081,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="creatine-middle-age">
-<button class="yt-lite" data-yt="sg2trtZiZL8" aria-label="播放影片:中年以後吃肌酸,有用嗎?"><img src="video/creatine-middle-age.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="sg2trtZiZL8" aria-label="播放影片:中年以後吃肌酸,有用嗎?"><img src="video/creatine-middle-age.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">中年以後吃肌酸,有用嗎?</h2>
 <div class="video-meta"><span>2026-10-30</span><span>1:47</span></div>
@@ -1092,7 +1095,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="women-resistance-training">
-<button class="yt-lite" data-yt="2Ksxu5y5xWQ" aria-label="播放影片:女生重訓,心臟也受惠?"><img src="video/women-resistance-training.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="2Ksxu5y5xWQ" aria-label="播放影片:女生重訓,心臟也受惠?"><img src="video/women-resistance-training.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">女生重訓,心臟也受惠?</h2>
 <div class="video-meta"><span>2026-10-29</span><span>1:49</span></div>
@@ -1106,7 +1109,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="elderly-bp-guideline-2026">
-<button class="yt-lite" data-yt="9lFZeaC9S_k" aria-label="播放影片:長輩血壓要降到多少?"><img src="video/elderly-bp-guideline-2026.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="9lFZeaC9S_k" aria-label="播放影片:長輩血壓要降到多少?"><img src="video/elderly-bp-guideline-2026.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">長輩血壓要降到多少?</h2>
 <div class="video-meta"><span>2026-10-28</span><span>2:42</span></div>
@@ -1120,7 +1123,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="female-life-stage">
-<button class="yt-lite" data-yt="nQBd0nvijC0" aria-label="播放影片:女性護心要分階段"><img src="video/female-life-stage.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="nQBd0nvijC0" aria-label="播放影片:女性護心要分階段"><img src="video/female-life-stage.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">女性護心要分階段</h2>
 <div class="video-meta"><span>2026-10-27</span><span>2:34</span></div>
@@ -1134,7 +1137,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="vitamin-k2-d3-cac">
-<button class="yt-lite" data-yt="1MibO_gvX4I" aria-label="播放影片:維他命 K2 加 D3 能讓血管鈣化長慢嗎?"><img src="video/vitamin-k2-d3-cac.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="1MibO_gvX4I" aria-label="播放影片:維他命 K2 加 D3 能讓血管鈣化長慢嗎?"><img src="video/vitamin-k2-d3-cac.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">維他命 K2 加 D3 能讓血管鈣化長慢嗎?</h2>
 <div class="video-meta"><span>2026-10-27</span><span>3:16</span></div>
@@ -1148,7 +1151,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="iron-supplement">
-<button class="yt-lite" data-yt="1mLHGB_3CSM" aria-label="播放影片:缺鐵怎麼補才對?"><img src="video/iron-supplement.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="1mLHGB_3CSM" aria-label="播放影片:缺鐵怎麼補才對?"><img src="video/iron-supplement.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">缺鐵怎麼補才對?</h2>
 <div class="video-meta"><span>2026-10-26</span><span>2:52</span></div>
@@ -1162,7 +1165,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="mvp">
-<button class="yt-lite" data-yt="NprPEC6XcV4" aria-label="播放影片:二尖瓣脫垂是什麼?要注意什麼?"><img src="video/mvp.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="NprPEC6XcV4" aria-label="播放影片:二尖瓣脫垂是什麼?要注意什麼?"><img src="video/mvp.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">二尖瓣脫垂是什麼?要注意什麼?</h2>
 <div class="video-meta"><span>2026-10-25</span><span>2:47</span></div>
@@ -1176,7 +1179,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="ldl-apheresis">
-<button class="yt-lite" data-yt="dD_TW2wW0_s" aria-label="播放影片:洗血能把膽固醇洗掉嗎?脂蛋白分離術"><img src="video/ldl-apheresis.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="dD_TW2wW0_s" aria-label="播放影片:洗血能把膽固醇洗掉嗎?脂蛋白分離術"><img src="video/ldl-apheresis.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">洗血能把膽固醇洗掉嗎?脂蛋白分離術</h2>
 <div class="video-meta"><span>2026-10-24</span><span>2:41</span></div>
@@ -1190,7 +1193,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="vaccines-together">
-<button class="yt-lite" data-yt="deFCCPUdjwE" aria-label="播放影片:流感、肺炎鏈球菌、新冠疫苗可以一起打嗎?"><img src="video/vaccines-together.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="deFCCPUdjwE" aria-label="播放影片:流感、肺炎鏈球菌、新冠疫苗可以一起打嗎?"><img src="video/vaccines-together.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">流感、肺炎鏈球菌、新冠疫苗可以一起打嗎?</h2>
 <div class="video-meta"><span>2026-10-23</span><span>2:00</span></div>
@@ -1204,7 +1207,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="vesalius">
-<button class="yt-lite" data-yt="oA353BOJJY0" aria-label="播放影片:還沒心肌梗塞,就該積極降膽固醇嗎?VESALIUS-CV 試驗"><img src="video/vesalius.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="oA353BOJJY0" aria-label="播放影片:還沒心肌梗塞,就該積極降膽固醇嗎?VESALIUS-CV 試驗"><img src="video/vesalius.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">還沒心肌梗塞,就該積極降膽固醇嗎?VESALIUS-CV 試驗</h2>
 <div class="video-meta"><span>2026-10-22</span><span>1:41</span></div>
@@ -1218,7 +1221,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="womens-kidney">
-<button class="yt-lite" data-yt="R1VfI8hC3No" aria-label="播放影片:肌酸酐正常,腎臟就沒事?女性看腎功能要注意的事"><img src="video/womens-kidney.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="R1VfI8hC3No" aria-label="播放影片:肌酸酐正常,腎臟就沒事?女性看腎功能要注意的事"><img src="video/womens-kidney.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">肌酸酐正常,腎臟就沒事?女性看腎功能要注意的事</h2>
 <div class="video-meta"><span>2026-10-21</span><span>2:00</span></div>
@@ -1232,7 +1235,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="retatrutide-triumph">
-<button class="yt-lite" data-yt="iKn4wxnBPVI" aria-label="播放影片:三重促效劑 retatrutide:TRIUMPH 試驗的效果與限制"><img src="video/retatrutide-triumph.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="iKn4wxnBPVI" aria-label="播放影片:三重促效劑 retatrutide:TRIUMPH 試驗的效果與限制"><img src="video/retatrutide-triumph.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">三重促效劑 retatrutide:TRIUMPH 試驗的效果與限制</h2>
 <div class="video-meta"><span>2026-10-21</span><span>1:34</span></div>
@@ -1246,7 +1249,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="orforglipron-achieve">
-<button class="yt-lite" data-yt="8tZHRYTUfC8" aria-label="播放影片:新的禮來口服瘦瘦藥,ACHIEVE 試驗告訴我們什麼?"><img src="video/orforglipron-achieve.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="8tZHRYTUfC8" aria-label="播放影片:新的禮來口服瘦瘦藥,ACHIEVE 試驗告訴我們什麼?"><img src="video/orforglipron-achieve.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">新的禮來口服瘦瘦藥,ACHIEVE 試驗告訴我們什麼?</h2>
 <div class="video-meta"><span>2026-10-20</span><span>2:10</span></div>
@@ -1260,7 +1263,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="wegovy-rybelsus">
-<button class="yt-lite" data-yt="J0c1Dv6jX7k" aria-label="播放影片:週纖達和瑞倍適,差在哪?"><img src="video/wegovy-rybelsus.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="J0c1Dv6jX7k" aria-label="播放影片:週纖達和瑞倍適,差在哪?"><img src="video/wegovy-rybelsus.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">週纖達和瑞倍適,差在哪?</h2>
 <div class="video-meta"><span>2026-10-19</span><span>2:04</span></div>
@@ -1274,7 +1277,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="mounjaro-wegovy">
-<button class="yt-lite" data-yt="75S89--sKAg" aria-label="播放影片:猛健樂和週纖達,差在哪?"><img src="video/mounjaro-wegovy.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="75S89--sKAg" aria-label="播放影片:猛健樂和週纖達,差在哪?"><img src="video/mounjaro-wegovy.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">猛健樂和週纖達,差在哪?</h2>
 <div class="video-meta"><span>2026-10-18</span><span>1:58</span></div>
@@ -1288,7 +1291,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="apple-watch-af">
-<button class="yt-lite" data-yt="BRtSbGRyeA8" aria-label="播放影片:Apple Watch 說我有心房顫動,怎麼辦?"><img src="video/apple-watch-af.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="BRtSbGRyeA8" aria-label="播放影片:Apple Watch 說我有心房顫動,怎麼辦?"><img src="video/apple-watch-af.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">Apple Watch 說我有心房顫動,怎麼辦?</h2>
 <div class="video-meta"><span>2026-10-17</span><span>1:57</span></div>
@@ -1302,7 +1305,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="vvs">
-<button class="yt-lite" data-yt="P-5Z-LJzjb4" aria-label="播放影片:暈倒了,醫生說心臟沒問題,怎麼預防下一次?"><img src="video/vvs.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="P-5Z-LJzjb4" aria-label="播放影片:暈倒了,醫生說心臟沒問題,怎麼預防下一次?"><img src="video/vvs.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">暈倒了,醫生說心臟沒問題,怎麼預防下一次?</h2>
 <div class="video-meta"><span>2026-10-17</span><span>2:50</span></div>
@@ -1316,7 +1319,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="liver-statin">
-<button class="yt-lite" data-yt="5VcXApn2E60" aria-label="播放影片:肝指數異常,還能吃降膽固醇藥嗎?"><img src="video/liver-statin.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="5VcXApn2E60" aria-label="播放影片:肝指數異常,還能吃降膽固醇藥嗎?"><img src="video/liver-statin.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">肝指數異常,還能吃降膽固醇藥嗎?</h2>
 <div class="video-meta"><span>2026-10-16</span><span>2:05</span></div>
@@ -1330,7 +1333,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="cgm">
-<button class="yt-lite" data-yt="y3bOYqfJzKU" aria-label="播放影片:沒打胰島素,使用連續血糖監測會有幫助嗎?"><img src="video/cgm.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="y3bOYqfJzKU" aria-label="播放影片:沒打胰島素,使用連續血糖監測會有幫助嗎?"><img src="video/cgm.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">沒打胰島素,使用連續血糖監測會有幫助嗎?</h2>
 <div class="video-meta"><span>2026-10-16</span><span>2:02</span></div>
@@ -1344,7 +1347,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="pvc">
-<button class="yt-lite" data-yt="p8FxbQ17NmA" aria-label="播放影片:心臟會漏拍怎麼辦?有危險嗎?"><img src="video/pvc.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="p8FxbQ17NmA" aria-label="播放影片:心臟會漏拍怎麼辦?有危險嗎?"><img src="video/pvc.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">心臟會漏拍怎麼辦?有危險嗎?</h2>
 <div class="video-meta"><span>2026-10-15</span><span>2:08</span></div>
@@ -1358,7 +1361,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="iron-hba1c">
-<button class="yt-lite" data-yt="KEqOkGMYoCc" aria-label="播放影片:缺鐵會讓糖化血色素假性偏高嗎?"><img src="video/iron-hba1c.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KEqOkGMYoCc" aria-label="播放影片:缺鐵會讓糖化血色素假性偏高嗎?"><img src="video/iron-hba1c.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">缺鐵會讓糖化血色素假性偏高嗎?</h2>
 <div class="video-meta"><span>2026-10-15</span><span>1:56</span></div>
@@ -1372,7 +1375,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="dm-remission">
-<button class="yt-lite" data-yt="ZIZqQEo0og8" aria-label="播放影片:年輕就得糖尿病,還可逆嗎?"><img src="video/dm-remission.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="ZIZqQEo0og8" aria-label="播放影片:年輕就得糖尿病,還可逆嗎?"><img src="video/dm-remission.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">年輕就得糖尿病,還可逆嗎?</h2>
 <div class="video-meta"><span>2026-10-14</span><span>1:35</span></div>
@@ -1386,7 +1389,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="pregnancy-bp">
-<button class="yt-lite" data-yt="3Q6Tv99qy9I" aria-label="播放影片:懷孕時血壓高,生完就沒事了嗎?"><img src="video/pregnancy-bp.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="3Q6Tv99qy9I" aria-label="播放影片:懷孕時血壓高,生完就沒事了嗎?"><img src="video/pregnancy-bp.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">懷孕時血壓高,生完就沒事了嗎?</h2>
 <div class="video-meta"><span>2026-10-14</span><span>2:12</span></div>
@@ -1400,7 +1403,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="cac-statin">
-<button class="yt-lite" data-yt="egnMrVLr9qc" aria-label="播放影片:吃了降膽固醇藥,鈣化分數怎麼反而變高?"><img src="video/cac-statin.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="egnMrVLr9qc" aria-label="播放影片:吃了降膽固醇藥,鈣化分數怎麼反而變高?"><img src="video/cac-statin.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">吃了降膽固醇藥,鈣化分數怎麼反而變高?</h2>
 <div class="video-meta"><span>2026-10-13</span><span>1:37</span></div>
@@ -1414,7 +1417,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="dha-brain">
-<button class="yt-lite" data-yt="thCo1i10pDI" aria-label="播放影片:每天吃高劑量魚油 DHA,能顧大腦嗎?"><img src="video/dha-brain.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="thCo1i10pDI" aria-label="播放影片:每天吃高劑量魚油 DHA,能顧大腦嗎?"><img src="video/dha-brain.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">每天吃高劑量魚油 DHA,能顧大腦嗎?</h2>
 <div class="video-meta"><span>2026-10-13</span><span>1:31</span></div>
@@ -1428,7 +1431,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="coffee-arrhythmia">
-<button class="yt-lite" data-yt="OIBfpzdGcjU" aria-label="播放影片:有心律不整,還能喝咖啡嗎?"><img src="video/coffee-arrhythmia.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="OIBfpzdGcjU" aria-label="播放影片:有心律不整,還能喝咖啡嗎?"><img src="video/coffee-arrhythmia.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">有心律不整,還能喝咖啡嗎?</h2>
 <div class="video-meta"><span>2026-10-13</span><span>1:57</span></div>
@@ -1442,7 +1445,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="stent-types">
-<button class="yt-lite" data-yt="26HQnxBFIqA" aria-label="播放影片:心臟支架有哪幾種?差在哪裡?"><img src="video/stent-types.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="26HQnxBFIqA" aria-label="播放影片:心臟支架有哪幾種?差在哪裡?"><img src="video/stent-types.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">心臟支架有哪幾種?差在哪裡?</h2>
 <div class="video-meta"><span>2026-10-12</span><span>2:28</span></div>
@@ -1456,7 +1459,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="urine-albumin-heart">
-<button class="yt-lite" data-yt="IE52PI8bOn8" aria-label="播放影片:健檢尿蛋白陰性,腎臟就沒問題嗎?"><img src="video/urine-albumin-heart.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="IE52PI8bOn8" aria-label="播放影片:健檢尿蛋白陰性,腎臟就沒問題嗎?"><img src="video/urine-albumin-heart.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">健檢尿蛋白陰性,腎臟就沒問題嗎?</h2>
 <div class="video-meta"><span>2026-10-11</span><span>1:44</span></div>
@@ -1470,7 +1473,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="staree-statin-elderly-2026">
-<button class="yt-lite" data-yt="mdWPaWRICuE" aria-label="播放影片:70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?"><img src="video/staree-statin-elderly-2026.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="mdWPaWRICuE" aria-label="播放影片:70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?"><img src="video/staree-statin-elderly-2026.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">70 歲以上,沒有心臟病,還要開始吃降膽固醇藥嗎?</h2>
 <div class="video-meta"><span>2026-10-10</span><span>2:00</span></div>
@@ -1484,7 +1487,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="mced-blood-cancer-screening">
-<button class="yt-lite" data-yt="nJYWowuOD9I" aria-label="播放影片:抽一管血,就能篩檢多種癌症?"><img src="video/mced-blood-cancer-screening.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="nJYWowuOD9I" aria-label="播放影片:抽一管血,就能篩檢多種癌症?"><img src="video/mced-blood-cancer-screening.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">抽一管血,就能篩檢多種癌症?</h2>
 <div class="video-meta"><span>2026-10-09</span><span>2:26</span></div>
@@ -1498,7 +1501,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-sleep-apnea">
-<button class="yt-lite" data-yt="Pxpix6kGh5w" aria-label="播放影片:打瘦瘦針,能改善睡眠呼吸中止嗎?"><img src="video/glp1-sleep-apnea.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="Pxpix6kGh5w" aria-label="播放影片:打瘦瘦針,能改善睡眠呼吸中止嗎?"><img src="video/glp1-sleep-apnea.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">打瘦瘦針,能改善睡眠呼吸中止嗎?</h2>
 <div class="video-meta"><span>2026-10-08</span><span>2:06</span></div>
@@ -1512,7 +1515,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="statin-side-effects">
-<button class="yt-lite" data-yt="ObqJvSkbOhU" aria-label="播放影片:吃降膽固醇藥(史他汀),副作用很多?"><img src="video/statin-side-effects.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="ObqJvSkbOhU" aria-label="播放影片:吃降膽固醇藥(史他汀),副作用很多?"><img src="video/statin-side-effects.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">吃降膽固醇藥(史他汀),副作用很多?</h2>
 <div class="video-meta"><span>2026-10-07</span><span>2:00</span></div>
@@ -1526,7 +1529,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="testosterone-heart">
-<button class="yt-lite" data-yt="-3VRGAmf47E" aria-label="播放影片:男性更年期,補睪固酮,心臟安全嗎?"><img src="video/testosterone-heart.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="-3VRGAmf47E" aria-label="播放影片:男性更年期,補睪固酮,心臟安全嗎?"><img src="video/testosterone-heart.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">男性更年期,補睪固酮,心臟安全嗎?</h2>
 <div class="video-meta"><span>2026-10-07</span><span>1:56</span></div>
@@ -1540,7 +1543,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="flavonoid-vascular">
-<button class="yt-lite" data-yt="RF770M6NT6k" aria-label="播放影片:喝茶、吃莓果,對血管有幫助嗎?"><img src="video/flavonoid-vascular.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="RF770M6NT6k" aria-label="播放影片:喝茶、吃莓果,對血管有幫助嗎?"><img src="video/flavonoid-vascular.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">喝茶、吃莓果,對血管有幫助嗎?</h2>
 <div class="video-meta"><span>2026-10-06</span><span>1:28</span></div>
@@ -1554,7 +1557,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="react-silent-atherosclerosis">
-<button class="yt-lite" data-yt="pYH3h2oaMjs" aria-label="播放影片:2 分鐘看懂最新研究:超過一半成人血管已有斑塊(REACT)"><img src="video/react-silent-atherosclerosis.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="pYH3h2oaMjs" aria-label="播放影片:2 分鐘看懂最新研究:超過一半成人血管已有斑塊(REACT)"><img src="video/react-silent-atherosclerosis.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">2 分鐘看懂最新研究:超過一半成人血管已有斑塊(REACT)</h2>
 <div class="video-meta"><span>2026-10-05</span><span>2:15</span></div>
@@ -1568,7 +1571,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="ldl-cumulative-exposure">
-<button class="yt-lite" data-yt="v6VvtDtNB6M" aria-label="播放影片:膽固醇的風險,是累積出來的"><img src="video/ldl-cumulative-exposure.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="v6VvtDtNB6M" aria-label="播放影片:膽固醇的風險,是累積出來的"><img src="video/ldl-cumulative-exposure.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">膽固醇的風險,是累積出來的</h2>
 <div class="video-meta"><span>2026-10-05</span><span>2:02</span></div>
@@ -1582,7 +1585,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="glp1-diet">
-<button class="yt-lite" data-yt="KoX4XHuXgGQ" aria-label="播放影片:打瘦瘦針期間,該怎麼吃?"><img src="video/glp1-diet.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="KoX4XHuXgGQ" aria-label="播放影片:打瘦瘦針期間,該怎麼吃?"><img src="video/glp1-diet.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">打瘦瘦針期間,該怎麼吃?</h2>
 <div class="video-meta"><span>2026-10-04</span><span>2:05</span></div>
@@ -1596,7 +1599,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="coffee-liver">
-<button class="yt-lite" data-yt="mgwmsnLt5VY" aria-label="播放影片:喝咖啡護肝,是真的嗎?"><img src="video/coffee-liver.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="mgwmsnLt5VY" aria-label="播放影片:喝咖啡護肝,是真的嗎?"><img src="video/coffee-liver.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">喝咖啡護肝,是真的嗎?</h2>
 <div class="video-meta"><span>2026-10-03</span><span>1:48</span></div>
@@ -1610,7 +1613,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="pad-early-detection">
-<button class="yt-lite" data-yt="EBQJbYHrykA" aria-label="播放影片:走路腿痠、休息就好?周邊動脈疾病"><img src="video/pad-early-detection.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="EBQJbYHrykA" aria-label="播放影片:走路腿痠、休息就好?周邊動脈疾病"><img src="video/pad-early-detection.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">走路腿痠、休息就好?周邊動脈疾病</h2>
 <div class="video-meta"><span>2026-10-03</span><span>2:00</span></div>
@@ -1624,7 +1627,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="bp-deprescribing-frail-elderly">
-<button class="yt-lite" data-yt="NdSPPs2fRX0" aria-label="播放影片:長輩血壓偏低,降血壓藥可以減嗎?"><img src="video/bp-deprescribing-frail-elderly.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="NdSPPs2fRX0" aria-label="播放影片:長輩血壓偏低,降血壓藥可以減嗎?"><img src="video/bp-deprescribing-frail-elderly.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">長輩血壓偏低,降血壓藥可以減嗎?</h2>
 <div class="video-meta"><span>2026-10-02</span><span>1:56</span></div>
@@ -1638,7 +1641,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="coronary-calcium">
-<button class="yt-lite" data-yt="X7WPKdSAmlE" aria-label="播放影片:健檢報告寫「冠狀動脈鈣化」怎麼辦?"><img src="video/coronary-calcium.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="X7WPKdSAmlE" aria-label="播放影片:健檢報告寫「冠狀動脈鈣化」怎麼辦?"><img src="video/coronary-calcium.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">健檢報告寫「冠狀動脈鈣化」怎麼辦?</h2>
 <div class="video-meta"><span>2026-10-02</span><span>2:14</span></div>
@@ -1652,7 +1655,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="heart-attack-warning-signs">
-<button class="yt-lite" data-yt="DqWsGc07FbQ" aria-label="播放影片:心臟病發作的警訊:懷疑就打 119"><img src="video/heart-attack-warning-signs.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="DqWsGc07FbQ" aria-label="播放影片:心臟病發作的警訊:懷疑就打 119"><img src="video/heart-attack-warning-signs.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">心臟病發作的警訊:懷疑就打 119</h2>
 <div class="video-meta"><span>2026-10-01</span><span>1:37</span></div>
@@ -1666,7 +1669,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </article>
 <article class="video-card" id="lipoprotein-a">
-<button class="yt-lite" data-yt="NuIPrM_tmhw" aria-label="播放影片:脂蛋白(a):藏在基因裡的隱形兇手"><img src="video/lipoprotein-a.jpg" alt="" width="540" height="960" loading="lazy"><span class="yt-play"></span></button>
+<button class="yt-lite" data-yt="NuIPrM_tmhw" aria-label="播放影片:脂蛋白(a):藏在基因裡的隱形兇手"><img src="video/lipoprotein-a.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="yt-play"></span></button>
 <div class="video-body">
 <h2 class="video-title">脂蛋白(a):藏在基因裡的隱形兇手</h2>
 <div class="video-meta"><span>2026-10-01</span><span>1:42</span></div>
@@ -1681,6 +1684,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </article>
 </div>
 
+</main>
 <footer>
 <div class="foot-grid">
 <div>
@@ -1688,7 +1692,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <p>心臟醫學的臨床筆記與實證衛教，整理自 ACC／AHA／ESC 等國際會議與指南。內容依公開醫療資源整理，不構成個別診療建議。</p>
 </div>
 <div class="col">
-<h5>內容</h5>
+<h2>內容</h2>
 <a href="trials.html">臨床試驗</a>
 <a href="guidelines.html">臨床指南</a>
 <a href="meetings.html">會議重點</a>
@@ -1701,7 +1705,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a href="posts.html">全部文章</a>
 </div>
 <div class="col">
-<h5>衛教</h5>
+<h2>衛教</h2>
 <a href="health.html">衛教專區</a>
 <a href="glp1.html">瘦瘦針專區</a>
 <a href="cholesterol.html">膽固醇專區</a>
