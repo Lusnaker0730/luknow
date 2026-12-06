@@ -351,15 +351,16 @@ function renderHome(articles, featured, latest) {
   const latestHrefs = new Set(latestList.map(L => L.href));
   const cards = articles
     .filter(a => !latestHrefs.has(`posts/${a.slug}.html`))
-    .slice(0, 4).map(a => `<a class="card" href="posts/${a.slug}.html">
-<div class="card-header">
+    .slice(0, 4).map(a => { const V = vidByHref[`posts/${a.slug}.html`]; return `<a class="card${V ? ' has-video' : ''}" href="posts/${a.slug}.html">
+<div class="card-header">${V ? `
+<div class="card-vthumb"><img class="vthumb" src="video/${V.slug}.jpg" alt="${escHtml(V.title)} 短影音" loading="lazy" width="540" height="960"><span class="card-vplay">▶ 短影音${V.duration ? ' ' + escHtml(V.duration) : ''}</span></div>` : ''}
 <span class="card-tag ${a.tagCls}">${escHtml(a.tagLabel)}</span>
 <div class="card-title">${escHtml(a.title)}</div>
 <div class="card-subtitle">${escHtml(a.subtitle)}</div>
 <div class="card-meta">${(a.meta || []).map(s => `<span>${escHtml(s)}</span>`).join('')}</div>
 </div>
-<div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
-</a>`).join('\n');
+<div class="card-footer"><span class="read-btn">${V ? '看影片與全文 →' : '閱讀全文 →'}</span></div>
+</a>`; }).join('\n');
 
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'WebSite',
