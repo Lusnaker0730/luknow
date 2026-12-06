@@ -200,10 +200,39 @@ function loadLatest() {
 // ---------------------------------------------------------------------------
 // shared shell pieces
 // ---------------------------------------------------------------------------
+// Google Fonts:只載 CSS 真的用到的字重(Serif TC 500/700、Sans TC 400/500/700;Fraunces 可變字重 400–700),
+// 並改成非阻塞載入(preload + media=print onload),noscript 保底;display=swap 維持。
+// 600 會落到 700、800 落到 700,跟原本瀏覽器的字重對應一樣。
+const FONT_CSS_URL = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap';
+const fontLinks = url => `<link rel="preload" as="style" href="${url}">
+<link rel="stylesheet" href="${url}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${url}"></noscript>`;
+const FONT_LINKS = fontLinks(FONT_CSS_URL);
+// 每頁字型子集:Google Fonts 的 text= 只回傳該頁用到的字(仍是可變字重字型,各字重照常)。
+// 首頁字型由 ~3.5 MB 降到 ~0.5 MB。字太多(Google 約 800 字以上就忽略 text=)或頁面會用 JS 載入外部文字
+// (search.html)就用完整字型。文字來源:<body> 文字 + 行內 script + 引用的本地 .js,加全部 ASCII。
+const FONT_TEXT_MAX = 780;       // text= 字數上限(實測 Google 超過約 800 字就整個忽略 text=,退回完整字型)
+const FONT_FULL_PAGES = new Set(['search.html']);
+const decodeAllEnt = s => s.replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d))
+  .replace(/&(nbsp|amp|lt|gt|quot|apos|rarr|larr|middot|le|ge|times|hellip|mdash|ndash|deg|plusmn|micro|copy|reg);/g, (m, n) => ({ nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", rarr: '→', larr: '←', middot: '·', le: '≤', ge: '≥', times: '×', hellip: '…', mdash: '—', ndash: '–', deg: '°', plusmn: '±', micro: 'µ', copy: '©', reg: '®' })[n]);
+function pageFontUrl(file, html) {
+  if (FONT_FULL_PAGES.has(file)) return FONT_CSS_URL;
+  let body = html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  for (const m of html.matchAll(/<script[^>]*\ssrc="([^"]+\.js)"/g)) {
+    const p = path.join(ROOT, path.dirname(file), m[1]);
+    if (!/^https?:/.test(m[1]) && fs.existsSync(p)) body += fs.readFileSync(p, 'utf8');
+  }
+  const set = new Set();
+  for (let i = 0x20; i < 0x7f; i++) set.add(String.fromCharCode(i));
+  for (const ch of decodeAllEnt(body.replace(/<[^>]+>/g, ' '))) if (ch.codePointAt(0) > 0x7e) set.add(ch);
+  if (set.size > FONT_TEXT_MAX) return FONT_CSS_URL;
+  return `${FONT_CSS_URL}&text=${encodeURIComponent([...set].sort().join(''))}`;
+}
 function headLinks(prefix) {
   return `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+${FONT_LINKS}
 <link rel="stylesheet" href="${prefix}site.css">`;
 }
 function shellHeader(active, prefix) {
@@ -212,8 +241,8 @@ function shellHeader(active, prefix) {
   return `<header>
 <div class="wrap nav-row">
 <a href="${prefix}index.html" class="brand"><span class="mark">台安醫院<span class="dept">心臟內科</span><em>。</em>呂侑穎醫師<em>。</em>臨床筆記</span><span class="sub">Cardiology Notes</span></a>
-<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
-<label for="nav-check" class="nav-burger" aria-label="開關選單"><span></span><span></span><span></span></label>
+<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">
+<label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 ${links}
 <a href="${prefix}search.html" class="nav-search" aria-label="站內搜尋">🔍 搜尋</a>
@@ -230,7 +259,7 @@ function shellFooter(prefix) {
 <p>心臟醫學的臨床筆記與實證衛教，整理自 ACC／AHA／ESC 等國際會議與指南。內容依公開醫療資源整理，不構成個別診療建議。</p>
 </div>
 <div class="col">
-<h5>內容</h5>
+<h2>內容</h2>
 <a href="${prefix}trials.html">臨床試驗</a>
 <a href="${prefix}guidelines.html">臨床指南</a>
 <a href="${prefix}meetings.html">會議重點</a>
@@ -243,7 +272,7 @@ function shellFooter(prefix) {
 <a href="${prefix}posts.html">全部文章</a>
 </div>
 <div class="col">
-<h5>衛教</h5>
+<h2>衛教</h2>
 <a href="${prefix}health.html">衛教專區</a>
 <a href="${prefix}glp1.html">瘦瘦針專區</a>
 <a href="${prefix}cholesterol.html">膽固醇專區</a>
@@ -309,7 +338,7 @@ function renderHome(articles, featured, latest) {
   for (const v of loadVideos()) if (v.article && !vidByHref[v.article] && fs.existsSync(path.join(ROOT, 'video', `${v.slug}.jpg`))) vidByHref[v.article] = v;
   const latestCards = latestList.map(L => { const V = vidByHref[L.href]; return `<a class="card${V ? ' has-video' : ''}" href="${L.href}">
 <div class="card-header">${V ? `
-<div class="card-vthumb"><img src="video/${V.slug}.jpg" alt="${escHtml(V.title)} 短影音" loading="lazy" width="540" height="960"><span class="card-vplay">▶ 短影音${V.duration ? ' ' + escHtml(V.duration) : ''}</span></div>` : ''}
+<div class="card-vthumb"><img class="vthumb" src="video/${V.slug}.jpg" alt="${escHtml(V.title)} 短影音" loading="lazy" width="540" height="960"><span class="card-vplay">▶ 短影音${V.duration ? ' ' + escHtml(V.duration) : ''}</span></div>` : ''}
 <span class="card-tag ${L.tagCls}">${escHtml(L.tagLabel)}</span>
 <div class="card-title">${escHtml(L.title)}</div>
 <div class="card-subtitle">${escHtml(L.subtitle || '')}</div>
@@ -393,7 +422,7 @@ ${shellHeader('index.html', '')}
 </div>
 <div class="portrait reveal d3">
 <div class="blob"></div>
-<div class="frame"><img src="img/dr-lu.jpg" alt="呂侑穎醫師 — 心臟內科"></div>
+<div class="frame"><img class="portrait-img" src="img/dr-lu.jpg" alt="呂侑穎醫師 — 心臟內科"></div>
 <div class="badge">
 <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
 <div><b>呂侑穎 醫師</b><span>Cardiology · 心臟內科</span></div>
@@ -407,7 +436,7 @@ ${shellHeader('index.html', '')}
 <div class="about">
 <div>
 <div class="lbl">關於醫師</div>
-<h3>呂侑穎 醫師</h3>
+<h2>呂侑穎 醫師</h2>
 <p>台北台安醫院心臟內科主治醫師。長期把 ACC／AHA／ESC 等國際會議與最新指南的心臟醫學重點，拆解、翻譯、整理成準確又好讀的繁體中文——給同行，也給每一位想懂自己心臟的人。</p>
 <p style="margin-top:14px"><a href="about.html" style="color:var(--accent);font-weight:600">看完整醫師簡介 →</a></p>
 </div>
@@ -444,12 +473,12 @@ ${renderFeaturedBand(featured)}
 <a href="health.html" class="more">查看全部 ${TOPIC_PAGES.size} 個主題 →</a>
 </div>
 <div class="tilegrid">
-<a class="tile" href="cath.html"><img class="tile-illo" src="img/illo/cath.jpg" alt=""><span class="tag exam">檢查介紹</span><h4>心導管檢查</h4><p>適應症、流程、住院幾天、傷口大小、風險與術後照護。</p><span class="go">閱讀 →</span></a>
-<a class="tile" href="heart-stent.html"><img class="tile-illo" src="img/illo/stent.jpg" alt=""><span class="tag exam">治療介紹</span><h4>心臟支架</h4><p>為什麼放支架、裸金屬／塗藥／可吸收怎麼選、術後吃藥與照護。</p><span class="go">閱讀 →</span></a>
-<a class="tile" href="htn.html"><img class="tile-illo" src="img/illo/htn.jpg" alt=""><span class="tag risk">危險因子</span><h4>高血壓</h4><p>血壓分類、為何是「沉默的殺手」、你能做到的八大生活型態改變。</p><span class="go">閱讀 →</span></a>
-<a class="tile" href="chol.html"><img class="tile-illo" src="img/illo/chol.jpg" alt=""><span class="tag risk">危險因子</span><h4>膽固醇</h4><p>LDL／HDL／三酸甘油酯、血脂參考數值，以及如何控制。</p><span class="go">閱讀 →</span></a>
-<a class="tile" href="stroke.html"><img class="tile-illo" src="img/illo/stroke.jpg" alt=""><span class="tag disease">疾病</span><h4>中風</h4><p>三種類型、F.A.S.T. 辨識、為何分秒必爭、風險與預防。</p><span class="go">閱讀 →</span></a>
-<a class="tile" href="afib.html"><img class="tile-illo" src="img/illo/afib.jpg" alt=""><span class="tag disease">疾病</span><h4>心房顫動</h4><p>中風風險約 5 倍、診斷，以及抗凝／心率／節律三方向治療。</p><span class="go">閱讀 →</span></a>
+<a class="tile" href="cath.html"><img class="tile-illo" src="img/illo/cath.jpg" alt=""><span class="tag exam">檢查介紹</span><h3>心導管檢查</h3><p>適應症、流程、住院幾天、傷口大小、風險與術後照護。</p><span class="go">閱讀 →</span></a>
+<a class="tile" href="heart-stent.html"><img class="tile-illo" src="img/illo/stent.jpg" alt=""><span class="tag exam">治療介紹</span><h3>心臟支架</h3><p>為什麼放支架、裸金屬／塗藥／可吸收怎麼選、術後吃藥與照護。</p><span class="go">閱讀 →</span></a>
+<a class="tile" href="htn.html"><img class="tile-illo" src="img/illo/htn.jpg" alt=""><span class="tag risk">危險因子</span><h3>高血壓</h3><p>血壓分類、為何是「沉默的殺手」、你能做到的八大生活型態改變。</p><span class="go">閱讀 →</span></a>
+<a class="tile" href="chol.html"><img class="tile-illo" src="img/illo/chol.jpg" alt=""><span class="tag risk">危險因子</span><h3>膽固醇</h3><p>LDL／HDL／三酸甘油酯、血脂參考數值，以及如何控制。</p><span class="go">閱讀 →</span></a>
+<a class="tile" href="stroke.html"><img class="tile-illo" src="img/illo/stroke.jpg" alt=""><span class="tag disease">疾病</span><h3>中風</h3><p>三種類型、F.A.S.T. 辨識、為何分秒必爭、風險與預防。</p><span class="go">閱讀 →</span></a>
+<a class="tile" href="afib.html"><img class="tile-illo" src="img/illo/afib.jpg" alt=""><span class="tag disease">疾病</span><h3>心房顫動</h3><p>中風風險約 5 倍、診斷，以及抗凝／心率／節律三方向治療。</p><span class="go">閱讀 →</span></a>
 </div>
 </div>
 </section>
@@ -633,7 +662,7 @@ ${metaHtml}
 </div>
 </div>
 <div class="content-card">
-${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager">\n` : ''}${(a.figures || []).map(f => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" loading="lazy"></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${autoLink(escHtml(a.body))}</div>
+${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager" fetchpriority="high">\n` : ''}${(a.figures || []).map((f, i) => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" ${i === 0 && !a.hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${autoLink(escHtml(a.body))}</div>
 ${postExtras(a)}</div>
 ${hubsFor(a.slug).map(h => `<div class="hub-banner-wrap">${hubBanner(h, '../')}</div>`).join('\n')}
 ${relatedBlock(a)}
@@ -1493,6 +1522,114 @@ function placeOgImages() {
 }
 
 // ---------------------------------------------------------------------------
+// 速度與無障礙收尾(建置最後一步,冪等;對全站 HTML,含手寫頁):
+//   1. 舊版阻塞式 Google Fonts <link> → FONT_LINKS(非阻塞)
+//   2. 舊版漢堡選單 checkbox(aria-hidden 卻可聚焦)→ 有 aria-label 的版本;頁尾 h5 → h2
+//   3. <main id="main"> landmark:包住 </header> 到 <footer> 之間
+//   4. 圖片:呼叫 scripts/optimize-images.py 產 WebP(原檔保留),<img> 改指向 WebP,
+//      補 width/height、decoding=async、首屏以外 loading=lazy
+// ---------------------------------------------------------------------------
+const IMG_VARIANT_W = { 'tile-illo': 168, 'topic-illo': 336, 'card-illo': 336, 'vthumb': 270, 'portrait-img': 720 };
+const IMG_EAGER = new Set(['topic-illo', 'article-hero', 'portrait-img']);
+function allHtmlFiles() {
+  const out = [];
+  for (const dir of ['', 'posts', 'featured']) {
+    const abs = path.join(ROOT, dir);
+    if (!fs.existsSync(abs)) continue;
+    for (const f of fs.readdirSync(abs)) {
+      if (f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)) out.push(dir ? `${dir}/${f}` : f);
+    }
+  }
+  return out;
+}
+// 只處理 <script> 以外的片段(避免改到 JS 樣板字串裡的 <img>)
+function mapOutsideScripts(html, fn) {
+  return html.split(/(<script\b[\s\S]*?<\/script>)/).map((seg, i) => (i % 2 ? seg : fn(seg))).join('');
+}
+const attrOf = (tag, name) => { const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`)); return m ? m[1] : null; };
+// <img src> → { orig: 原圖 repo 路徑, w: 變體寬, prefix/srcDir: 換回相對路徑用 }
+function imgInfo(file, tag) {
+  const src = attrOf(tag, 'src');
+  if (!src || /^(https?:|data:|\/\/)/.test(src)) return null;
+  const cls = (attrOf(tag, 'class') || '').split(/\s+/);
+  const w = cls.map(c => IMG_VARIANT_W[c]).find(Boolean) || null;
+  const rel = path.posix.normalize(path.posix.join(path.posix.dirname(file), src));
+  let orig = null;
+  if (/\.(jpe?g|png)$/i.test(rel)) orig = rel;
+  else if (/\.webp$/i.test(rel)) { // 之前 build 已換成 WebP 的手寫頁:找回原圖
+    const base = rel.replace(/(-\d+w)?\.webp$/i, '');
+    orig = ['.jpg', '.jpeg', '.png'].map(e => base + e).find(p => fs.existsSync(path.join(ROOT, p))) || null;
+  }
+  if (!orig) return null;
+  return { src, orig, w, cls };
+}
+function placePerf() {
+  const files = allHtmlFiles();
+  const OLD_FONT = /<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet">/g;
+  const FONT_BLOCK = /<link rel="preload" as="style" href="https:\/\/fonts\.googleapis\.com\/css2[^"]*">\n<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" media="print" onload="this\.media='all'">\n<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^"]*"><\/noscript>/g;
+  let subsetPages = 0;
+  // 1) 收集所有 <img> 要的 WebP 變體,一次交給 Python
+  const jobs = [];
+  const htmlCache = {};
+  for (const f of files) {
+    const html = read(f);
+    htmlCache[f] = html;
+    mapOutsideScripts(html, seg => { (seg.match(/<img\b[^>]*>/g) || []).forEach(tag => { const i = imgInfo(f, tag); if (i) jobs.push({ src: i.orig, w: i.w }); }); return seg; });
+  }
+  let dims = {};
+  const script = path.join(ROOT, 'scripts', 'optimize-images.py');
+  const jobFile = path.join(require('os').tmpdir(), `luknow-img-jobs-${process.pid}.json`);
+  fs.writeFileSync(jobFile, JSON.stringify(jobs));
+  const py = require('child_process').spawnSync('python3', [script, '--list', jobFile], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  fs.unlinkSync(jobFile);
+  if (py.status === 0) { try { dims = JSON.parse(py.stdout); } catch (e) { /* ignore */ } process.stderr.write(py.stderr || ''); }
+  else console.log('  placePerf: optimize-images.py 無法執行(沒有 python3/Pillow?),只改用已存在的 WebP');
+  const webpFor = (orig, w) => { const p = orig.replace(/\.(jpe?g|png)$/i, w ? `-${w}w.webp` : '.webp'); return fs.existsSync(path.join(ROOT, p)) ? p : null; };
+  // 2) 逐頁改寫
+  let n = 0, swapped = 0;
+  for (const f of files) {
+    let html = htmlCache[f];
+    const before = html;
+    {
+      const fUrl = pageFontUrl(f, html);
+      if (fUrl !== FONT_CSS_URL) subsetPages++;
+      html = html.replace(OLD_FONT, fontLinks(fUrl)).replace(FONT_BLOCK, fontLinks(fUrl));
+    }
+    html = html.replace('<input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">', '<input type="checkbox" id="nav-check" class="nav-check" aria-label="選單" aria-controls="topnav">');
+    html = html.replace('<label for="nav-check" class="nav-burger" aria-label="開關選單">', '<label for="nav-check" class="nav-burger">');
+    html = html.replace(/(<footer>[\s\S]*?<\/footer>)/, m => m.replace(/<h5>([^<]*)<\/h5>/g, '<h2>$1</h2>'));
+    // Cusdis 留言 iframe 沒有 title(無障礙 frame-title):出現時補上
+    if (html.includes('id="cusdis_thread"') && !html.includes('id="cusdis-frame-title"')) {
+      html = html.replace(/(<div id="cusdis_thread"[^>]*><\/div>)/, `$1\n<script id="cusdis-frame-title">(function(){var t=document.getElementById('cusdis_thread');if(!t||!window.MutationObserver)return;new MutationObserver(function(m,o){var f=t.querySelector('iframe');if(f){f.title='留言區';o.disconnect();}}).observe(t,{childList:true,subtree:true});})();</script>`);
+    }
+    // <main> landmark(先拿掉舊的再放,確保永遠包住 header 與 footer 之間)
+    html = html.replace(/<main id="main">\n?/g, '').replace(/<\/main>\n?/g, '');
+    const hEnd = html.indexOf('</header>');
+    const fStart = html.lastIndexOf('<footer>');
+    if (hEnd !== -1 && fStart > hEnd) {
+      const a = hEnd + '</header>'.length;
+      html = html.slice(0, a) + '\n<main id="main">' + html.slice(a, fStart) + '</main>\n' + html.slice(fStart);
+    }
+    html = mapOutsideScripts(html, seg => seg.replace(/<img\b[^>]*>/g, tag => {
+      const i = imgInfo(f, tag);
+      if (!i) return tag;
+      let t = tag;
+      const webp = webpFor(i.orig, i.w);
+      const target = webp || i.orig;
+      const newSrc = path.posix.relative(path.posix.dirname(f) || '.', target);
+      if (newSrc !== i.src) { t = t.replace(` src="${i.src}"`, ` src="${newSrc}"`); if (webp) swapped++; }
+      const d = dims[i.orig];
+      if (d && !/\swidth=/.test(t) && !/\sheight=/.test(t)) t = t.replace(/^<img\b/, `<img width="${d[0]}" height="${d[1]}"`);
+      if (!/\sdecoding=/.test(t)) t = t.replace(/\s*\/?>$/, ' decoding="async">');
+      if (!/\sloading=/.test(t) && !i.cls.some(c => IMG_EAGER.has(c))) t = t.replace(/\s*\/?>$/, ' loading="lazy">');
+      return t;
+    }));
+    if (html !== before) { write(f, html); n++; }
+  }
+  console.log(`  placePerf: ${n} page(s) updated, ${swapped} <img> → WebP, ${subsetPages}/${files.length} 頁用字型子集`);
+}
+
+// ---------------------------------------------------------------------------
 // sitemap
 // ---------------------------------------------------------------------------
 // 頁面真正的更新日期:手寫衛教頁取其 JSON-LD dateModified;列表頁取最新文章日期;不知道就不寫(不灌當天日期)
@@ -1905,6 +2042,7 @@ function main() {
   placeAnalytics();
   placeUpdatedDate();
   placeOgImages();
+  placePerf();
 
   write('sitemap.xml', renderSitemap(articles, featured, quizzes));
   console.log(`  sitemap.xml: ${(fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length} urls`);
