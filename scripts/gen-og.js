@@ -11,6 +11,7 @@
  *
  * 用法：node scripts/gen-og.js          # 全部重產
  *       node scripts/gen-og.js coffee    # 只產指定 name（可多個）
+ *       主題頁:topic-<slug>(例 topic-sleep)、主題總覽:topics
  */
 const fs = require('fs');
 const path = require('path');
@@ -98,6 +99,20 @@ const OTHER = [
   { name: 'zeus-inflammation', title: '抗發炎能救心臟嗎？', label: '醫療新知', tone: 'orange', illo: 'img/illo/cad.jpg' },
 ];
 
+// ── 主題頁 topics/<slug>.html + 主題總覽 topics.html（自動,讀 data/topics.json;2026-12-11）──
+// 檔名加 topic- 前綴,避免和同名衛教頁/專區(prevention、stroke、cholesterol…)的分享卡撞名。
+// 插圖用該主題第一個「主要主題」衛教頁的插圖(從 health.html 卡片解析),沒有就用品牌圖。
+function topicPages() {
+  const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'topics.json'), 'utf8'));
+  const illoOf = Object.fromEntries(eduPages().map(e => [e.name + '.html', e.illo]));
+  const out = d.topics.map(t => {
+    const page = Object.entries(d.pages || {}).find(([f, ts]) => ts[0] === t.slug && illoOf[f]);
+    return { name: `topic-${t.slug}`, title: t.name, label: '依主題瀏覽', tone: 'teal', illo: page ? illoOf[page[0]] : 'img/illo/_brand.svg' };
+  });
+  out.push({ name: 'topics', title: '依主題找衛教與文章', label: '依主題瀏覽', tone: 'teal', illo: 'img/illo/_brand.svg' });
+  return out;
+}
+
 // ── 所有 articles.json 文章（自動,每篇非 hero 文章都產一張品牌卡）──
 // hero 文章的 img/og/<slug>.png 是手放的主圖（同時也是分享圖）,不覆蓋。
 function articlePages() {
@@ -168,7 +183,7 @@ function render(entry) {
 
 const only = process.argv.slice(2);
 // 衛教頁 + 手寫靜態清單優先；其餘 articles.json 文章自動補上（不重複、custom illo 者以 OTHER 為準）
-const primary = [...eduPages(), ...OTHER];
+const primary = [...eduPages(), ...OTHER, ...topicPages()];
 const taken = new Set(primary.map(e => e.name));
 let all = [...primary, ...articlePages().filter(e => !taken.has(e.name))];
 if (only.length) all = all.filter(e => only.includes(e.name));

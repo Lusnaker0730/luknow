@@ -11,10 +11,12 @@
     { "slug": "valve", "name": "瓣膜與心肌疾病", "desc": "二尖瓣脫垂、主動脈瓣狹窄、肥厚型心肌病變等心臟結構問題。", "hubs": [] },
     { "slug": "vascular", "name": "血管與血栓", "desc": "腿部動脈阻塞(周邊動脈疾病)、深層靜脈血栓與肺栓塞。", "hubs": [] },
     { "slug": "nutrition", "name": "飲食與保健品", "desc": "護心飲食、咖啡、魚油、維生素等保健品:哪些有證據、哪些不必花錢。", "hubs": [] },
-    { "slug": "lifestyle", "name": "運動與生活習慣", "desc": "運動、走路步數、睡眠、喝酒與心臟復健:每天可以做的護心習慣。", "hubs": [] },
+    { "slug": "lifestyle", "name": "運動與生活習慣", "desc": "運動、走路步數、肌力訓練、喝酒與心臟復健:每天可以做的護心習慣。", "hubs": [] },
     { "slug": "tests", "name": "檢查與檢驗", "desc": "抽血、心電圖、電腦斷層、鈣化分數、心導管與健檢報告怎麼看。", "hubs": [] },
     { "slug": "medications", "name": "用藥須知", "desc": "常見心臟與慢性病用藥的副作用、交互作用、換藥與停藥問題。", "hubs": [] },
-    { "slug": "prevention", "name": "長壽與預防保健", "desc": "疫苗、癌症篩檢、預防失智與長壽:不只顧心臟的全身保健。", "hubs": ["longevity"] }
+    { "slug": "prevention", "name": "長壽與預防保健", "desc": "疫苗、癌症篩檢、預防失智與長壽:不只顧心臟的全身保健。", "hubs": ["longevity"] },
+    { "slug": "women", "name": "女性健康", "desc": "懷孕血壓、更年期、多囊性卵巢與女性的心臟和腎臟:不同人生階段要注意的事。", "hubs": [] },
+    { "slug": "sleep", "name": "睡眠", "desc": "打呼、睡眠呼吸中止與安眠藥:睡不好怎麼檢查,和心臟、血壓有什麼關係。", "hubs": [] }
   ],
   "pages": {
     "afib.html": ["arrhythmia", "stroke"],

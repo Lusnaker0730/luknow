@@ -101,6 +101,7 @@ Object.assign(OG_MAP, {
 });
 const TOPNAV = [
   ['posts.html', '全部'],
+  ['topics.html', '依主題'],
   ['trials.html', '臨床試驗'],
   ['guidelines.html', '臨床指南'],
   ['meetings.html', '會議重點'],
@@ -187,6 +188,7 @@ let HUBS = [];
 // 主題標籤(2026-12-11)— data/topics.json:topics=[{slug,name,desc,hubs}]、pages={衛教頁: [主題slug...]}(第一個=主要主題)
 // 文章的主題在 articles.json 的 topics 欄位(1–3 個,第一個=主要主題);build 產生 topics/<slug>.html 與 topics.html
 let TOPICS = [];
+const MAX_TOPICS = 17; // 主題數上限(2026-12-11 呂哥:15→17,加女性健康、睡眠);篩選列與主題總覽以此為準
 let TOPIC_BY = {};
 let PAGE_TOPICS = {};
 function loadTopics() {
@@ -196,6 +198,9 @@ function loadTopics() {
   TOPICS = d.topics;
   TOPIC_BY = Object.fromEntries(TOPICS.map(t => [t.slug, t]));
   PAGE_TOPICS = d.pages || {};
+  // 主題頁分享卡(scripts/gen-og.js 產 img/og/topic-<slug>.png、topics.png;沒產就沿用通用圖)
+  OG_MAP['topics.html'] = 'topics';
+  for (const t of TOPICS) OG_MAP[`topics/${t.slug}.html`] = `topic-${t.slug}`;
 }
 // 每篇文章都要有 1–3 個有效主題;topics.json 的衛教頁要存在,否則 build 失敗(比照 assertPostDates)
 function assertTopics(articles) {
@@ -211,6 +216,7 @@ function assertTopics(articles) {
     for (const t of ts) if (!TOPIC_BY[t]) bad.push(`topics.json pages ${f}: 未知主題「${t}」`);
   }
   for (const t of TOPICS) for (const h of (t.hubs || [])) if (!HUBS.some(x => x.slug === h)) bad.push(`topics.json ${t.slug}: 找不到專區 ${h}`);
+  if (TOPICS.length > MAX_TOPICS) bad.push(`topics.json 主題 ${TOPICS.length} 個,超過上限 ${MAX_TOPICS}(要加主題先改 MAX_TOPICS)`);
   if (bad.length) { console.error('  ✗ assertTopics:\n    ' + bad.join('\n    ')); process.exit(1); }
   console.log(`  ✓ assertTopics: ${articles.length} posts 都有主題、${Object.keys(PAGE_TOPICS).length} 個衛教頁對應 ${TOPICS.length} 個主題`);
 }
@@ -325,6 +331,7 @@ function shellFooter(prefix) {
 <a href="${prefix}risk.html">風險計算器</a>
 <a href="${prefix}about.html">醫師介紹</a>
 <a href="${prefix}posts.html">全部文章</a>
+<a href="${prefix}topics.html">依主題瀏覽</a>
 </div>
 <div class="col">
 <h2>衛教</h2>
@@ -1256,7 +1263,7 @@ function renderTopicPage(t) {
   return `${topicPageHead({ title, desc, url, jsonlds: [coll, breadcrumb], prefix: '../' })}
 <body>
 
-${shellHeader(null, '../')}
+${shellHeader('topics.html', '../')}
 
 <nav class="crumb" aria-label="麵包屑"><a href="../index.html">首頁</a><span class="sep">›</span><a href="../topics.html">主題</a><span class="sep">›</span><span class="cur">${escHtml(t.name)}</span></nav>
 <div class="hero">
@@ -1305,7 +1312,7 @@ function renderTopicsIndex() {
   return `${topicPageHead({ title, desc, url, jsonlds: [coll, breadcrumb], prefix: '' })}
 <body>
 
-${shellHeader(null, '')}
+${shellHeader('topics.html', '')}
 
 <nav class="crumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="sep">›</span><span class="cur">主題</span></nav>
 <div class="hero">
