@@ -492,3 +492,35 @@ section.band{position:relative;z-index:2;padding:30px 0}
 .card-vthumb img{display:block;width:100%;height:100%;object-fit:cover}
 .card-vplay{position:absolute;left:0;right:0;bottom:0;background:rgba(20,30,34,.82);color:#fff;font-size:.68rem;font-weight:700;text-align:center;padding:5px 2px}
 @media (max-width:560px){.card-vthumb{width:96px}}
+
+/* ---------- 主題標籤(2026-12-11) ---------- */
+.topic-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px}
+.topic-chips .tc-label{font-size:.76rem;color:var(--muted);letter-spacing:.06em}
+.topic-chip{display:inline-block;font-size:.8rem;font-weight:700;color:var(--teal);background:rgba(15,122,130,.08);border:1px solid rgba(15,122,130,.25);border-radius:999px;padding:3px 12px;text-decoration:none;line-height:1.6}
+.topic-chip:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.topic-sec{position:relative;z-index:2}
+.topic-sec-title{max-width:var(--maxw);margin:34px auto 0;padding:0 28px;font-size:1.25rem}
+.topic-sec-title span{display:inline-block;margin-left:10px;font-size:.78rem;font-weight:700;color:var(--muted);background:var(--paper-2);border-radius:999px;padding:1px 10px;vertical-align:middle}
+.topic-sec .cards{padding-top:16px}
+.topic-others{max-width:var(--maxw);margin:10px auto 40px;padding:0 28px;position:relative;z-index:2}
+.topic-others h2{font-size:1.05rem;margin:0 0 6px}
+.topic-latest{max-width:var(--readw);margin:28px auto 8px;padding:20px 22px;background:#fff;border:1px solid #ece5d8;border-radius:16px;position:relative;z-index:2}
+.topic-latest .tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
+.topic-latest h2{font-size:1.1rem;margin:0}
+.topic-latest ul{margin:0;padding-left:1.2em}
+.topic-latest li{margin:7px 0;line-height:1.5}
+.topic-latest time{font-size:.78rem;color:var(--muted);margin-left:4px;white-space:nowrap}
+.topic-latest .tl-more{display:inline-block;margin-top:10px;font-weight:700;font-size:.9rem;color:var(--teal)}
+@media(max-width:640px){.topic-latest{margin:24px 16px 8px}}
+.topic-filter{margin-top:18px;margin-bottom:6px}
+.topic-filter-link{text-align:center;margin:8px 0 0;position:relative;z-index:2;font-size:.88rem}
+.topic-filter-link a{color:var(--teal);font-weight:700}
+.sr-topics{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sr-topic{font-size:.72rem;font-weight:700;color:var(--muted);background:var(--paper-2);border-radius:999px;padding:1px 9px}
+.sr-topic.hit{color:#fff;background:var(--teal)}
+.sr-snip{display:block;font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.6}
+.sr-snip mark,.sr-title mark{background:#ffe9a8;color:inherit;padding:0 1px;border-radius:2px}
+.search-suggest{margin:18px 2px}
+.search-suggest p{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.search-suggest .topic-chips{margin-top:0}
+.search-syn{color:var(--muted);font-size:.8rem;margin:-6px 2px 8px}
