@@ -101,6 +101,7 @@ Object.assign(OG_MAP, {
 });
 const TOPNAV = [
   ['posts.html', '全部'],
+  ['topics.html', '依主題'],
   ['trials.html', '臨床試驗'],
   ['guidelines.html', '臨床指南'],
   ['meetings.html', '會議重點'],
@@ -184,6 +185,66 @@ function loadHubs() {
   return JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 }
 let HUBS = [];
+// 主題標籤(2026-12-11)— data/topics.json:topics=[{slug,name,desc,hubs}]、pages={衛教頁: [主題slug...]}(第一個=主要主題)
+// 文章的主題在 articles.json 的 topics 欄位(1–3 個,第一個=主要主題);build 產生 topics/<slug>.html 與 topics.html
+let TOPICS = [];
+const MAX_TOPICS = 17; // 主題數上限(2026-12-11 呂哥:15→17,加女性健康、睡眠);篩選列與主題總覽以此為準
+let TOPIC_BY = {};
+let PAGE_TOPICS = {};
+function loadTopics() {
+  const p = path.join(ROOT, 'data', 'topics.json');
+  if (!fs.existsSync(p)) throw new Error('data/topics.json not found');
+  const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+  TOPICS = d.topics;
+  TOPIC_BY = Object.fromEntries(TOPICS.map(t => [t.slug, t]));
+  PAGE_TOPICS = d.pages || {};
+  // 主題頁分享卡(scripts/gen-og.js 產 img/og/topic-<slug>.png、topics.png;沒產就沿用通用圖)
+  OG_MAP['topics.html'] = 'topics';
+  for (const t of TOPICS) OG_MAP[`topics/${t.slug}.html`] = `topic-${t.slug}`;
+}
+// 每篇文章都要有 1–3 個有效主題;topics.json 的衛教頁要存在,否則 build 失敗(比照 assertPostDates)
+function assertTopics(articles) {
+  const bad = [];
+  for (const a of articles) {
+    if (!Array.isArray(a.topics) || !a.topics.length) { bad.push(`${a.slug}: articles.json 缺 topics(1–3 個主題 slug,見 data/topics.json)`); continue; }
+    if (a.topics.length > 3) bad.push(`${a.slug}: topics 超過 3 個`);
+    for (const t of a.topics) if (!TOPIC_BY[t]) bad.push(`${a.slug}: 未知主題「${t}」`);
+    if (new Set(a.topics).size !== a.topics.length) bad.push(`${a.slug}: topics 重複`);
+  }
+  for (const [f, ts] of Object.entries(PAGE_TOPICS)) {
+    if (!fs.existsSync(path.join(ROOT, f))) bad.push(`topics.json pages: 找不到 ${f}`);
+    for (const t of ts) if (!TOPIC_BY[t]) bad.push(`topics.json pages ${f}: 未知主題「${t}」`);
+  }
+  for (const t of TOPICS) for (const h of (t.hubs || [])) if (!HUBS.some(x => x.slug === h)) bad.push(`topics.json ${t.slug}: 找不到專區 ${h}`);
+  if (TOPICS.length > MAX_TOPICS) bad.push(`topics.json 主題 ${TOPICS.length} 個,超過上限 ${MAX_TOPICS}(要加主題先改 MAX_TOPICS)`);
+  if (bad.length) { console.error('  ✗ assertTopics:\n    ' + bad.join('\n    ')); process.exit(1); }
+  console.log(`  ✓ assertTopics: ${articles.length} posts 都有主題、${Object.keys(PAGE_TOPICS).length} 個衛教頁對應 ${TOPICS.length} 個主題`);
+}
+const postsInTopic = slug => ARTICLES.filter(a => (a.topics || []).includes(slug)).sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+const pagesInTopic = slug => Object.entries(PAGE_TOPICS).filter(([, ts]) => ts.includes(slug)).sort((x, y) => (x[1][0] === slug ? 0 : 1) - (y[1][0] === slug ? 0 : 1)).map(([f]) => f);
+function topicChips(topics, prefix) {
+  return `<div class="topic-chips"><span class="tc-label">主題</span>${(topics || []).map(t => TOPIC_BY[t]).filter(Boolean).map(t => `<a class="topic-chip" href="${prefix}topics/${t.slug}.html">${escHtml(t.name)}</a>`).join('')}</div>`;
+}
+// health.html 卡片 → { 'afib.html': {title, desc, cat, tag} }(衛教頁標題/說明的單一事實來源)
+let HEALTH_CARDS = null;
+function healthCards() {
+  if (HEALTH_CARDS) return HEALTH_CARDS;
+  HEALTH_CARDS = {};
+  const h = read('health.html');
+  for (const m of h.matchAll(/<a class="card" href="([^"]+)" data-cat="([^"]+)">([\s\S]*?)<\/a>/g)) {
+    const g = re => { const x = m[3].match(re); return x ? decodeEnt(x[1]).trim() : ''; };
+    HEALTH_CARDS[m[1]] = { cat: m[2], tag: g(/class="card-tag [^"]*">([^<]*)</), title: g(/class="card-title">([^<]*)</), desc: g(/class="card-subtitle">([^<]*)</) };
+  }
+  return HEALTH_CARDS;
+}
+function pageCardInfo(f) {
+  const c = healthCards()[f];
+  if (c) return c;
+  const html = read(f);
+  const t = (html.match(/<title>([^<]*)<\/title>/) || [, f])[1].split(' — ')[0].trim();
+  const d = (html.match(/name="description" content="([^"]*)"/) || [, ''])[1];
+  return { cat: 'prevent', tag: '衛教', title: decodeEnt(t), desc: decodeEnt(d) };
+}
 const hubsFor = ref => HUBS.filter(h => h.sections.some(sec => (sec.items || []).some(it => it.post === ref || it.page === ref)));
 function hubBanner(h, prefix) {
   return `<a class="hub-banner" href="${prefix}${h.slug}.html"><span class="hb-kicker">收錄於專區</span><span class="hb-title">${escHtml(h.title)}</span><span class="hb-text">${escHtml(h.bannerText || '')}</span><span class="hb-go">前往專區 &rarr;</span></a>`;
@@ -270,6 +331,7 @@ function shellFooter(prefix) {
 <a href="${prefix}risk.html">風險計算器</a>
 <a href="${prefix}about.html">醫師介紹</a>
 <a href="${prefix}posts.html">全部文章</a>
+<a href="${prefix}topics.html">依主題瀏覽</a>
 </div>
 <div class="col">
 <h2>衛教</h2>
@@ -544,11 +606,16 @@ function bigrams(t) {
 function relatedPosts(a, n = 4) {
   const A = bigrams(a.title + a.subtitle);
   const myHubs = new Set(hubsFor(a.slug).map(h => h.slug));
+  const myTopics = a.topics || [];
   return ARTICLES.filter(b => b.slug !== a.slug).map(b => {
     const B = bigrams(b.title + b.subtitle);
     let inter = 0; for (const x of A) if (B.has(x)) inter++;
     let score = inter / (A.size + B.size - inter || 1);
     if (hubsFor(b.slug).some(h => myHubs.has(h.slug))) score += 0.1;
+    // 同主題加權:主要主題相同 +0.08,其他每個共同主題 +0.03
+    const bt = b.topics || [];
+    if (myTopics[0] && bt[0] === myTopics[0]) score += 0.08;
+    score += 0.03 * bt.filter(t => myTopics.includes(t)).length;
     return { b, score };
   }).filter(x => x.score > 0.04).sort((x, y) => y.score - x.score).slice(0, n).map(x => x.b);
 }
@@ -658,6 +725,7 @@ ${shellHeader(null, '../')}
 <span class="card-tag ${a.tagCls}">${escHtml(a.tagLabel)}</span>
 <h1>${escHtml(a.title)}</h1>
 ${postByline(a)}
+${topicChips(a.topics, '../')}
 <div class="article-meta">
 ${metaHtml}
 </div>
@@ -1129,10 +1197,174 @@ function placeHubLinks() {
 }
 
 // ---------------------------------------------------------------------------
+// 主題頁 — topics/<slug>.html(先列衛教頁,再依日期列文章)+ 主題總覽 topics.html
+// ---------------------------------------------------------------------------
+function topicPageHead({ title, desc, url, jsonlds, prefix }) {
+  return `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escHtml(title)}</title>
+<meta name="description" content="${escAttr(desc)}">
+<meta name="author" content="呂侑穎醫師">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${escAttr(title)}">
+<meta property="og:description" content="${escAttr(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="台安醫院心臟內科。呂侑穎醫師。臨床筆記">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${OG_IMAGE}">
+<link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
+${jsonlds.map(j => `<script type="application/ld+json">\n${JSON.stringify(j)}\n</script>`).join('\n')}
+${headLinks(prefix)}
+</head>`;
+}
+function topicPostCard(a, prefix) {
+  return `<a class="card" href="${prefix}posts/${a.slug}.html">
+<div class="card-header">
+<span class="card-tag ${a.tagCls}">${escHtml(a.tagLabel)}</span>
+<div class="card-title">${escHtml(a.title)}</div>
+<div class="card-subtitle">${escHtml(a.subtitle || '')}</div>
+<div class="card-meta">${a.date ? `<span>${escHtml(a.date)}</span>` : ''}</div>
+</div>
+<div class="card-footer"><span class="read-btn">閱讀全文 &rarr;</span></div>
+</a>`;
+}
+function renderTopicPage(t) {
+  const url = `${BASE_URL}/topics/${t.slug}.html`;
+  const pages = pagesInTopic(t.slug);
+  const posts = postsInTopic(t.slug);
+  const hubs = (t.hubs || []).map(s => HUBS.find(h => h.slug === s)).filter(Boolean);
+  const title = `${t.name}:衛教與文章整理 — 呂侑穎醫師`;
+  const desc = `${t.desc}心臟內科呂侑穎醫師整理 ${pages.length ? pages.length + ' 個衛教主題、' : ''}${posts.length} 篇相關文章。`;
+  const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: `${BASE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: '主題', item: `${BASE_URL}/topics.html` },
+    { '@type': 'ListItem', position: 3, name: t.name, item: url },
+  ] };
+  const coll = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.name, url, inLanguage: 'zh-TW', description: t.desc,
+    hasPart: [...pages.map(f => ({ '@type': 'MedicalWebPage', name: pageCardInfo(f).title, url: `${BASE_URL}/${f}` })), ...posts.slice(0, 30).map(a => ({ '@type': 'MedicalWebPage', name: a.title, url: `${BASE_URL}/posts/${a.slug}.html` }))] };
+  const pageCards = pages.map(f => { const c = pageCardInfo(f); return `<a class="card" href="../${f}">
+<div class="card-header">
+<span class="card-tag ${escAttr(c.cat)}">${escHtml(c.tag || '衛教')}</span>
+<div class="card-title">${escHtml(c.title)}</div>
+<div class="card-subtitle">${escHtml(c.desc)}</div>
+</div>
+<div class="card-footer"><span class="read-btn">閱讀衛教 &rarr;</span></div>
+</a>`; }).join('\n');
+  const others = TOPICS.filter(x => x.slug !== t.slug).map(x => `<a class="topic-chip" href="${x.slug}.html">${escHtml(x.name)}</a>`).join('');
+  return `${topicPageHead({ title, desc, url, jsonlds: [coll, breadcrumb], prefix: '../' })}
+<body>
+
+${shellHeader('topics.html', '../')}
+
+<nav class="crumb" aria-label="麵包屑"><a href="../index.html">首頁</a><span class="sep">›</span><a href="../topics.html">主題</a><span class="sep">›</span><span class="cur">${escHtml(t.name)}</span></nav>
+<div class="hero">
+<h1>${escHtml(t.name)}</h1>
+<p>${escHtml(t.desc)}</p>
+</div>
+${hubs.map(h => `<div class="hub-banner-wrap">${hubBanner(h, '../')}</div>`).join('\n')}
+${pages.length ? `<section class="topic-sec">
+<h2 class="topic-sec-title">衛教主題<span>${pages.length}</span></h2>
+<div class="cards">
+${pageCards}
+</div>
+</section>` : ''}
+<section class="topic-sec">
+<h2 class="topic-sec-title">相關文章<span>${posts.length}</span></h2>
+<div class="cards">
+${posts.map(a => topicPostCard(a, '../')).join('\n')}
+</div>
+</section>
+<nav class="topic-others" aria-label="其他主題"><h2>其他主題</h2><div class="topic-chips">${others}</div></nav>
+
+${shellFooter('../')}
+
+</body>
+</html>
+`;
+}
+function renderTopicsIndex() {
+  const url = `${BASE_URL}/topics.html`;
+  const title = '依主題找衛教與文章 — 呂侑穎醫師';
+  const desc = '心律不整、血壓、膽固醇、瘦瘦針、冠心病與支架等主題,一次看完呂侑穎醫師的衛教頁與相關文章。';
+  const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: `${BASE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: '主題', item: url },
+  ] };
+  const coll = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '依主題瀏覽', url, inLanguage: 'zh-TW', description: desc,
+    hasPart: TOPICS.map(t => ({ '@type': 'CollectionPage', name: t.name, url: `${BASE_URL}/topics/${t.slug}.html` })) };
+  const cards = TOPICS.map(t => `<a class="card" href="topics/${t.slug}.html">
+<div class="card-header">
+<div class="card-title">${escHtml(t.name)}</div>
+<div class="card-subtitle">${escHtml(t.desc)}</div>
+<div class="card-meta"><span>${pagesInTopic(t.slug).length} 個衛教主題</span><span>${postsInTopic(t.slug).length} 篇文章</span></div>
+</div>
+<div class="card-footer"><span class="read-btn">看這個主題 &rarr;</span></div>
+</a>`).join('\n');
+  return `${topicPageHead({ title, desc, url, jsonlds: [coll, breadcrumb], prefix: '' })}
+<body>
+
+${shellHeader('topics.html', '')}
+
+<nav class="crumb" aria-label="麵包屑"><a href="index.html">首頁</a><span class="sep">›</span><span class="cur">主題</span></nav>
+<div class="hero">
+<h1>依主題瀏覽</h1>
+<p>${escHtml(desc)}</p>
+</div>
+<div class="cards">
+${cards}
+</div>
+
+${shellFooter('')}
+
+</body>
+</html>
+`;
+}
+// 手寫衛教頁底部:「同主題最新文章」(最多 5 篇,依該頁主要主題;以註解標記,每次 build 重新產生,冪等)
+function placeTopicLatest() {
+  const [A, B] = ['<!--topic-latest-->', '<!--/topic-latest-->'];
+  let n = 0;
+  for (const [f, ts] of Object.entries(PAGE_TOPICS)) {
+    const p = path.join(ROOT, f);
+    if (!fs.existsSync(p)) continue;
+    let html = read(f);
+    const before = html;
+    html = html.replace(new RegExp(`\\s*${A}[\\s\\S]*?${B}\\s*`), '\n\n');
+    const t = TOPIC_BY[ts[0]];
+    const posts = postsInTopic(t.slug).slice(0, 5);
+    if (posts.length) {
+      const block = `${A}
+<nav class="topic-latest" id="topic-latest" aria-label="同主題最新文章">
+<div class="tl-head"><h2>同主題最新文章</h2><a class="topic-chip" href="topics/${t.slug}.html">${escHtml(t.name)}</a></div>
+<ul>
+${posts.map(a => `<li><a href="posts/${a.slug}.html">${escHtml(a.title)}</a>${a.date ? ` <time datetime="${a.date}">${a.date}</time>` : ''}</li>`).join('\n')}
+</ul>
+<a class="tl-more" href="topics/${t.slug}.html">看「${escHtml(t.name)}」全部 ${postsInTopic(t.slug).length} 篇文章與衛教 &rarr;</a>
+</nav>
+${B}`;
+      const anchor = ['<!--hub:', '<div class="share-bar">', '<section class="comments-wrap">', '<footer>'].find(x => html.includes(x));
+      const i = html.indexOf(anchor);
+      html = html.slice(0, i) + block + '\n\n' + html.slice(i);
+    }
+    if (html !== before) { write(f, html); n++; }
+  }
+  console.log(`  placeTopicLatest: ${n} page(s)`);
+}
+
+// ---------------------------------------------------------------------------
 // all clinical notes listing — posts.html
 // ---------------------------------------------------------------------------
 function renderNotesPage(articles) {
-  const cards = articles.map(a => `<a class="card" href="posts/${a.slug}.html">
+  const cards = articles.map(a => `<a class="card" href="posts/${a.slug}.html" data-topics="${escAttr((a.topics || []).join(' '))}">
 <div class="card-header">
 <span class="card-tag ${a.tagCls}">${escHtml(a.tagLabel)}</span>
 <div class="card-title">${escHtml(a.title)}</div>
@@ -1184,13 +1416,39 @@ ${shellHeader('posts.html', '')}
 <h1>臨床筆記</h1>
 <p>心臟醫學的臨床筆記與實證整理，涵蓋臨床試驗、指南、會議重點與醫療新知，來源為 ACC／AHA／ESC 等國際會議與最新指南。</p>
 </div>
+<div class="cat-filter topic-filter" role="group" aria-label="主題篩選">
+<button class="cat-chip active" data-topic="all" aria-pressed="true">全部</button>
+${TOPICS.map(t => `<button class="cat-chip" data-topic="${t.slug}" aria-pressed="false">${escHtml(t.name)}</button>`).join('\n')}
+</div>
 <div class="article-count">${articles.length} 篇文章</div>
+<p class="topic-filter-link" hidden><a href="topics.html">看這個主題的衛教頁與全部文章 &rarr;</a></p>
 
 <div class="cards">
 ${cards}
 </div>
 
 ${shellFooter('')}
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.topic-filter .cat-chip'));
+  var cards=[].slice.call(document.querySelectorAll('.cards .card'));
+  var count=document.querySelector('.article-count');
+  var link=document.querySelector('.topic-filter-link');
+  function apply(f,push){
+    if(!chips.some(function(c){return c.getAttribute('data-topic')===f;}))f='all';
+    var shown=0;
+    chips.forEach(function(c){var on=c.getAttribute('data-topic')===f;c.classList.toggle('active',on);c.setAttribute('aria-pressed',on?'true':'false');});
+    cards.forEach(function(card){var ok=f==='all'||(' '+card.getAttribute('data-topics')+' ').indexOf(' '+f+' ')!==-1;card.classList.toggle('is-hidden',!ok);if(ok)shown++;});
+    if(count)count.textContent=shown+' 篇文章';
+    if(link){link.hidden=f==='all';link.firstChild.href='topics/'+f+'.html';}
+    if(push&&history.replaceState){var u=new URL(location.href);if(f==='all')u.searchParams.delete('topic');else u.searchParams.set('topic',f);history.replaceState(null,'',u);}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-topic'),true);});});
+  var q=new URLSearchParams(location.search).get('topic');
+  if(q)apply(q,false);
+})();
+</script>
 
 </body>
 </html>
@@ -1466,7 +1724,7 @@ gtag('js', new Date());
 gtag('config', '${GA_ID}');
 </script>
 `;
-  const dirs = ['.', 'posts', 'featured'];
+  const dirs = ['.', 'posts', 'featured', 'topics'];
   let n = 0;
   for (const d of dirs) {
     const dir = path.join(ROOT, d);
@@ -1534,7 +1792,7 @@ const IMG_VARIANT_W = { 'tile-illo': 168, 'topic-illo': 336, 'card-illo': 336, '
 const IMG_EAGER = new Set(['topic-illo', 'article-hero', 'portrait-img']);
 function allHtmlFiles() {
   const out = [];
-  for (const dir of ['', 'posts', 'featured']) {
+  for (const dir of ['', 'posts', 'featured', 'topics']) {
     const abs = path.join(ROOT, dir);
     if (!fs.existsSync(abs)) continue;
     for (const f of fs.readdirSync(abs)) {
@@ -1667,6 +1925,19 @@ function renderSitemap(articles, featured, quizzes) {
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>`);
+  urls.push(`  <url>
+    <loc>${BASE_URL}/topics.html</loc>${lm(newest)}
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`);
+  for (const t of TOPICS) {
+    const d = [...postsInTopic(t.slug).map(postModified), ...pagesInTopic(t.slug).map(fileDateModified)].filter(Boolean).sort().pop() || null;
+    urls.push(`  <url>
+    <loc>${BASE_URL}/topics/${t.slug}.html</loc>${lm(d)}
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`);
+  }
   urls.push(`  <url>
     <loc>${BASE_URL}/clinic.html</loc>
     <lastmod>${TODAY}</lastmod>
@@ -1912,24 +2183,46 @@ ${shellFooter('')}
 // ---------------------------------------------------------------------------
 // 站內搜尋 — build 掃描各頁 title/description/keywords → search-index.json
 // ---------------------------------------------------------------------------
+// 欄位:t 標題、d 描述(副標)、k 關鍵字、u 網址、c 類別、tp 主題 slug 陣列、x 內文摘要(去標點,文章約 600 字;衛教頁=小標題)、dt 日期
+// 同義詞(data/synonyms.json)與主題清單由 renderSearchPage 內嵌在 search.html,不另外讀檔
+const SEARCH_BODY_CHARS = 600;
+const plainText = s => decodeAllEnt(String(s || '')).replace(/https?:\/\/[^\s，。、；）)】」]+/g, ' ').replace(/[━─▎•・①-⑳\s\p{P}\p{S}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 function buildSearchIndex(articles, quizzes) {
   const items = [];
-  const grab = (file, url, cat) => {
+  const hubTopics = slug => TOPICS.filter(t => (t.hubs || []).includes(slug)).map(t => t.slug);
+  const grab = (file, url, cat, extra = {}) => {
     if (!fs.existsSync(path.join(ROOT, file))) return;
     const html = read(file);
     const pick = re => { const m = html.match(re); return m ? m[1] : ''; };
-    const title = pick(/<title>([^<]*)<\/title>/).split(' — ')[0].trim();
-    const desc = pick(/name="description" content="([^"]*)"/);
-    const kw = pick(/name="keywords" content="([^"]*)"/);
-    if (title) items.push({ t: title, d: desc, k: kw, u: url, c: cat });
+    const title = decodeAllEnt(pick(/<title>([^<]*)<\/title>/).split(' — ')[0].trim());
+    const desc = decodeAllEnt(pick(/name="description" content="([^"]*)"/));
+    const kw = decodeAllEnt(pick(/name="keywords" content="([^"]*)"/));
+    if (!title) return;
+    const it = { t: title, d: desc, k: kw, u: url, c: cat };
+    for (const [k, v] of Object.entries(extra)) if (v && (!Array.isArray(v) || v.length)) it[k] = v;
+    items.push(it);
   };
-  for (const f of TOPIC_PAGES) grab(f, f, '衛教');
+  // 衛教頁:取 h2/h3 小標題當內文線索(例如 cath.html 的「費用與健保給付」)
+  const headingsOf = f => [...read(f).replace(/<(nav|footer|header)[\s\S]*?<\/\1>/g, '').matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)]
+    .map(m => plainText(m[1].replace(/<[^>]+>/g, ''))).filter(x => x && !/^(留言與回饋|同主題最新文章|常見問答)$/.test(x)).join(' ').slice(0, 400);
+  for (const f of TOPIC_PAGES) grab(f, f, '衛教', { tp: PAGE_TOPICS[f] || [], x: fs.existsSync(path.join(ROOT, f)) ? headingsOf(f) : '' });
   [['health.html', '衛教專區'], ['about.html', '醫師介紹'], ['clinic.html', '門診時刻表'], ['risk.html', '風險計算'], ['featured.html', '精選閱讀']].forEach(([f, c]) => grab(f, f, c));
-  for (const a of articles) grab(`posts/${a.slug}.html`, `posts/${a.slug}.html`, a.tagLabel || '文章');
+  for (const a of articles) grab(`posts/${a.slug}.html`, `posts/${a.slug}.html`, a.tagLabel || '文章', {
+    tp: a.topics || [],
+    k: [...(a.keywords || []), ...(a.meta || [])].join(' '),
+    x: plainText(a.body).slice(0, SEARCH_BODY_CHARS),
+    dt: a.date,
+  });
   for (const q of quizzes) grab(`quiz-${q.slug}.html`, `quiz-${q.slug}.html`, '測驗');
-  for (const h of HUBS) grab(`${h.slug}.html`, `${h.slug}.html`, '主題專區');
+  for (const h of HUBS) grab(`${h.slug}.html`, `${h.slug}.html`, '主題專區', { tp: hubTopics(h.slug) });
+  for (const t of TOPICS) grab(`topics/${t.slug}.html`, `topics/${t.slug}.html`, '主題', { tp: [t.slug] });
   write('search-index.json', JSON.stringify(items));
-  console.log(`  search-index.json: ${items.length} entries`);
+  console.log(`  search-index.json: ${items.length} entries, ${(fs.statSync(path.join(ROOT, 'search-index.json')).size / 1024).toFixed(1)} KB`);
+}
+function loadSynonyms() {
+  const p = path.join(ROOT, 'data', 'synonyms.json');
+  if (!fs.existsSync(p)) return [];
+  return JSON.parse(fs.readFileSync(p, 'utf8')).map(g => (g.related ? { t: g.terms, r: g.related } : { t: g.terms }));
 }
 
 function renderSearchPage() {
@@ -1962,6 +2255,10 @@ ${shellHeader('search.html', '')}
 
 ${shellFooter('')}
 
+<script>
+window.SEARCH_TOPICS=${JSON.stringify(TOPICS.map(t => ({ s: t.slug, n: t.name })))};
+window.SEARCH_SYNONYMS=${JSON.stringify(loadSynonyms())};
+</script>
 <script src="search.js"></script>
 
 </body>
@@ -1979,6 +2276,8 @@ function main() {
   const quizzes = loadQuizzes();
   const latest = loadLatest();
   HUBS = loadHubs();
+  loadTopics();
+  assertTopics(articles);
   console.log(`  ${featured.length} featured reads loaded`);
   const latestTitles = Array.isArray(latest) ? latest.map(x => x.title) : (latest ? [latest.title] : []);
   console.log(`  latest update: ${latestTitles.length ? latestTitles.join(' / ') : '(fallback to newest articles)'}`);
@@ -2021,6 +2320,11 @@ function main() {
     console.log(`  generated quizzes.html + ${quizzes.length} quiz page(s)`);
   }
 
+  fs.mkdirSync(path.join(ROOT, 'topics'), { recursive: true });
+  for (const t of TOPICS) write(`topics/${t.slug}.html`, renderTopicPage(t));
+  write('topics.html', renderTopicsIndex());
+  console.log(`  generated topics.html + ${TOPICS.length} topics/`);
+
   write('search.html', renderSearchPage());
   buildSearchIndex(articles, quizzes);
   console.log('  wrote search.html + search-index.json');
@@ -2038,6 +2342,7 @@ function main() {
   placeHubIllos();
   placeShare();
   placeHubLinks();
+  placeTopicLatest();
   placeArticleVideos();
   placeComments();
   placeAnalytics();

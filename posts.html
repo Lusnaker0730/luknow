@@ -48,6 +48,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <label for="nav-check" class="nav-burger"><span></span><span></span><span></span></label>
 <nav class="top" id="topnav">
 <a href="posts.html" class="active">全部</a>
+<a href="topics.html">依主題</a>
 <a href="trials.html">臨床試驗</a>
 <a href="guidelines.html">臨床指南</a>
 <a href="meetings.html">會議重點</a>
@@ -69,10 +70,31 @@ gtag('config', 'G-BC1Z8X6BQT');
 <h1>臨床筆記</h1>
 <p>心臟醫學的臨床筆記與實證整理，涵蓋臨床試驗、指南、會議重點與醫療新知，來源為 ACC／AHA／ESC 等國際會議與最新指南。</p>
 </div>
+<div class="cat-filter topic-filter" role="group" aria-label="主題篩選">
+<button class="cat-chip active" data-topic="all" aria-pressed="true">全部</button>
+<button class="cat-chip" data-topic="arrhythmia" aria-pressed="false">心律不整與暈厥</button>
+<button class="cat-chip" data-topic="blood-pressure" aria-pressed="false">血壓</button>
+<button class="cat-chip" data-topic="cholesterol" aria-pressed="false">膽固醇與血脂</button>
+<button class="cat-chip" data-topic="metabolic" aria-pressed="false">血糖、代謝與腎臟</button>
+<button class="cat-chip" data-topic="weight-loss" aria-pressed="false">減重與瘦瘦針</button>
+<button class="cat-chip" data-topic="coronary" aria-pressed="false">冠心病與支架</button>
+<button class="cat-chip" data-topic="heart-failure" aria-pressed="false">心臟衰竭</button>
+<button class="cat-chip" data-topic="stroke" aria-pressed="false">中風</button>
+<button class="cat-chip" data-topic="valve" aria-pressed="false">瓣膜與心肌疾病</button>
+<button class="cat-chip" data-topic="vascular" aria-pressed="false">血管與血栓</button>
+<button class="cat-chip" data-topic="nutrition" aria-pressed="false">飲食與保健品</button>
+<button class="cat-chip" data-topic="lifestyle" aria-pressed="false">運動與生活習慣</button>
+<button class="cat-chip" data-topic="tests" aria-pressed="false">檢查與檢驗</button>
+<button class="cat-chip" data-topic="medications" aria-pressed="false">用藥須知</button>
+<button class="cat-chip" data-topic="prevention" aria-pressed="false">長壽與預防保健</button>
+<button class="cat-chip" data-topic="women" aria-pressed="false">女性健康</button>
+<button class="cat-chip" data-topic="sleep" aria-pressed="false">睡眠</button>
+</div>
 <div class="article-count">152 篇文章</div>
+<p class="topic-filter-link" hidden><a href="topics.html">看這個主題的衛教頁與全部文章 &rarr;</a></p>
 
 <div class="cards">
-<a class="card" href="posts/af-anticoagulation-why.html">
+<a class="card" href="posts/af-anticoagulation-why.html" data-topics="arrhythmia stroke medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生說我有心房顫動,為什麼要吃抗凝血藥?吃了要注意什麼?</div>
@@ -81,7 +103,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/vitamin-b6-hand-numbness.html">
+<a class="card" href="posts/vitamin-b6-hand-numbness.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我每天吃 B 群,手怎麼越吃越麻?</div>
@@ -90,7 +112,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/cardiac-rehab-after-surgery-heart-failure.html">
+<a class="card" href="posts/cardiac-rehab-after-surgery-heart-failure.html" data-topics="heart-failure lifestyle valve">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我剛開完心臟,可以運動嗎?心臟手術後、心衰竭出院後,怎麼動才對</div>
@@ -99,7 +121,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/situational-syncope.html">
+<a class="card" href="posts/situational-syncope.html" data-topics="arrhythmia">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我爸半夜起來尿尿,昏倒在廁所,是心臟出問題嗎?</div>
@@ -108,7 +130,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/pancreatic-cancer-screening.html">
+<a class="card" href="posts/pancreatic-cancer-screening.html" data-topics="prevention tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,胰臟癌一發現就末期,我要不要去篩檢?</div>
@@ -117,7 +139,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/statin-coq10.html">
+<a class="card" href="posts/statin-coq10.html" data-topics="cholesterol medications nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,吃降膽固醇藥,一定要配 Q10 嗎?</div>
@@ -126,7 +148,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/calorie-restriction-vs-time-restricted-eating.html">
+<a class="card" href="posts/calorie-restriction-vs-time-restricted-eating.html" data-topics="weight-loss nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我要減肥,是少吃比較有效,還是 168 斷食比較有效?</div>
@@ -135,7 +157,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/adult-asthma-cat-allergy.html">
+<a class="card" href="posts/adult-asthma-cat-allergy.html" data-topics="prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我四十歲才得氣喘,會是家裡的貓嗎?可是我養很久了</div>
@@ -144,7 +166,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/heart-diet-mediterranean-dash.html">
+<a class="card" href="posts/heart-diet-mediterranean-dash.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我炸排骨便當淋了橄欖油,再配一杯紅酒,這樣算地中海飲食吧?顧心臟到底要怎麼吃</div>
@@ -153,7 +175,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/chronic-cough-heart.html">
+<a class="card" href="posts/chronic-cough-heart.html" data-topics="medications heart-failure">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我咳嗽咳好久,可能是什麼問題?</div>
@@ -162,7 +184,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/dental-antibiotic-prophylaxis-heart.html">
+<a class="card" href="posts/dental-antibiotic-prophylaxis-heart.html" data-topics="valve medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生說我有二尖瓣膜脫垂,看牙齒需要先吃抗生素嗎?</div>
@@ -171,7 +193,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/ccta-coronary-ct-who-needs.html">
+<a class="card" href="posts/ccta-coronary-ct-who-needs.html" data-topics="tests coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,什麼是冠狀動脈電腦斷層?什麼人適合做?和鈣化分數差在哪?</div>
@@ -180,7 +202,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/low-risk-blood-pressure-treatment.html">
+<a class="card" href="posts/low-risk-blood-pressure-treatment.html" data-topics="blood-pressure medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我血壓只有一點高、也沒其他毛病,真的要吃藥嗎?</div>
@@ -189,7 +211,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/lower-is-better-health-numbers.html">
+<a class="card" href="posts/lower-is-better-health-numbers.html" data-topics="blood-pressure cholesterol metabolic">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,血壓是越低越好嗎?血糖、膽固醇、三酸甘油酯、蛋白尿呢?</div>
@@ -198,7 +220,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/fasting-blood-test-cholesterol.html">
+<a class="card" href="posts/fasting-blood-test-cholesterol.html" data-topics="tests cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫師,驗血為什麼要空腹?驗膽固醇可以吃東西嗎?</div>
@@ -207,7 +229,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/hypertension-how-to-lower.html">
+<a class="card" href="posts/hypertension-how-to-lower.html" data-topics="blood-pressure">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,怎麼知道我有高血壓?要怎麼降下來?</div>
@@ -216,7 +238,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/daily-steps.html">
+<a class="card" href="posts/daily-steps.html" data-topics="lifestyle">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫師,每天要走幾步才夠?步數可以當作心臟的生命徵象嗎?</div>
@@ -225,7 +247,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/hypnotics-addiction.html">
+<a class="card" href="posts/hypnotics-addiction.html" data-topics="sleep medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫師,安眠藥都一樣嗎?哪些沒有成癮性?</div>
@@ -234,7 +256,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/snoring-sleep-test.html">
+<a class="card" href="posts/snoring-sleep-test.html" data-topics="sleep tests arrhythmia">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我打呼很大聲,要不要去做睡眠檢查?</div>
@@ -243,7 +265,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/hs-crp.html">
+<a class="card" href="posts/hs-crp.html" data-topics="tests prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫師,hs-CRP 是什麼?健檢發現 hs-CRP 升高要怎麼辦?</div>
@@ -252,7 +274,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/bp-home-measure.html">
+<a class="card" href="posts/bp-home-measure.html" data-topics="blood-pressure tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,血壓要怎麼量?量哪一手?什麼時候量?</div>
@@ -261,7 +283,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-alcohol.html">
+<a class="card" href="posts/glp1-alcohol.html" data-topics="weight-loss lifestyle">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">醫生,我想戒酒,瘦瘦針會有幫助嗎?</div>
@@ -270,7 +292,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-naion.html">
+<a class="card" href="posts/glp1-naion.html" data-topics="weight-loss medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">打瘦瘦針會失明嗎?FDA 要求 GLP-1 藥物加註視神經缺血(NAION)風險</div>
@@ -279,7 +301,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/tmao-heart.html">
+<a class="card" href="posts/tmao-heart.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">TMAO 是心臟病新兇手?吃蛋、紅肉、魚要擔心嗎?最新研究怎麼說</div>
@@ -288,7 +310,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/menopause-nonhormonal.html">
+<a class="card" href="posts/menopause-nonhormonal.html" data-topics="women medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">更年期熱潮紅不想吃荷爾蒙怎麼辦?歐洲婦科學會的非荷爾蒙治療建議</div>
@@ -297,7 +319,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/lean-fatty-liver.html">
+<a class="card" href="posts/lean-fatty-liver.html" data-topics="metabolic">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">不胖也會脂肪肝:瘦子的脂肪肝比較沒關係嗎?</div>
@@ -306,7 +328,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/nr-parkinson-nopark.html">
+<a class="card" href="posts/nr-parkinson-nopark.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">抗老保健品 NR 治帕金森氏症:吃一年,結果比安慰劑還差</div>
@@ -315,7 +337,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/kids-glp1-semaglutide.html">
+<a class="card" href="posts/kids-glp1-semaglutide.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">小孩能不能打瘦瘦針?6 到 12 歲兒童打週纖達的新試驗</div>
@@ -324,7 +346,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/early-onset-crc-obesity.html">
+<a class="card" href="posts/early-onset-crc-obesity.html" data-topics="prevention weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">50 歲前得大腸癌的人變多,和肥胖有關嗎?</div>
@@ -333,7 +355,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/twic-2026-11-15.html">
+<a class="card" href="posts/twic-2026-11-15.html" data-topics="stroke cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">【醫療新知・醫師版】心臟研究導覽(2026/11/15–21):XIa 抑制劑 asundexian 上市、長者停 statin STREAM 的設計爭議</div>
@@ -342,7 +364,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/microplastics-cancer.html">
+<a class="card" href="posts/microplastics-cancer.html" data-topics="prevention lifestyle">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">塑膠微粒、塑化劑會傷身嗎?證據與怎麼避免</div>
@@ -351,7 +373,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/bariatric-vs-glp1-lean-mass.html">
+<a class="card" href="posts/bariatric-vs-glp1-lean-mass.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">減重手術 vs 瘦瘦針:瘦下來的是油還是肌肉?</div>
@@ -360,7 +382,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/hpylori-gastric-cancer.html">
+<a class="card" href="posts/hpylori-gastric-cancer.html" data-topics="prevention tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">國健署糞便抗原檢測胃幽門螺旋桿菌,我應該做嗎?</div>
@@ -369,7 +391,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/dysautonomia.html">
+<a class="card" href="posts/dysautonomia.html" data-topics="arrhythmia">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">自律神經失調是什麼病?心臟科醫師教你分辨、診斷和治療</div>
@@ -378,7 +400,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/dementia-prevention.html">
+<a class="card" href="posts/dementia-prevention.html" data-topics="prevention lifestyle">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">預防失智怎麼做?14 個能改的風險因子,一半也傷心臟</div>
@@ -387,7 +409,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/zoster-vaccine-dementia.html">
+<a class="card" href="posts/zoster-vaccine-dementia.html" data-topics="prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">皰疹病毒跟失智有關?帶狀皰疹疫苗可能有額外好處</div>
@@ -396,7 +418,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/hair-loss-minoxidil.html">
+<a class="card" href="posts/hair-loss-minoxidil.html" data-topics="medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">頭髮一直掉怎麼辦?先分清楚是哪一種,口服生髮藥心臟要注意什麼</div>
@@ -405,7 +427,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-knee-oa.html">
+<a class="card" href="posts/glp1-knee-oa.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針減重可以改善退化性關節炎嗎?retatrutide 與週纖達的膝蓋痛試驗</div>
@@ -414,7 +436,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/stroke-warning-signs.html">
+<a class="card" href="posts/stroke-warning-signs.html" data-topics="stroke">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">中風前兆有哪些?這些突然出現的症狀,就算很快好了也要打 119</div>
@@ -423,7 +445,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/psa-high-not-cancer.html">
+<a class="card" href="posts/psa-high-not-cancer.html" data-topics="tests prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">健檢 PSA 偏高,先別慌:哪些不是癌症的原因會影響 PSA?下一步怎麼做</div>
@@ -432,7 +454,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/optimal-stroke-bp.html">
+<a class="card" href="posts/optimal-stroke-bp.html" data-topics="blood-pressure stroke">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">中風過,血壓要降到 120 以下嗎?OPTIMAL-STROKE 試驗的結果與實際做法</div>
@@ -441,7 +463,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/zeus-full.html">
+<a class="card" href="posts/zeus-full.html" data-topics="coronary metabolic">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">發炎指標降了,未證實能減少心血管事件:ZEUS 試驗完整結果</div>
@@ -450,7 +472,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/twic-2026-11-08.html">
+<a class="card" href="posts/twic-2026-11-08.html" data-topics="valve heart-failure coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">【醫療新知・醫師版】心臟研究導覽(2026/11/8–14):中度主動脈瓣狹窄 TAVR、低劑量 digoxin 與停藥、CTO-PCI 10 年、CCTA 導引 PCI</div>
@@ -459,7 +481,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/optimal-diabetes-bp.html">
+<a class="card" href="posts/optimal-diabetes-bp.html" data-topics="blood-pressure metabolic">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">有糖尿病,血壓要降到 120 以下嗎?OPTIMAL-DIABETES 試驗的結果與實際做法</div>
@@ -468,7 +490,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/lpa-horizon-full.html">
+<a class="card" href="posts/lpa-horizon-full.html" data-topics="cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">脂蛋白(a) 降了近八成,心血管事件卻沒有減少:Lp(a)HORIZON 完整結果</div>
@@ -477,7 +499,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/statin-stop-elderly.html">
+<a class="card" href="posts/statin-stop-elderly.html" data-topics="cholesterol medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">70 歲以上,沒有心血管疾病,史他汀可以停嗎?</div>
@@ -486,7 +508,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/er-chest-pain.html">
+<a class="card" href="posts/er-chest-pain.html" data-topics="coronary tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">胸痛掛急診,為什麼抽兩次血還要等五小時?急診醫師在做什麼</div>
@@ -495,7 +517,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/wegovy-to-mounjaro.html">
+<a class="card" href="posts/wegovy-to-mounjaro.html" data-topics="weight-loss medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">週纖達換猛健樂,要從最低劑量 2.5 毫克重來嗎?換藥劑量怎麼接</div>
@@ -504,7 +526,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/familial-hypercholesterolemia.html">
+<a class="card" href="posts/familial-hypercholesterolemia.html" data-topics="cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">什麼是家族性高膽固醇血症?什麼人可能是?要怎麼治療?</div>
@@ -513,7 +535,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/coffee-chocolate-skin.html">
+<a class="card" href="posts/coffee-chocolate-skin.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">愛喝咖啡或愛吃巧克力,皮膚會變黑嗎?研究這樣說</div>
@@ -522,7 +544,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/leqvio-inclisiran.html">
+<a class="card" href="posts/leqvio-inclisiran.html" data-topics="cholesterol medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">降膽固醇,一針 6 到 7 萬的樂脂益有什麼功效?誰適合,誰不適合?</div>
@@ -531,7 +553,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/troponin-false-high.html">
+<a class="card" href="posts/troponin-false-high.html" data-topics="tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">健檢驗出心肌旋轉蛋白偏高,先別慌,可能是「假性偏高」</div>
@@ -540,7 +562,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/kidney-stone-diet.html">
+<a class="card" href="posts/kidney-stone-diet.html" data-topics="nutrition metabolic">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">腎結石怎麼吃?不用嚴格戒草酸,先做好喝水、吃夠鈣、少鹽這幾件事</div>
@@ -549,7 +571,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-pmos.html">
+<a class="card" href="posts/glp1-pmos.html" data-topics="weight-loss women metabolic">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針能治多囊性卵巢症候群嗎?PMOS 的四個治療目標,與「會不會比較好懷孕」</div>
@@ -558,7 +580,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/twic-2026-11-01.html">
+<a class="card" href="posts/twic-2026-11-01.html" data-topics="arrhythmia tests coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">【醫療新知・醫師版】心臟研究導覽(2026/11/1–7):暈厥心電圖貼片、年輕人高 CAC、CAC 加進 PREVENT、左束支起搏</div>
@@ -567,7 +589,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/fatty-liver-fibrosis.html">
+<a class="card" href="posts/fatty-liver-fibrosis.html" data-topics="metabolic tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">健檢發現脂肪肝,下一步怎麼做?抽血和肝臟彈性檢查評估纖維化風險</div>
@@ -576,7 +598,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/flowpromote-plaque-regression.html">
+<a class="card" href="posts/flowpromote-plaque-regression.html" data-topics="cholesterol coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">膽固醇降更低,血管斑塊真的會變小?FLOWPROMOTE 試驗與冠心病人的目標值</div>
@@ -585,7 +607,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/high-dose-flu-vaccine.html">
+<a class="card" href="posts/high-dose-flu-vaccine.html" data-topics="prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">長輩要打高劑量流感疫苗嗎?比較能防住院嗎?今年公費怎麼打</div>
@@ -594,7 +616,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/osteosarcopenia.html">
+<a class="card" href="posts/osteosarcopenia.html" data-topics="lifestyle prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">骨鬆加肌少:長輩跌倒骨折的雙重危機——在家怎麼自我檢查、怎麼預防</div>
@@ -603,7 +625,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/creatine-middle-age.html">
+<a class="card" href="posts/creatine-middle-age.html" data-topics="nutrition lifestyle">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">中年以後吃肌酸,顧肌肉也顧腦袋?減重時保肌肉、抽血肌酸酐變高怎麼看</div>
@@ -612,7 +634,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/women-resistance-training.html">
+<a class="card" href="posts/women-resistance-training.html" data-topics="lifestyle women">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">女生重訓,心臟也受惠?11.7 萬名女性追蹤 14 年:心肌梗塞少四成多</div>
@@ -621,7 +643,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/elderly-bp-guideline-2026.html">
+<a class="card" href="posts/elderly-bp-guideline-2026.html" data-topics="blood-pressure">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">長輩血壓要降到多少?2026 台灣高血壓學會長者高血壓指引重點</div>
@@ -630,7 +652,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/female-life-stage.html">
+<a class="card" href="posts/female-life-stage.html" data-topics="women blood-pressure prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">女性護心要分階段:初經、懷孕、更年期、停經後,各要注意什麼?</div>
@@ -639,7 +661,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/vitamin-k2-d3-cac.html">
+<a class="card" href="posts/vitamin-k2-d3-cac.html" data-topics="nutrition coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">維他命 K2 加 D3,能讓冠狀動脈鈣化長慢一點嗎?DANCODE 試驗</div>
@@ -648,7 +670,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/iron-supplement.html">
+<a class="card" href="posts/iron-supplement.html" data-topics="nutrition tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">缺鐵怎麼補才對?鐵蛋白怎麼看、隔天吃、要不要配維他命 C</div>
@@ -657,7 +679,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/twic-2026-10-25.html">
+<a class="card" href="posts/twic-2026-10-25.html" data-topics="coronary valve heart-failure">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">【醫療新知・醫師版】心臟研究導覽(2026/10/25–31):STEMI 再通時機、非阻塞型 HCM、TRIC-I-HF 三尖瓣修補、AI 問診</div>
@@ -666,7 +688,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/vaccines-together.html">
+<a class="card" href="posts/vaccines-together.html" data-topics="prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">流感、肺炎鏈球菌、新冠疫苗可以一起打嗎?研究與接種指引怎麼說</div>
@@ -675,7 +697,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/twic-2026-10-18.html">
+<a class="card" href="posts/twic-2026-10-18.html" data-topics="valve heart-failure cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">【醫療新知・醫師版】本週心臟研究導覽(2026/10/18–24):anselamimab、ACACIA-HCM、DanGer Shock 成本、VESALIUS 死亡分析</div>
@@ -684,7 +706,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/vesalius.html">
+<a class="card" href="posts/vesalius.html" data-topics="cholesterol medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">還沒心肌梗塞,就該積極降膽固醇嗎?VESALIUS-CV 試驗告訴我們什麼</div>
@@ -693,7 +715,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/womens-kidney.html">
+<a class="card" href="posts/womens-kidney.html" data-topics="metabolic women tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">肌酸酐正常,腎臟就沒事?女性看腎功能要注意的事</div>
@@ -702,7 +724,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/retatrutide-triumph.html">
+<a class="card" href="posts/retatrutide-triumph.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">三重促效劑 retatrutide:TRIUMPH 試驗的效果與限制</div>
@@ -711,7 +733,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/orforglipron-achieve.html">
+<a class="card" href="posts/orforglipron-achieve.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">新的禮來口服瘦瘦藥,ACHIEVE 試驗告訴我們什麼?</div>
@@ -720,7 +742,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/wegovy-vs-rybelsus.html">
+<a class="card" href="posts/wegovy-vs-rybelsus.html" data-topics="weight-loss medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">週纖達和瑞倍適差在哪?一樣是 semaglutide,為什麼一個打針、一個要空腹吃?</div>
@@ -729,7 +751,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/mounjaro-vs-wegovy.html">
+<a class="card" href="posts/mounjaro-vs-wegovy.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">猛健樂和週纖達差在哪?機轉、效果和試驗結果一次看懂</div>
@@ -738,7 +760,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/cgm-type2-no-insulin.html">
+<a class="card" href="posts/cgm-type2-no-insulin.html" data-topics="metabolic tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">沒打胰島素,也需要戴連續血糖監測嗎?NEJM 試驗:半年糖化血色素多降 0.9</div>
@@ -747,7 +769,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/iron-deficiency-hba1c.html">
+<a class="card" href="posts/iron-deficiency-hba1c.html" data-topics="metabolic tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">缺鐵會讓糖化血色素「假性偏高」?糖化血色素和血糖對不上時,留意缺鐵與貧血</div>
@@ -756,7 +778,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/early-onset-diabetes-remission.html">
+<a class="card" href="posts/early-onset-diabetes-remission.html" data-topics="metabolic weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">年輕就得糖尿病,還可逆嗎?低熱量飲食加運動,24 週時一半的人達到緩解</div>
@@ -765,7 +787,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/pregnancy-hypertension-heart.html">
+<a class="card" href="posts/pregnancy-hypertension-heart.html" data-topics="women blood-pressure prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">懷孕時血壓高,生完就沒事了嗎?妊娠高血壓、子癲前症與日後的心臟風險</div>
@@ -774,7 +796,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/sugary-drinks-cancer.html">
+<a class="card" href="posts/sugary-drinks-cancer.html" data-topics="nutrition prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">喝含糖飲料會致癌嗎?胃癌風險「2.45 倍」背後的真實數字</div>
@@ -783,7 +805,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/cac-score-rise-on-statin.html">
+<a class="card" href="posts/cac-score-rise-on-statin.html" data-topics="tests cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">「醫師,我吃了降膽固醇藥,鈣化分數怎麼反而變高?」</div>
@@ -792,7 +814,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/dha-brain-dementia-trial.html">
+<a class="card" href="posts/dha-brain-dementia-trial.html" data-topics="nutrition prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">每天吃高劑量魚油 DHA 能顧大腦嗎?</div>
@@ -801,7 +823,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/calorie-restriction-longevity.html">
+<a class="card" href="posts/calorie-restriction-longevity.html" data-topics="prevention nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">少吃真的能活更久嗎?從老鼠、猴子到人類的熱量限制研究</div>
@@ -810,7 +832,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-stopping.html">
+<a class="card" href="posts/glp1-stopping.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針可以停嗎?停藥後如何管理復胖風險——停藥前就該準備的三件事</div>
@@ -819,7 +841,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/urine-albumin-heart.html">
+<a class="card" href="posts/urine-albumin-heart.html" data-topics="tests metabolic heart-failure">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">一個便宜的尿液檢查:尿液白蛋白,是腎臟也是心臟衰竭的早期警訊</div>
@@ -828,7 +850,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/mced-blood-cancer-screening.html">
+<a class="card" href="posts/mced-blood-cancer-screening.html" data-topics="prevention tests">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">抽一管血篩多種癌症,能減少晚期癌症嗎?14 萬人大型試驗 NHS-Galleri 結果</div>
@@ -837,7 +859,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-sleep-apnea.html">
+<a class="card" href="posts/glp1-sleep-apnea.html" data-topics="sleep weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針能改善睡眠呼吸中止嗎?打呼、心臟與最新研究一次看懂</div>
@@ -846,7 +868,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/statin-side-effects.html">
+<a class="card" href="posts/statin-side-effects.html" data-topics="cholesterol medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">吃降膽固醇藥(史他汀)副作用很多?大型雙盲試驗告訴你:哪些是真的、哪些是誤會</div>
@@ -855,7 +877,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/testosterone-heart.html">
+<a class="card" href="posts/testosterone-heart.html" data-topics="medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">中年男性補睪固酮,心臟安全嗎?大型試驗、最新研究與追蹤重點</div>
@@ -864,7 +886,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/flavonoid-vascular.html">
+<a class="card" href="posts/flavonoid-vascular.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">多吃類黃酮食物,對血管有幫助嗎?茶、莓果、可可的研究怎麼說</div>
@@ -873,7 +895,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-diet.html">
+<a class="card" href="posts/glp1-diet.html" data-topics="weight-loss nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">打瘦瘦針期間該怎麼吃?蛋白質先吃夠、搭配肌力訓練、水要喝夠</div>
@@ -882,7 +904,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/coffee-liver.html">
+<a class="card" href="posts/coffee-liver.html" data-topics="nutrition metabolic">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">喝咖啡護肝是真的嗎?35 萬人研究:常喝咖啡的人,肝硬化、肝癌風險較低</div>
@@ -891,7 +913,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/pad-early-detection.html">
+<a class="card" href="posts/pad-early-detection.html" data-topics="vascular">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">走路腿痠、休息就好?全球估計逾 3 億人有下肢周邊動脈疾病:哪些人該做踝肱指數?</div>
@@ -900,7 +922,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/bp-deprescribing-frail-elderly.html">
+<a class="card" href="posts/bp-deprescribing-frail-elderly.html" data-topics="blood-pressure medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">長輩血壓偏低、降血壓藥吃好幾種,可以減藥嗎?最新研究這樣說</div>
@@ -909,7 +931,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-switching.html">
+<a class="card" href="posts/glp1-switching.html" data-topics="weight-loss medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針怎麼換?猛健樂、週纖達、善纖達換藥的 6 個細節</div>
@@ -918,7 +940,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-gi-side-effects.html">
+<a class="card" href="posts/glp1-gi-side-effects.html" data-topics="weight-loss medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針噁心、拉肚子、便祕怎麼辦?腸胃副作用對策一次看懂</div>
@@ -927,7 +949,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/eecp.html">
+<a class="card" href="posts/eecp.html" data-topics="coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">EECP 體外反搏:誰適合做?效果、療程次數與副作用</div>
@@ -936,7 +958,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/edible-birds-nest.html">
+<a class="card" href="posts/edible-birds-nest.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">燕窩到底補什麼?心臟科醫師翻完研究的心得</div>
@@ -945,7 +967,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/keto-ldl-lmhr.html">
+<a class="card" href="posts/keto-ldl-lmhr.html" data-topics="cholesterol nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">生酮後膽固醇飆高,真的沒關係嗎?</div>
@@ -954,7 +976,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/lifestyle-cancer-heart.html">
+<a class="card" href="posts/lifestyle-cancer-heart.html" data-topics="lifestyle prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">同一套好習慣,護心也防癌</div>
@@ -963,7 +985,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/cv-diet-supplement-evidence.html">
+<a class="card" href="posts/cv-diet-supplement-evidence.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">哪些食物、保健品真的護心?</div>
@@ -972,7 +994,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/fish-oil-how-to-choose.html">
+<a class="card" href="posts/fish-oil-how-to-choose.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">魚油怎麼挑?看懂標籤 5 個數字——顧心臟、顧大腦各買哪種</div>
@@ -981,7 +1003,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/creatine-resistance-training.html">
+<a class="card" href="posts/creatine-resistance-training.html" data-topics="nutrition lifestyle">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">重訓配肌酸,到底加不加分?——最新統合分析:力量、肌肉真的多長,而且不傷腎</div>
@@ -990,7 +1012,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/pvi-sham-af.html">
+<a class="card" href="posts/pvi-sham-af.html" data-topics="arrhythmia">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">會議重點|PVI-SHAM-AF:史上最大「假手術」對照試驗,結果連主持人都跌破眼鏡</div>
@@ -999,7 +1021,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/pomelo-drug-interaction.html">
+<a class="card" href="posts/pomelo-drug-interaction.html" data-topics="medications nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">中秋吃柚子,心臟病的藥還能不能配?——關鍵不是「哪種柚」,是「你吃什麼藥」</div>
@@ -1008,7 +1030,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/cardiac-rehab-chd.html">
+<a class="card" href="posts/cardiac-rehab-chd.html" data-topics="coronary lifestyle">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">得過心臟病,運動不是「養病」而是「處方」——Cochrane 大改版怎麼說?</div>
@@ -1017,7 +1039,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/bp-medication-timing.html">
+<a class="card" href="posts/bp-medication-timing.html" data-topics="blood-pressure medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">血壓藥早上吃好、還是睡前吃好?證據講清楚,再教你怎麼量身決定</div>
@@ -1026,7 +1048,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/cholesterol-dementia.html">
+<a class="card" href="posts/cholesterol-dementia.html" data-topics="cholesterol medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">膽固醇降太低,真的會失智嗎?把證據攤開來看</div>
@@ -1035,7 +1057,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/circadian-blood-pressure.html">
+<a class="card" href="posts/circadian-blood-pressure.html" data-topics="blood-pressure">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">血壓有生理時鐘:為什麼「晚上降不下來」比你想的更危險?</div>
@@ -1044,7 +1066,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/taiwan-young-mi-trend.html">
+<a class="card" href="posts/taiwan-young-mi-trend.html" data-topics="coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">台灣心肌梗塞真的「年輕化」了嗎?從陳建州事件看實證數據</div>
@@ -1053,7 +1075,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/diet-vs-exercise-cardiometabolic.html">
+<a class="card" href="posts/diet-vs-exercise-cardiometabolic.html" data-topics="lifestyle nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">飲食 vs 運動,護心哪個重要?兩個一定要一起做嗎?</div>
@@ -1062,7 +1084,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/semaglutide-inflammation-select.html">
+<a class="card" href="posts/semaglutide-inflammation-select.html" data-topics="weight-loss coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針不只是「瘦」:semaglutide 抗發炎護心的新證據</div>
@@ -1071,7 +1093,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-dose-titration.html">
+<a class="card" href="posts/glp1-dose-titration.html" data-topics="weight-loss medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針要不要「照月加量」?五位肥胖醫學專家的劑量調整實務</div>
@@ -1080,7 +1102,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/xylitol-cardiovascular-risk.html">
+<a class="card" href="posts/xylitol-cardiovascular-risk.html" data-topics="nutrition">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">木糖醇(xylitol)與心血管風險:天然代糖不等於零風險</div>
@@ -1089,7 +1111,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/pelacarsen-lpa-horizon-2026.html">
+<a class="card" href="posts/pelacarsen-lpa-horizon-2026.html" data-topics="cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">降 Lp(a) 能救心臟嗎？pelacarsen 第一個大型結果試驗踩了剎車</div>
@@ -1098,7 +1120,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/perioperative-cardiac-noncardiac-surgery.html">
+<a class="card" href="posts/perioperative-cardiac-noncardiac-surgery.html" data-topics="medications tests">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">非心臟手術前的心血管評估與用藥:2024 ACC/AHA 指南重點(附 ESC 對照)</div>
@@ -1107,7 +1129,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/esc2026-structural-coronary-interventions.html">
+<a class="card" href="posts/esc2026-structural-coronary-interventions.html" data-topics="valve coronary">
 <div class="card-header">
 <span class="card-tag meeting">Meeting Highlights</span>
 <div class="card-title">ESC 2026 結構性與冠狀動脈介入九大重點:TRIC-I-HF、REBOOT-PARADOX 與第五版心肌梗塞通用定義</div>
@@ -1116,7 +1138,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/esc2026-cvd-ckd-guideline.html">
+<a class="card" href="posts/esc2026-cvd-ckd-guideline.html" data-topics="metabolic heart-failure">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">ESC 2026 心血管疾病與慢性腎臟病指南:心腎共病第一份聯合指南(STAMP 五步驟)</div>
@@ -1125,7 +1147,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/esc2026-heart-failure-guideline.html">
+<a class="card" href="posts/esc2026-heart-failure-guideline.html" data-topics="heart-failure">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">ESC 2026 心臟衰竭治療指南重點:新定義、新用藥架構(FMT／AMT／GDIT)與新證據分級</div>
@@ -1134,7 +1156,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/react-silent-atherosclerosis.html">
+<a class="card" href="posts/react-silent-atherosclerosis.html" data-topics="coronary tests prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">超過一半「健康」成年人已有沉默的動脈硬化:REACT 研究(NEJM 2026)</div>
@@ -1143,7 +1165,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/esc2026-fuster-trial-summary.html">
+<a class="card" href="posts/esc2026-fuster-trial-summary.html" data-topics="valve arrhythmia blood-pressure">
 <div class="card-header">
 <span class="card-tag meeting">Meeting Highlights</span>
 <div class="card-title">ESC 2026 十大試驗總覽:Fuster 與四位專家的對談重點</div>
@@ -1152,7 +1174,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/staree-statin-elderly-2026.html">
+<a class="card" href="posts/staree-statin-elderly-2026.html" data-topics="cholesterol prevention">
 <div class="card-header">
 <span class="card-tag meeting">Meeting Highlights</span>
 <div class="card-title">70 歲以上還需要吃史他汀嗎？STAREE 試驗：長者一級預防，心血管事件降三成</div>
@@ -1161,7 +1183,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/alcohol-health-mayo-2026.html">
+<a class="card" href="posts/alcohol-health-mayo-2026.html" data-topics="lifestyle">
 <div class="card-header">
 <span class="card-tag podcast">Podcast</span>
 <div class="card-title">酒精對身體的影響：喝酒真的有「護心」好處嗎？</div>
@@ -1170,7 +1192,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/zeus-inflammation.html">
+<a class="card" href="posts/zeus-inflammation.html" data-topics="coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">抗發炎能救心臟嗎？ZEUS 試驗給了一個潑冷水的答案</div>
@@ -1179,7 +1201,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/fish-oil-evidence.html">
+<a class="card" href="posts/fish-oil-evidence.html" data-topics="nutrition cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">魚油到底能不能顧心臟？一個大試驗說能、一個說不能</div>
@@ -1188,7 +1210,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-dementia.html">
+<a class="card" href="posts/glp1-dementia.html" data-topics="weight-loss prevention">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">瘦瘦針能預防失智嗎？觀察研究看好，第一個大型試驗卻踩了剎車</div>
@@ -1197,7 +1219,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/dcb-bifurcation.html">
+<a class="card" href="posts/dcb-bifurcation.html" data-topics="coronary">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">冠狀動脈分岔病灶：能不能用「藥物塗層氣球」少放一根支架？</div>
@@ -1206,7 +1228,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/afib-ablation-anticoagulation.html">
+<a class="card" href="posts/afib-ablation-anticoagulation.html" data-topics="arrhythmia stroke medications">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">心房顫動電燒成功後，「薄血藥」還要吃一輩子嗎？</div>
@@ -1215,7 +1237,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/dyslipidemia-older-adults-2026.html">
+<a class="card" href="posts/dyslipidemia-older-adults-2026.html" data-topics="cholesterol">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">2026 血脂新指南：年紀大了，膽固醇還要不要積極控制？</div>
@@ -1224,7 +1246,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1-skin-inflammation.html">
+<a class="card" href="posts/glp1-skin-inflammation.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag news">醫療新知</span>
 <div class="card-title">GLP-1 藥物不只減重？可能直接改善乾癬等皮膚發炎</div>
@@ -1233,7 +1255,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/parallax-cardiac-ct-2026.html">
+<a class="card" href="posts/parallax-cardiac-ct-2026.html" data-topics="tests coronary">
 <div class="card-header">
 <span class="card-tag podcast">Podcast</span>
 <div class="card-title">冠狀動脈 CT 2026：從風險分數到斑塊精準化（Parallax Ep 162）</div>
@@ -1242,7 +1264,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/aad-mechanism-razavi.html">
+<a class="card" href="posts/aad-mechanism-razavi.html" data-topics="arrhythmia medications">
 <div class="card-header">
 <span class="card-tag guideline">Teaching</span>
 <div class="card-title">Razavi 抗心律不整藥物機轉課 - 從動作電位讀懂所有 AAD</div>
@@ -1251,7 +1273,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/ehra-aad-compendium.html">
+<a class="card" href="posts/ehra-aad-compendium.html" data-topics="arrhythmia medications">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">EHRA 抗心律不整藥物實用大全 - 消融時代為何仍需要 AAD</div>
@@ -1260,7 +1282,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/diastology-ase2025.html">
+<a class="card" href="posts/diastology-ase2025.html" data-topics="tests heart-failure">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">2025 ASE 超音波舒張期評估指南</div>
@@ -1269,7 +1291,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/longevity-mayo.html">
+<a class="card" href="posts/longevity-mayo.html" data-topics="nutrition prevention">
 <div class="card-header">
 <span class="card-tag podcast">Podcast</span>
 <div class="card-title">為長壽而吃：Mayo Clinic 心臟科醫師的 NEWS 法則</div>
@@ -1278,7 +1300,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/ehra2026-boveda.html">
+<a class="card" href="posts/ehra2026-boveda.html" data-topics="arrhythmia">
 <div class="card-header">
 <span class="card-tag meeting">Meeting Highlights</span>
 <div class="card-title">EHRA 2026：六大將改變實務的試驗</div>
@@ -1287,7 +1309,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/cspcrt.html">
+<a class="card" href="posts/cspcrt.html" data-topics="arrhythmia heart-failure">
 <div class="card-header">
 <span class="card-tag trial">Expert Commentary</span>
 <div class="card-title">導引系統節律治療（CSP）：取代或輔助 CRT？</div>
@@ -1296,7 +1318,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/pe2026.html">
+<a class="card" href="posts/pe2026.html" data-topics="vascular">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">2026 AHA/ACC 急性肺栓塞指南</div>
@@ -1305,7 +1327,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/alert.html">
+<a class="card" href="posts/alert.html" data-topics="valve">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">ALERT 試驗</div>
@@ -1314,7 +1336,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/lipid.html">
+<a class="card" href="posts/lipid.html" data-topics="cholesterol">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">2026 ACC/AHA 血脂異常管理指南</div>
@@ -1323,7 +1345,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/champion.html">
+<a class="card" href="posts/champion.html" data-topics="arrhythmia stroke">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">CHAMPION-AF 試驗</div>
@@ -1332,7 +1354,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/protavi.html">
+<a class="card" href="posts/protavi.html" data-topics="valve coronary">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">PRO-TAVI 試驗</div>
@@ -1341,7 +1363,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/dtu.html">
+<a class="card" href="posts/dtu.html" data-topics="coronary">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">STEMI-DTU 試驗</div>
@@ -1350,7 +1372,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/bcis3.html">
+<a class="card" href="posts/bcis3.html" data-topics="coronary">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">CHIP-BCIS3 試驗</div>
@@ -1359,7 +1381,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/trifr.html">
+<a class="card" href="posts/trifr.html" data-topics="valve heart-failure">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">TRI-FR 試驗 — 2 年追蹤結果</div>
@@ -1368,7 +1390,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/acc26hour.html">
+<a class="card" href="posts/acc26hour.html" data-topics="arrhythmia valve vascular">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">ACC 2026 Cardiology Hour — 八大突破試驗總覽</div>
@@ -1377,7 +1399,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/glp1update.html">
+<a class="card" href="posts/glp1update.html" data-topics="weight-loss">
 <div class="card-header">
 <span class="card-tag podcast">Podcast</span>
 <div class="card-title">GLP-1 減重藥物：副作用、費用與一年後更新</div>
@@ -1386,7 +1408,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/clair.html">
+<a class="card" href="posts/clair.html" data-topics="tests prevention">
 <div class="card-header">
 <span class="card-tag trial">Investigative Horizons</span>
 <div class="card-title">CLAiR 試驗 — AI 視網膜影像評估心血管風險</div>
@@ -1395,7 +1417,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/hf2026.html">
+<a class="card" href="posts/hf2026.html" data-topics="heart-failure">
 <div class="card-header">
 <span class="card-tag trial">Expert Commentary</span>
 <div class="card-title">2026 心衰竭治療：ACC.26 實務經驗</div>
@@ -1404,7 +1426,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/vhd2025.html">
+<a class="card" href="posts/vhd2025.html" data-topics="valve">
 <div class="card-header">
 <span class="card-tag guideline">Guideline</span>
 <div class="card-title">2025 ESC/EACTS 瓣膜心臟病指南</div>
@@ -1413,7 +1435,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/coralreef.html">
+<a class="card" href="posts/coralreef.html" data-topics="cholesterol medications">
 <div class="card-header">
 <span class="card-tag trial">On-Treatment Analysis</span>
 <div class="card-title">CORALreef 合併分析：Enlicitide 持久降脂</div>
@@ -1422,7 +1444,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/orbitacto.html">
+<a class="card" href="posts/orbitacto.html" data-topics="coronary">
 <div class="card-header">
 <span class="card-tag trial">Late-breaker</span>
 <div class="card-title">ORBITA-CTO 試驗</div>
@@ -1431,7 +1453,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 <div class="card-footer"><span class="read-btn">閱讀全文 →</span></div>
 </a>
-<a class="card" href="posts/maslid.html">
+<a class="card" href="posts/maslid.html" data-topics="metabolic lifestyle">
 <div class="card-header">
 <span class="card-tag podcast">Podcast</span>
 <div class="card-title">如何逆轉脂肪肝 MASLD：真正有效的方法</div>
@@ -1461,6 +1483,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <a href="risk.html">風險計算器</a>
 <a href="about.html">醫師介紹</a>
 <a href="posts.html">全部文章</a>
+<a href="topics.html">依主題瀏覽</a>
 </div>
 <div class="col">
 <h2>衛教</h2>
@@ -1477,6 +1500,27 @@ gtag('config', 'G-BC1Z8X6BQT');
 <span>內容僅供衛教與學術參考，不構成臨床診療建議・<a href="privacy.html">隱私權政策</a></span>
 </div>
 </footer>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.topic-filter .cat-chip'));
+  var cards=[].slice.call(document.querySelectorAll('.cards .card'));
+  var count=document.querySelector('.article-count');
+  var link=document.querySelector('.topic-filter-link');
+  function apply(f,push){
+    if(!chips.some(function(c){return c.getAttribute('data-topic')===f;}))f='all';
+    var shown=0;
+    chips.forEach(function(c){var on=c.getAttribute('data-topic')===f;c.classList.toggle('active',on);c.setAttribute('aria-pressed',on?'true':'false');});
+    cards.forEach(function(card){var ok=f==='all'||(' '+card.getAttribute('data-topics')+' ').indexOf(' '+f+' ')!==-1;card.classList.toggle('is-hidden',!ok);if(ok)shown++;});
+    if(count)count.textContent=shown+' 篇文章';
+    if(link){link.hidden=f==='all';link.firstChild.href='topics/'+f+'.html';}
+    if(push&&history.replaceState){var u=new URL(location.href);if(f==='all')u.searchParams.delete('topic');else u.searchParams.set('topic',f);history.replaceState(null,'',u);}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-topic'),true);});});
+  var q=new URLSearchParams(location.search).get('topic');
+  if(q)apply(q,false);
+})();
+</script>
 
 </body>
 </html>
