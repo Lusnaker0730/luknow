@@ -401,7 +401,7 @@
   </url>
   <url>
     <loc>https://drluyy.com/topics/weight-loss.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -449,7 +449,7 @@
   </url>
   <url>
     <loc>https://drluyy.com/topics/tests.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -461,7 +461,7 @@
   </url>
   <url>
     <loc>https://drluyy.com/topics/prevention.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -479,7 +479,13 @@
   </url>
   <url>
     <loc>https://drluyy.com/clinic.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drluyy.com/posts/crc-symptoms.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -671,7 +677,7 @@
   </url>
   <url>
     <loc>https://drluyy.com/posts/early-onset-crc-obesity.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
