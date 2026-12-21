@@ -1,5 +1,19 @@
 [
   {
+    "slug": "cancer-vaccine-mrna",
+    "post": "cancer-vaccine-mrna",
+    "title": "醫生,癌症疫苗出來了,是不是打一針就不會得癌?",
+    "source": "INTerpath-001 試驗(新英格蘭醫學期刊 2026)、新英格蘭醫學期刊社論、美國疾病管制與預防中心、國健署癌症登記(本站中文整理)",
+    "sourceLabel": "本站全文",
+    "sourceUrl": "https://drluyy.com/posts/cancer-vaccine-mrna.html",
+    "date": "2026-12-21",
+    "tagLabel": "本站 · 醫療新知",
+    "image": "img/og/cancer-vaccine-mrna.png",
+    "imageW": 1200,
+    "imageH": 630,
+    "lead": "新聞說莫德納的癌症疫苗成功了,但它不是預防針:第 3 期試驗用在黑色素瘤已經開刀切乾淨的人,兩組都打吉舒達(pembrolizumab),追蹤兩年,每 100 人約 82 人 vs 70 人沒復發。每個人做一款專屬的 mRNA 疫苗,教免疫細胞認出癌細胞。還沒上市、台灣還沒有,也還不確定是不是每種癌都有效;確診了,跟你的腫瘤科醫師討論。本文為衛教,不構成投資建議。"
+  },
+  {
     "slug": "osteopenia-postmenopause",
     "post": "osteopenia-postmenopause",
     "title": "醫生,健檢說我骨質偏少,不理它可以嗎?",
