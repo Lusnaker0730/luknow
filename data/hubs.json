@@ -150,6 +150,9 @@
             "post": "fasting-blood-test-cholesterol"
           },
           {
+            "post": "xanthelasma"
+          },
+          {
             "page": "ldl-cumulative-exposure.html",
             "title": "膽固醇是「累積」出來的",
             "desc": "壞膽固醇高多少、高多久,決定心血管風險;越早控制越划算。"
