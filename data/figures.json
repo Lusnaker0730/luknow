@@ -3457,5 +3457,40 @@
       "**除掉不等於心臟風險沒了**;血壓、抽菸、血糖一樣要管"
     ],
     "sources": "資料來源:哥本哈根市心臟研究(Christoffersen 等,BMJ 2011);Wang 等,Ann Plast Surg 2018;Lousa 等,Eur J Prev Cardiol 2022;Malekzadeh 等,Plast Reconstr Surg Glob Open 2023。"
+  },
+  {
+    "name": "earlobe-crease",
+    "template": "checklist",
+    "tagline": "預防 · 冠心溝",
+    "title": "耳朵有冠心溝\n就是心臟病嗎?",
+    "subtitle": "不是。先別緊張,把血壓、血糖、膽固醇顧好",
+    "items": [
+      {
+        "head": "是什麼?",
+        "text": "耳垂上斜斜的一條摺痕;年紀越大越常見。"
+      },
+      {
+        "head": "和心臟病只有一點關聯",
+        "text": "丹麥一萬多人的研究:算進年齡和其他危險因子後,缺血性心臟病只多約一成。"
+      },
+      {
+        "head": "不能診斷,也不能排除",
+        "text": "有,不代表有心臟病;沒有,也不代表安心。",
+        "note": "國健署:醫師不以此作為診斷標準"
+      },
+      {
+        "head": "光有摺痕,不用做心臟電腦斷層",
+        "text": "要不要檢查,看整體風險和症狀,不看耳朵。"
+      },
+      {
+        "head": "該做的:顧好危險因子",
+        "text": "生活習慣要健康,規律追蹤血壓、血糖、膽固醇,不抽菸。"
+      }
+    ],
+    "callout": [
+      "**胸悶、胸痛、走路會喘**:看醫生,不管耳朵",
+      "**突然胸口壓迫、冒冷汗**:打 119"
+    ],
+    "sources": "資料來源:哥本哈根市心臟研究(Christoffersen 等,Circulation 2014);Więckowski 等,J Clin Med 2021 系統性回顧;國民健康署 2019。"
   }
 ]
