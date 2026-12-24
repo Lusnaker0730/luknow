@@ -77,7 +77,7 @@
   </url>
   <url>
     <loc>https://drluyy.com/cad.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -455,7 +455,7 @@
   </url>
   <url>
     <loc>https://drluyy.com/topics/medications.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -479,7 +479,13 @@
   </url>
   <url>
     <loc>https://drluyy.com/clinic.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drluyy.com/posts/bph-tadalafil.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
