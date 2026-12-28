@@ -1,5 +1,19 @@
 [
   {
+    "slug": "mers-china",
+    "post": "mers-china",
+    "title": "醫生,MERS 到底是什麼?打過新冠疫苗有用嗎?",
+    "source": "世界衛生組織、疾管署、美國疾病管制與預防中心、歐洲疾病預防控制中心(本站中文整理)",
+    "sourceLabel": "本站全文",
+    "sourceUrl": "https://drluyy.com/posts/mers-china.html",
+    "date": "2026-12-28",
+    "tagLabel": "本站 · 醫療新知",
+    "image": "img/og/mers-china.png",
+    "imageW": 1200,
+    "imageH": 630,
+    "lead": "新疆烏魯木齊 3 例中東呼吸症候群(MERS)是真的,但截至 2026 年 12 月 25 日台灣 0 例,疾管署評估對台灣風險低。它是新冠的遠親,新冠疫苗不能當它的疫苗,但冬天新冠、流感疫苗照樣要打;去過中東或新疆,回來兩週內發燒或咳嗽,戴口罩看醫生、主動說旅遊史。"
+  },
+  {
     "slug": "cancer-vaccine-mrna",
     "post": "cancer-vaccine-mrna",
     "title": "醫生,癌症疫苗出來了,是不是打一針就不會得癌?",
