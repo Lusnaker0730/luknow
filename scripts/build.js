@@ -1131,7 +1131,8 @@ function isoDuration(d) {
   return m ? `PT${+m[1]}M${+m[2]}S` : undefined;
 }
 function placeArticleVideos() {
-  const VIDEOS = loadVideos();
+  // embedBelow:舊影片排在同一篇文章新影片的下面(先插入,再被後插入的推下去);沒標的維持 videos.json 順序(排序是穩定的)
+  const VIDEOS = [...loadVideos()].sort((a, b) => (b.embedBelow ? 1 : 0) - (a.embedBelow ? 1 : 0));
   let n = 0;
   for (const v of VIDEOS) {
     if (!v.youtube || !v.article) continue;

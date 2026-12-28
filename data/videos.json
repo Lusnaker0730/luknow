@@ -1,5 +1,16 @@
 [
  {
+  "slug": "leqvio-nhi-2026-long",
+  "title": "醫生,聽說有降膽固醇針,半年打一次,副作用又比較少,適合我嗎?(完整版)",
+  "desc": "降膽固醇針樂脂益(inclisiran):健保 2026 年 12 月起有條件給付,給誰、不符合自費多少;吃藥的比較差嗎、能少心肌梗塞嗎、副作用、吃藥腳痠怎麼判斷、誰值得討論。截至 2026 年 12 月。",
+  "date": "2026-12-28",
+  "duration": "4:22",
+  "article": "posts/leqvio-inclisiran.html",
+  "articleLabel": "完整衛教",
+  "landscape": true,
+  "youtube": "N1l1eV33EZk"
+ },
+ {
   "slug": "mers-china",
   "title": "醫生,MERS 到底是什麼?打過新冠疫苗有用嗎?",
   "desc": "MERS 是新冠的遠親,新冠疫苗不能當它的疫苗;去過中東或新疆,回來發燒或咳嗽,看醫生記得說旅遊史。截至 2026 年 12 月 25 日,台灣 0 例、疾管署評估風險低。",
@@ -1076,14 +1087,15 @@
  {
   "slug": "leqvio-inclisiran",
   "title": "一針 6 到 7 萬的樂脂益,誰適合?誰不適合?",
-  "desc": "肝臟的 LDLR 受體清除壞膽固醇,PCSK9 會破壞它;打針後 PCSK9 大幅減少、LDLR 增加。壞膽固醇平均再降約一半,但要持續打。(影片 2026 年 11 月拍攝;更新:2026 年 12 月起健保有條件給付,原廠也已宣布 ORION-4 減少重大心血管事件,詳見完整衛教。)",
+  "desc": "2026 年 11 月製作(健保給付前):機轉、壞膽固醇平均再降約一半、要持續打。健保已於 2026 年 12 月起有條件給付,大型試驗也公布了初步結果,最新資訊請看上方新版影片。",
   "date": "2026-11-05",
   "duration": "2:49",
   "article": "posts/leqvio-inclisiran.html",
   "articleLabel": "完整衛教",
   "youtube": "L6pUwAg3FX4",
   "fb": "https://www.facebook.com/reel/2328308881043837",
-  "threads": "https://www.threads.com/@aluminum001/post/DfWUGevhyVM"
+  "threads": "https://www.threads.com/@aluminum001/post/DfWUGevhyVM",
+  "embedBelow": true
  },
  {
   "slug": "troponin-false-high",
