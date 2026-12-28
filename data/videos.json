@@ -1,5 +1,16 @@
 [
  {
+  "slug": "lpa-family-2026-long",
+  "title": "醫生,健檢說我脂蛋白(a) 高,那是什麼?家人要驗嗎?要吃藥嗎?(完整版)",
+  "desc": "健檢脂蛋白(a) 紅字,是吃出來的嗎?主要看基因。它會怎樣、台灣 30 以上偏高、要不要吃藥(第一個大型試驗降了快八成,心血管大事件沒有證實減少)、降膽固醇藥別自己停、生活作息、一等親都建議驗。截至 2026 年 12 月。",
+  "date": "2026-12-29",
+  "duration": "4:30",
+  "article": "lipoprotein-a.html",
+  "articleLabel": "脂蛋白(a) 完整衛教",
+  "landscape": true,
+  "youtube": "ElzuP8_Xh2Q"
+ },
+ {
   "slug": "leqvio-nhi-2026",
   "title": "醫生,聽說有降膽固醇針,半年打一次,副作用又比較少,適合我嗎?",
   "desc": "降膽固醇針,健保給付有條件,多數人仍然口服藥規律吃就夠了。健保限一年內心肌梗塞、放支架或繞道、缺血性中風,兩種口服藥吃足仍超標,且要事前審查;不符合自費每針約 6–7 萬(各院不同)。截至 2026 年 12 月。",
@@ -1772,6 +1783,7 @@
   "threads": "https://www.threads.com/@aluminum001/post/Dd8BfGtgdmv",
   "article": "lipoprotein-a.html",
   "articleLabel": "脂蛋白(a) 完整衛教",
-  "youtube": "NuIPrM_tmhw"
+  "youtube": "NuIPrM_tmhw",
+  "embedBelow": true
  }
 ]
