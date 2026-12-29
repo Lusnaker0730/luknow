@@ -1,5 +1,16 @@
 [
  {
+  "slug": "afib-ablation-2026-long",
+  "title": "醫生,心房顫動誰應該電燒?有什麼好處?(完整版)",
+  "desc": "心房顫動誰該電燒?電燒是用導管把肺靜脈口亂跳的訊號隔開;四種人一次講:有症狀、會自己停的,心臟收縮力變差的心衰竭,剛發現又有好幾種風險的,沒症狀的。每一百人約兩到三人有嚴重併發症;燒了抗凝血藥也別自己停;健保給付。資料截至 2026 年 12 月。",
+  "date": "2026-12-30",
+  "duration": "5:02",
+  "article": "afib.html",
+  "articleLabel": "心房顫動衛教",
+  "landscape": true,
+  "youtube": "fdlvwhwAxdg"
+ },
+ {
   "slug": "lpa-family-2026",
   "title": "醫生,健檢說我脂蛋白(a) 高,那是什麼?家人要驗嗎?要吃藥嗎?",
   "desc": "脂蛋白a高,先別緊張;現在重點是把壞膽固醇、血壓、血糖顧好,記得叫家人也去驗。主要看基因、不是吃出來的;台灣常用單位毫克每分升,30 以上偏高;目前沒有專門降它又證實能護心的藥;一等親都建議驗。截至 2026 年 12 月。",
@@ -1445,7 +1456,8 @@
   "articleLabel": "心房顫動衛教",
   "fb": "https://www.facebook.com/reel/1846405280037393",
   "threads": "https://www.threads.com/@aluminum001/post/DemSG4BFcnf",
-  "youtube": "BRtSbGRyeA8"
+  "youtube": "BRtSbGRyeA8",
+  "embedBelow": true
  },
  {
   "slug": "vvs",
