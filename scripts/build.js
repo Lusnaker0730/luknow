@@ -217,7 +217,7 @@ ${hs.map(h => `<li><a href="#${h.id}">${escHtml(h.text)}</a></li>`).join('\n')}
 const REF_HEAD = /^(▎\s*)?(參考文獻與資料來源|參考文獻|參考資料|資料來源|來源)\s*[:：]?\s*([(（][^\n]*[)）])?\s*[:：]?$/;
 const REF_SUB = /^(內文引用|延伸參考)[^:：]{0,30}[:：]$/;
 const REF_ITEM = /^\s*(\d+[\.、)）]|・|•)/;
-const REF_STOP = /^\s*(▎|━{3,}|⚠|延伸閱讀|作者\s*[:：]|本文)/;
+const REF_STOP = /^\s*(▎|━{3,}|⚠|延伸(閱讀|收聽|觀看|資源)|作者\s*[:：]|本文)/;
 function refRanges(lines) {
   const L = lines.map(plainLine), out = [];
   for (let i = 0; i < L.length; i++) {
@@ -230,7 +230,7 @@ function refRanges(lines) {
         if (k < L.length && !REF_STOP.test(L[k]) && (REF_ITEM.test(L[k]) || REF_SUB.test(L[k].trim()))) { j = k; continue; }
         break;
       }
-      if (REF_STOP.test(s)) break;
+      if (REF_STOP.test(s) || REF_HEAD.test(s)) break;
       end = j; j++;
     }
     if (end > i) {
@@ -238,14 +238,16 @@ function refRanges(lines) {
       const num = body.filter(s => /^\d+[\.、)）]/.test(s)).length;
       const bul = body.filter(s => /^[・•]/.test(s)).length;
       const plain = body.filter(s => !REF_SUB.test(s));
-      const n = num || bul || (plain.every(s => /https?:|doi|PMID|\(\d{4}\)|(19|20)\d\d/i.test(s)) ? plain.length : 0);
+      const n = num && bul ? 0 : num || bul || (plain.every(s => /https?:|doi|PMID|\(\d{4}\)|(19|20)\d\d/i.test(s)) ? plain.length : 0);
       out.push({ s: i, e: end, n, label: /^(▎\s*)?(資料來源|來源)/.test(L[i]) ? '資料來源' : /^(▎\s*)?參考資料/.test(L[i]) ? '參考資料' : '參考文獻' });
     }
     i = end;
   }
   return out;
 }
-const refSummary = r => `<summary class="refs-sum"><span class="refs-t">${r.label}</span><span class="refs-n">(${r.n ? `共 ${r.n} 筆,` : ''}<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span>)</span></summary>`;
+// summary 的可朗讀名稱固定為「參考文獻(共 N 筆)」,展開/收合狀態由瀏覽器原生宣告;「點開看/點這裡收起」只給眼睛看(aria-hidden)
+const REF_ACT = '<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span>';
+const refSummary = r => `<summary class="refs-sum"><span class="refs-t">${r.label}</span><span class="refs-n">${r.n ? `(共 ${r.n} 筆<span aria-hidden="true">,${REF_ACT}</span>)` : `<span aria-hidden="true">(${REF_ACT})</span>`}</span></summary>`;
 const fmtBody = html => {
   const lines = String(html).split('\n');
   const items = lines.map((line, i) => {
@@ -1821,8 +1823,10 @@ function placeShare() {
     if (html.includes('class="share-bar"')) {
       // 已有分享列(手寫頁存在原始檔裡):換成最新版按鈕(冪等)
       const nu = html.replace(/<div class="share-bar">[\s\S]*?<\/div>/, mm => {
+        if (m) return shareBar(m[1]);
         const um = mm.match(/lineit\/share\?url=([^"&]+)/);
-        return um ? shareBar(decodeURIComponent(um[1])) : mm;
+        let u = null; try { u = um && decodeURIComponent(um[1]); } catch (e) { u = null; }
+        return u ? shareBar(u) : mm;
       });
       if (nu !== html) { fs.writeFileSync(p, nu); n++; }
       continue;
@@ -2076,7 +2080,9 @@ w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTo
 var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
 function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\\d+|toc|refs(-\\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
-var pr=[];w.addEventListener('beforeprint',function(){var r=d.querySelectorAll('details.refs');pr=[];for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}});w.addEventListener('afterprint',function(){for(var i=0;i<pr.length;i++)pr[i].open=false;pr=[]});
+var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
+w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

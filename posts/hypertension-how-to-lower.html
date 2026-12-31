@@ -279,12 +279,12 @@ if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span>)</span></summary><div class="refs-body">參考文獻
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(共 4 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻
 Wang TD 等,2022 Guidelines of the Taiwan Society of Cardiology and the Taiwan Hypertension Society for the Management of Hypertension(Acta Cardiol Sin 2022):<a href="https://pubmed.ncbi.nlm.nih.gov/35673334/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/35673334/</a>
 Jones DW 等,2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults(Circulation 2025;152:e114–e218):<a href="https://pubmed.ncbi.nlm.nih.gov/40811497/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/40811497/</a>
 衛生福利部國民健康署,國人膳食營養素參考攝取量第八版(鈉:降低慢性病風險攝取量 2,300 毫克):<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4248&amp;pid=12285" target="_blank" rel="noopener">https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4248&amp;pid=12285</a>
-Cheng HM 等,台灣減鈉政策聯合專家共識(Acta Cardiol Sin 2026;42:678–703;引國民營養健康狀況變遷調查的鈉來源):<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13598607/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC13598607/</a>
-延伸收聽:Mayo Clinic Health Matters podcast(高血壓單元;本文數字以上述指引為準)</div></details></div>
+Cheng HM 等,台灣減鈉政策聯合專家共識(Acta Cardiol Sin 2026;42:678–703;引國民營養健康狀況變遷調查的鈉來源):<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13598607/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC13598607/</a></div></details><span class="bk">
+</span>延伸收聽:Mayo Clinic Health Matters podcast(高血壓單元;本文數字以上述指引為準)</div>
 <section class="article-extra article-changelog"><h2>更新紀錄</h2><ul>
 <li><time datetime="2026-12-16">2026-12-16</time> 補充台灣國民營養調查的鈉來源(約一半來自煮菜的鹽和醬料、約四成來自加工食品),和台灣指引「約 8 成來自加工食品」並列;補上第八版國人膳食營養素參考攝取量的鈉 2,300 毫克。</li>
 </ul></section>
@@ -369,7 +369,9 @@ w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTo
 var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
 function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\d+|toc|refs(-\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
-var pr=[];w.addEventListener('beforeprint',function(){var r=d.querySelectorAll('details.refs');pr=[];for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}});w.addEventListener('afterprint',function(){for(var i=0;i<pr.length;i++)pr[i].open=false;pr=[]});
+var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
+w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

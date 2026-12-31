@@ -261,7 +261,7 @@ if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e
 
 </span>⚠ 本文依台灣高血壓學會 2026 長者高血壓指引全文整理,並經 2026/10/28 事實查核。本文為衛教說明,不構成個別診療建議;血壓目標與用藥調整請和您的醫師討論。<span class="bk">
 
-</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(共 2 筆,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span>)</span></summary><div class="refs-body">參考文獻:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(共 2 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
 2026 台灣高血壓學會長者高血壓指引(J Formos Med Assoc 2026):<a href="https://doi.org/10.1016/j.jfma.2026.09.040" target="_blank" rel="noopener">https://doi.org/10.1016/j.jfma.2026.09.040</a>
 指引重點摘要(Hypertens Res 2026):<a href="https://doi.org/10.1038/s41440-026-02790-7" target="_blank" rel="noopener">https://doi.org/10.1038/s41440-026-02790-7</a></div></details><span class="bk">
 </span></div>
@@ -349,7 +349,9 @@ w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTo
 var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
 function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\d+|toc|refs(-\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
-var pr=[];w.addEventListener('beforeprint',function(){var r=d.querySelectorAll('details.refs');pr=[];for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}});w.addEventListener('afterprint',function(){for(var i=0;i<pr.length;i++)pr[i].open=false;pr=[]});
+var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
+w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
