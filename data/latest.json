@@ -1,5 +1,13 @@
 [
   {
+    "href": "posts/prostate-cancer-screening.html",
+    "tagCls": "news",
+    "tagLabel": "醫療新知",
+    "title": "醫生,攝護腺癌越來越多,我要去驗嗎?",
+    "subtitle": "台灣 2024 年攝護腺癌新確診 10,566 人,調整年齡後仍是二十多年前的約兩倍半;確診時約五分之一已轉移。目前公費癌篩沒有這一項。50 到 69 歲,或爸爸、兄弟得過的,先找醫師討論要不要抽血篩檢:好處是真的但不大,紅字先評估、複驗,不等於要馬上切片或開刀。",
+    "date": "2027-01-01"
+  },
+  {
     "href": "posts/cold-weather-heart-attack.html",
     "tagCls": "news",
     "tagLabel": "醫療新知",
