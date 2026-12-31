@@ -128,18 +128,23 @@ gtag('config', 'G-BC1Z8X6BQT');
 <script>window.QUIZ_DATA = [{"q":"脂蛋白(a) 的高低，主要由下列何者決定？","opts":["每天的飲食習慣","運動量多寡","基因（遺傳）","體重與腰圍"],"ans":2,"exp":"脂蛋白(a) 的高低<b>主要由基因決定（約九成以上）</b>，而且一生數值大致穩定。它不是「吃出來」的，也很難靠飲食、運動、減重改變——這正是為什麼有些很養生的人還是偏高。"},{"q":"為什麼脂蛋白(a) 被視為「特別危險」的危險因子？","opts":["它只會讓血壓升高","它會同時促進血管阻塞、發炎，又容易形成血栓","它只影響肝臟功能","它只有老年人才需要擔心"],"ans":1,"exp":"脂蛋白(a) 同時從三個方向傷害血管：像壞膽固醇一樣<b>塞血管（促動脈粥狀硬化）</b>、<b>促發炎</b>（也與主動脈瓣鈣化有關），以及<b>干擾血栓被溶解、促進血栓</b>。既讓血管變窄，又讓塞住時更容易形成致命血栓。"},{"q":"關於「降低脂蛋白(a)」，下列敘述何者正確？","opts":["多運動、少油飲食就能有效降低","史他汀類藥物能大幅降低它","飲食運動與史他汀都降不太動它；目前也沒有專門降它、又證實能減少心血管事件的藥，重點是把壞膽固醇、血壓等其他風險顧好","減重是最有效的方法"],"ans":2,"exp":"飲食、運動、減重對脂蛋白(a) 幾乎<b>沒有效果</b>；<b>史他汀類藥物也不會降低</b>它（有些人還略升），但史他汀能降低心血管風險，<b>千萬別因此停藥</b>。PCSK9 單株抗體和樂脂益（inclisiran）可降約 15–30%，但開立理由是壞膽固醇沒達標，不是為了降脂蛋白(a)。第一個專門新藥的大型試驗（Lp(a)HORIZON，2026 年 11 月發表）一年把它降了約 78%，主要心血管事件卻是 12.3% 對 12.1%，<b>沒有證實減少</b>；其他新藥的試驗預計 2028–2031 年才陸續完成。所以現階段<b>不用等新藥</b>，重點是把壞膽固醇、血壓、血糖、戒菸這些已證實有效的事做好。"},{"q":"關於「誰該檢驗脂蛋白(a)、要驗幾次」，下列何者較正確？","opts":["每個人每年都該驗一次","所有成人一生至少驗一次；自己偏高時，父母、兄弟姊妹、子女也建議驗","只有 70 歲以上才需要驗","完全不需要檢驗"],"ans":1,"exp":"2026 年美國血脂指引建議<b>所有成人一生至少驗一次</b>；如果<b>自己偏高</b>，一等親（父母、兄弟姊妹、子女）也建議驗，這是指引<b>最強的一級建議</b>，未成年的孩子要不要驗，和醫師討論。數值大致一生穩定，<b>通常一次就夠</b>；但停經、腎臟或甲狀腺疾病、懷孕、某些藥物、發炎時可能會變，要不要再驗由醫師判斷。健保有脂蛋白(a) 檢驗項目，健檢自己加驗多為自費。"},{"q":"有人三高（血壓、血糖、膽固醇）都正常、生活也很養生，卻在較年輕時就心臟病發，最可能的隱形原因之一是？","opts":["一定是檢查數值出錯","天生脂蛋白(a) 偏高","因為運動過度","跟血管完全無關"],"ans":1,"exp":"脂蛋白(a) 由基因決定，和有沒有三高、胖不胖、養不養生幾乎無關。有些人傳統危險因子都正常、生活也健康，卻因為<b>天生脂蛋白(a) 偏高</b>而較早發生心肌梗塞或中風——這是「養生卻中鏢」的常見隱形兇手，抽血驗一次常能找到答案。"}];</script>
 <script src="quiz.js"></script>
 
-<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-long">回到</span>最上面</button>
 <script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
-function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function hd(){var e=d.querySelector('header'),c=d.getElementById('nav-check');if(!e)return 0;var x=e.getBoundingClientRect().height;if(c&&c.checked){var r=e.querySelector('.nav-row'),n=d.getElementById('topnav');if(n)x-=n.getBoundingClientRect().height}return Math.round(x)}
+function hdr(){var c=d.getElementById('nav-check');if(c&&c.checked)return;if(h.style.setProperty)h.style.setProperty('--hdr',hd()+'px')}
 function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
 var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
 apply(cur);
 var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
-w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);var nc=d.getElementById('nav-check');if(nc)nc.addEventListener('change',hdr);
+function foc(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(x){}}}
+function go(id,push){var g=d.getElementById(id);if(!g)return false;if(!g.hasAttribute('tabindex'))g.setAttribute('tabindex','-1');foc(g);w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTop||0)-hd()-16));if(push&&w.history&&history.pushState&&location.hash!=='#'+id)history.pushState(null,'','#'+id);return true}
+var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true))e.preventDefault()});
+function fix(){var m=/^#(sec-\d+|toc)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false)}
+w.addEventListener('load',function(){setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
-t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
-if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
 })();</script><!--/elder-ui-->
 </body>
 </html>

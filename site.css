@@ -696,3 +696,20 @@ h1,h2,h3,.article-body{word-wrap:break-word;overflow-wrap:break-word}
 .toc-jump{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:8px 18px;border:2px solid var(--teal);border-radius:999px;color:var(--teal);font-weight:700;font-size:1rem;background:var(--card)}
 .toc-jump:hover{background:var(--teal);color:#fff}
 .toc{scroll-margin-top:84px;scroll-margin-top:calc(var(--hdr,64px) + 12px)}
+/* Codex 審核(二)採納:舊 iOS 沒有 flex gap 的退路、焦點框退路、回頂按鈕窄螢幕縮短、鍵盤焦點不躲在回頂按鈕後面 */
+html{scroll-padding-bottom:84px}
+.fs-bar{gap:0}
+.fs-btn{margin-left:6px}
+.fs-lbl{margin-right:4px}
+.toc summary{column-gap:0}
+.toc .toc-t{margin-right:10px}
+.to-top{gap:0}
+.to-top-arrow{margin-right:6px}
+@media(max-width:480px){.to-top-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.fs-btn:focus,.to-top:focus,.toc a:focus,.toc summary:focus,.quick-entry a:focus,.toc-jump:focus{outline:3px solid var(--teal);outline-offset:2px}
+.fs-btn:focus:not(:focus-visible),.to-top:focus:not(:focus-visible),.toc a:focus:not(:focus-visible),.toc summary:focus:not(:focus-visible),.quick-entry a:focus:not(:focus-visible),.toc-jump:focus:not(:focus-visible){outline:none}
+.article-body .sec-h:focus{outline:none}
+.content-body,.content-body li,.content-body p,.info-box{word-wrap:break-word;overflow-wrap:break-word}
+/* 窄螢幕表格可左右滑,不被卡片裁掉(htn.html 320px 原本就被裁;放大字級後 adult-vaccines.html 也會) */
+@media(max-width:640px){.stage-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media(max-width:640px){.stage-table th,.stage-table td{min-width:5.5em}.stage-table th:first-child,.stage-table td:first-child{min-width:6.5em}}

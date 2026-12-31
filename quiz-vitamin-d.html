@@ -128,18 +128,23 @@ gtag('config', 'G-BC1Z8X6BQT');
 <script>window.QUIZ_DATA = [{"q":"根據 2024 美國內分泌學會指南，一般健康成人需要「常規」抽血檢驗血中維生素D 嗎？","opts":["需要，每年都該驗一次","需要，但只有 50 歲以上才驗","不需要常規檢驗","需要，肥胖或少曬太陽的人才驗"],"ans":2,"exp":"指南<b>不建議</b>對健康成人常規檢測血中維生素D，也不建議靠反覆追蹤數值來調整劑量。只有在有明確醫療原因（如骨質疏鬆、副甲狀腺問題、慢性腎臟病等）時才驗。"},{"q":"下列哪個族群，指南建議「不必先抽血就可以直接補充」維生素D，主要是為了降低「非骨骼」的健康風險？","opts":["想預防心臟病的健康成人","75 歲以上的長者（可能降低死亡風險）","血壓偏高的人","所有中年上班族"],"ans":1,"exp":"指南建議<b>經驗性補充</b>（不必先驗）的族群包括：1–18 歲兒童青少年、<b>75 歲以上長者</b>、懷孕者、高風險前期糖尿病。其中 75 歲以上的潛在效益是降低死亡風險。至於「補維生素D 預防心臟病」——大型的 VITAL 試驗已證實<b>無效</b>。"},{"q":"在一般健康族群中，補充維生素D 對下列何者的實證支持「最明確」？","opts":["預防心臟病與中風","預防癌症","預防嬰幼兒的營養性佝僂病","預防中年人骨折與跌倒"],"ans":2,"exp":"<b>預防嬰幼兒／兒童的營養性佝僂病</b>是維生素D 最確定、實證最強的角色。相對地，對一般成人「預防心臟病、癌症、骨折跌倒」的證據都不足（VITAL 等試驗多為中性結果），高劑量間歇補充甚至可能增加跌倒風險。"},{"q":"當一個人「有臨床適應症」需要補維生素D 時，指南建議的給藥方式是？","opts":["每日、較低劑量規律服用","每月一次高劑量（bolus）","每半年打一針補足","只在冬天大量補充"],"ans":0,"exp":"指南傾向<b>每日、規律的低劑量</b>補充，而不是間歇性的高劑量（bolus）。部分研究顯示間歇大劑量不但沒有額外好處，還可能與<b>跌倒風險增加</b>有關。"}];</script>
 <script src="quiz.js"></script>
 
-<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-long">回到</span>最上面</button>
 <script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
-function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function hd(){var e=d.querySelector('header'),c=d.getElementById('nav-check');if(!e)return 0;var x=e.getBoundingClientRect().height;if(c&&c.checked){var r=e.querySelector('.nav-row'),n=d.getElementById('topnav');if(n)x-=n.getBoundingClientRect().height}return Math.round(x)}
+function hdr(){var c=d.getElementById('nav-check');if(c&&c.checked)return;if(h.style.setProperty)h.style.setProperty('--hdr',hd()+'px')}
 function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
 var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
 apply(cur);
 var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
-w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);var nc=d.getElementById('nav-check');if(nc)nc.addEventListener('change',hdr);
+function foc(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(x){}}}
+function go(id,push){var g=d.getElementById(id);if(!g)return false;if(!g.hasAttribute('tabindex'))g.setAttribute('tabindex','-1');foc(g);w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTop||0)-hd()-16));if(push&&w.history&&history.pushState&&location.hash!=='#'+id)history.pushState(null,'','#'+id);return true}
+var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true))e.preventDefault()});
+function fix(){var m=/^#(sec-\d+|toc)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false)}
+w.addEventListener('load',function(){setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
-t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
-if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
 })();</script><!--/elder-ui-->
 </body>
 </html>
