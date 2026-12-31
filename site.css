@@ -713,3 +713,5 @@ html{scroll-padding-bottom:84px}
 /* 窄螢幕表格可左右滑,不被卡片裁掉(htn.html 320px 原本就被裁;放大字級後 adult-vaccines.html 也會) */
 @media(max-width:640px){.stage-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 @media(max-width:640px){.stage-table th,.stage-table td{min-width:5.5em}.stage-table th:first-child,.stage-table td:first-child{min-width:6.5em}}
+.stage-table:focus{outline:3px solid var(--teal);outline-offset:2px}
+.stage-table:focus:not(:focus-visible){outline:none}
