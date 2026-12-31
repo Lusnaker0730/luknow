@@ -280,7 +280,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 
 </span>⚠ 本文依台灣食藥署核准仿單、大型隨機試驗與統合分析、國際專家共識,以及美國糖尿病學會與美國營養、肥胖醫學會的建議整理。部分試驗與專家共識由藥廠資助或有藥廠人員參與,本文數字一律以原始試驗與台灣仿單為準。本文為衛教說明,不是個別處方;用藥、劑量與止吐、止瀉、軟便等藥物,請與你的醫師或藥師討論。<span class="bk">
 
-</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(共 14 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">參考文獻</span><span class="refs-n">(共 14 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
 <span class="li">・Singhani V, et al. Gastrointestinal adverse effects of GLP-1 receptor agonists and dual GIP/GLP-1 receptor agonists: a narrative expert review of approved therapies, oral formulations, and pipeline agents. Nutr Clin Pract. 2026;41:1318-1333.</span>
 <a href="https://pubmed.ncbi.nlm.nih.gov/42808923/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/42808923/</a>
 <span class="li">・衛生福利部食品藥物管理署。週纖達仿單(衛部菌疫輸字第001224號),2026-10-01 查閱.</span>
@@ -392,7 +392,7 @@ function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
 w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
-d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

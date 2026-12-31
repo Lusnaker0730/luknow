@@ -187,7 +187,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 
 </span>⚠ 本文依 Gweon TG, et al.《胃腸肝臟進展》(Gastro Hep Advances)2026 全文,Chazelas E, et al.《英國醫學期刊》2019(NutriNet-Santé)、Llaha F, et al.《營養素》2021、Laguna JC, et al.《臨床營養》2021(PREDIMED)、國際癌症研究機構體脂肪與癌症評估(《新英格蘭醫學期刊》2016)、Khairan P, et al.《歐洲臨床營養期刊》2023(日本 JPHC 研究)整理。本文為衛教說明,不構成個別診療建議。<span class="bk">
 
-</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(共 6 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">參考文獻</span><span class="refs-n">(共 6 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
 <a href="https://doi.org/10.1016/j.gastha.2026.101097" target="_blank" rel="noopener">https://doi.org/10.1016/j.gastha.2026.101097</a>
 <a href="https://pubmed.ncbi.nlm.nih.gov/31292122/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/31292122/</a>
 <a href="https://pubmed.ncbi.nlm.nih.gov/33557387/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/33557387/</a>
@@ -277,7 +277,7 @@ function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
 w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
-d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

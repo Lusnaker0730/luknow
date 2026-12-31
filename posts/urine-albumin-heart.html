@@ -205,7 +205,7 @@ ESC 2026 心血管疾病與慢性腎臟病指南重點整理:
 
 </span>⚠ 本文依 Butler J, et al.《歐洲心臟期刊》2026 回顧文章(依公開摘要)、慢性腎臟病預後聯盟統合分析(《美國醫學會期刊》2023;《刺胳針糖尿病與內分泌學》2015)、KDIGO 2024 慢性腎臟病臨床指引,以及國民健康署成人預防保健服務項目整理。本文為衛教說明,不構成個別診療建議。<span class="bk">
 
-</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(共 5 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">參考文獻</span><span class="refs-n">(共 5 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
 <a href="https://pubmed.ncbi.nlm.nih.gov/42284132/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/42284132/</a>
 <a href="https://pubmed.ncbi.nlm.nih.gov/37787795/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/37787795/</a>
 <a href="https://pubmed.ncbi.nlm.nih.gov/26028594/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/26028594/</a>
@@ -294,7 +294,7 @@ function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
 w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
-d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

@@ -250,7 +250,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 
 </span>⚠ 本文依國際專家共識與實務指南、美國糖尿病學會肥胖照護標準、台灣食藥署核准仿單與許可證資料,以及健保署給付規定整理。換藥時機與起始劑量目前主要依據專家經驗,尚缺直接比較的臨床試驗;各產品的劑量與用法以台灣核准仿單為準。本文為衛教說明,不是個別處方;新藥的開立與劑量請與你的醫師討論決定。<span class="bk">
 
-</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考文獻</span><span class="refs-n">(共 15 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">參考文獻</span><span class="refs-n">(共 15 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
 <span class="li">・Lamberg E. Navigating GLP-1 switches: a guide for primary care. Medscape, 2026-09-29(醫學新聞,引述多位美國專家意見).</span>
 <span class="li">・Jain AB, et al. Switching between GLP-1 receptor agonists in clinical practice: expert consensus and practical guidance. Int J Clin Pract. 2021;75:e13731.</span>
 <a href="https://pubmed.ncbi.nlm.nih.gov/32975890/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/32975890/</a>
@@ -363,7 +363,7 @@ function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
 w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
-d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

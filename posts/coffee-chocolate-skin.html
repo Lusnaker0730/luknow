@@ -220,7 +220,7 @@ if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e
 有心律不整、心臟病,還能喝咖啡嗎?
 <a href="https://drluyy.com/coffee.html" target="_blank" rel="noopener">https://drluyy.com/coffee.html</a><span class="bk">
 
-</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-t">參考資料</span><span class="refs-n">(共 19 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考資料:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">參考資料</span><span class="refs-n">(共 19 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考資料:
 Fukushima 等,咖啡與綠茶多酚和黑斑(Clin Cosmet Investig Dermatol 2020):<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7020926/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC7020926/</a>
 Fukushima 等,咖啡、多酚和皮膚光保護(Int J Dermatol 2015):<a href="https://doi.org/10.1111/ijd.12399" target="_blank" rel="noopener">https://doi.org/10.1111/ijd.12399</a>
 Shi 等,肝斑病例對照研究(J Cosmet Dermatol 2025):<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11811917/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC11811917/</a>
@@ -324,7 +324,7 @@ function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
 w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
-d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

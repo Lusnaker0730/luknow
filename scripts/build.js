@@ -247,7 +247,7 @@ function refRanges(lines) {
 }
 // summary 的可朗讀名稱固定為「參考文獻(共 N 筆)」,展開/收合狀態由瀏覽器原生宣告;「點開看/點這裡收起」只給眼睛看(aria-hidden)
 const REF_ACT = '<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span>';
-const refSummary = r => `<summary class="refs-sum"><span class="refs-t">${r.label}</span><span class="refs-n">${r.n ? `(共 ${r.n} 筆<span aria-hidden="true">,${REF_ACT}</span>)` : `<span aria-hidden="true">(${REF_ACT})</span>`}</span></summary>`;
+const refSummary = r => `<summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">${r.label}</span><span class="refs-n">${r.n ? `(共 ${r.n} 筆<span aria-hidden="true">,${REF_ACT}</span>)` : `<span aria-hidden="true">(${REF_ACT})</span>`}</span></summary>`;
 const fmtBody = html => {
   const lines = String(html).split('\n');
   const items = lines.map((line, i) => {
@@ -2082,7 +2082,7 @@ function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
 var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
 w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
-d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
