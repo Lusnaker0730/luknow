@@ -209,6 +209,43 @@ ${hs.map(h => `<li><a href="#${h.id}">${escHtml(h.text)}</a></li>`).join('\n')}
 </nav>
 `;
 }
+// 第三階段(2026-12-31):參考文獻段預設收合
+//   段落開頭:整行是「(▎)參考文獻 / 參考資料 / 資料來源 / 參考文獻與資料來源 / 來源」(可接冒號或括號說明)
+//   段落結尾:往下吃到「▎ 下一個段落標題」「━━━ 分隔線」「⚠」「延伸閱讀」「作者:」「本文…」之前;
+//             遇到空行時,只有下一個非空行是編號(1. )、列點(・)或「內文引用/延伸參考」小標才繼續
+//   延伸閱讀不收。只包 <details>,文字一個字都不刪;判定清單見 ops/elder-ux/stage3/refs-list.tsv
+const REF_HEAD = /^(▎\s*)?(參考文獻與資料來源|參考文獻|參考資料|資料來源|來源)\s*[:：]?\s*([(（][^\n]*[)）])?\s*[:：]?$/;
+const REF_SUB = /^(內文引用|延伸參考)[^:：]{0,30}[:：]$/;
+const REF_ITEM = /^\s*(\d+[\.、)）]|・|•)/;
+const REF_STOP = /^\s*(▎|━{3,}|⚠|延伸閱讀|作者\s*[:：]|本文)/;
+function refRanges(lines) {
+  const L = lines.map(plainLine), out = [];
+  for (let i = 0; i < L.length; i++) {
+    if (L[i] !== L[i].trim() || !REF_HEAD.test(L[i])) continue;
+    let end = i, j = i + 1;
+    while (j < L.length) {
+      const s = L[j].trim();
+      if (!s) {
+        let k = j; while (k < L.length && !L[k].trim()) k++;
+        if (k < L.length && !REF_STOP.test(L[k]) && (REF_ITEM.test(L[k]) || REF_SUB.test(L[k].trim()))) { j = k; continue; }
+        break;
+      }
+      if (REF_STOP.test(s)) break;
+      end = j; j++;
+    }
+    if (end > i) {
+      const body = L.slice(i + 1, end + 1).map(s => s.trim()).filter(Boolean);
+      const num = body.filter(s => /^\d+[\.、)）]/.test(s)).length;
+      const bul = body.filter(s => /^[・•]/.test(s)).length;
+      const plain = body.filter(s => !REF_SUB.test(s));
+      const n = num || bul || (plain.every(s => /https?:|doi|PMID|\(\d{4}\)|(19|20)\d\d/i.test(s)) ? plain.length : 0);
+      out.push({ s: i, e: end, n, label: /^(▎\s*)?(資料來源|來源)/.test(L[i]) ? '資料來源' : /^(▎\s*)?參考資料/.test(L[i]) ? '參考資料' : '參考文獻' });
+    }
+    i = end;
+  }
+  return out;
+}
+const refSummary = r => `<summary class="refs-sum"><span class="refs-t">${r.label}</span><span class="refs-n">(${r.n ? `共 ${r.n} 筆,` : ''}<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span>)</span></summary>`;
 const fmtBody = html => {
   const lines = String(html).split('\n');
   const items = lines.map((line, i) => {
@@ -216,23 +253,27 @@ const fmtBody = html => {
     if (/^▎/.test(line)) return { b: 'h', h: line };
     return { t: line, f: fmtLine(lines, i) };
   });
+  const refs = refRanges(lines);
+  refs.forEach((r, k) => { items[r.s].refStart = { ...r, id: k ? `refs-${k + 1}` : 'refs' }; items[r.e].refEnd = true; });
   const isBlank = it => it.t !== undefined && it.t.trim() === '';
   let out = '', seenContent = false, i = 0, secN = 0;
   while (i < items.length) {
     const it = items[i];
+    if (it.refStart) out += `<details class="refs" id="${it.refStart.id}">${refSummary(it.refStart)}<div class="refs-body">`;
     if (it.b) {
       const first = !seenContent ? ' sec-first' : '';
       out += it.b === 'hr'
         ? `<span class="sec-hr${first}" aria-hidden="true">${it.h}</span>`
         : `<span class="sec-h${first}" id="sec-${++secN}" role="heading" aria-level="2">${it.h}</span>`;
     } else out += it.f;
+    if (it.refEnd) out += '</div></details>';
     if (!isBlank(it)) seenContent = true;
     if (i === items.length - 1) break;
     // 找下一個非空行;中間的空行連同換行字元一起處理
     let j = i + 1; while (j < items.length && isBlank(items[j]) && j < items.length - 1) j++;
     // 換行與空行內容(可能含空白/Tab)依原順序交錯串回,確保逐字不變
     const run = items.slice(i + 1, j).map(x => '\n' + x.t).join('') + '\n';
-    const touchesBlock = !!(it.b || items[j].b);
+    const touchesBlock = !!(it.b || items[j].b || it.refEnd || items[j].refStart);
     out += touchesBlock ? `<span class="bk">${run}</span>` : run;
     i = j;
   }
@@ -364,7 +405,8 @@ function pageFontUrl(file, html) {
   if (FONT_FULL_PAGES.has(file)) return FONT_CSS_URL;
   let body = html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   // 字級列與回頂按鈕用系統字型(site.css .fs-bar/.to-top),不佔字型子集名額(2026-12-31 長者閱讀二)
-  body = body.replace(/<!--elder-ui-->[\s\S]*?<!--\/elder-ui-->/g, '').replace(/<summary class="toc-sum">[\s\S]*?<\/summary>/g, '').replace(/<a class="toc-jump"[^>]*>[\s\S]*?<\/a>/g, '');
+  body = body.replace(/<!--elder-ui-->[\s\S]*?<!--\/elder-ui-->/g, '').replace(/<summary class="toc-sum">[\s\S]*?<\/summary>/g, '').replace(/<a class="toc-jump"[^>]*>[\s\S]*?<\/a>/g, '')
+    .replace(/<summary class="refs-sum">[\s\S]*?<\/summary>/g, ''); // 參考文獻收合鈕也用系統字型(長者閱讀三)
   for (const m of html.matchAll(/<script[^>]*\ssrc="([^"]+\.js)"/g)) {
     const p = path.join(ROOT, path.dirname(file), m[1]);
     if (!/^https?:/.test(m[1]) && fs.existsSync(p)) body += fs.readFileSync(p, 'utf8');
@@ -831,10 +873,11 @@ ${topicChips(a.topics, '../')}
 <div class="article-meta">
 ${metaHtml}
 </div>
-${toc && hasVideoAbove ? '<a class="toc-jump" href="#toc">看這篇的目錄 ↓</a>\n' : ''}</div>
+${toc && hasVideoAbove ? '<a class="toc-jump" href="#toc">看這篇的目錄 ↓</a>\n' : ''}${shareTop(url)}</div>
 <div class="content-card">
 ${toc}${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager" fetchpriority="high">\n` : ''}${(a.figures || []).map((f, i) => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" ${i === 0 && !a.hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${fmtBody(autoLink(escHtml(a.body)))}</div>
 ${postExtras(a)}</div>
+${shareBar(url)}
 ${hubsFor(a.slug).map(h => `<div class="hub-banner-wrap">${hubBanner(h, '../')}</div>`).join('\n')}
 ${relatedBlock(a)}
 </div>
@@ -944,7 +987,7 @@ ${shellHeader(null, '../')}
 <span>來源 ${escHtml(srcLabel)}</span>
 <span>${escHtml(f.date || '')}</span>
 </div>
-</div>
+${shareTop(url)}</div>
 ${f.image ? `<figure class="article-figure"><img src="../${escAttr(f.image)}" alt="${escAttr(f.title)}" width="${ogW}" height="${ogH}" loading="lazy">${f.imageCaption ? `<figcaption>${escHtml(f.imageCaption)}</figcaption>` : ''}</figure>` : ''}
 <div class="content-card">
 ${tocBlock(escHtml(f.body), f.body)}<div class="article-body">${fmtBody(escHtml(f.body))}</div>
@@ -1749,11 +1792,16 @@ function placeHubIllos() {
   console.log('  placeHubIllos: health.html updated');
 }
 // social share bar (LINE / Facebook / X) — injected before <footer> on article pages (idempotent)
+// 長者閱讀改版(三):LINE 按鈕寫「分享到 LINE」(綠底白字,對比 ≥4.5);文章/精選頁標題區另放一顆(shareTop)。
+// 都用 canonical 網址、純連結,不載入 LINE 的 script;rel=noopener noreferrer。
+const lineShareHref = url => `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`;
+const lineShareA = (url, cls) => `<a class="share-btn line${cls ? ' ' + cls : ''}" href="${lineShareHref(url)}" target="_blank" rel="noopener noreferrer" aria-label="分享這篇到 LINE(另開新視窗)">分享到 LINE</a>`;
+const shareTop = url => `<div class="share-top">${lineShareA(url, 'line-top')}</div>\n`;
 function shareBar(url) {
   const u = encodeURIComponent(url);
   return `<div class="share-bar">
 <span class="share-label">分享這篇：</span>
-<a class="share-btn line" href="https://social-plugins.line.me/lineit/share?url=${u}" target="_blank" rel="noopener" aria-label="分享到 LINE">LINE</a>
+${lineShareA(url)}
 <a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="分享到 Facebook">Facebook</a>
 <a class="share-btn x" href="https://twitter.com/intent/tweet?url=${u}" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>`;
@@ -1769,8 +1817,16 @@ function placeShare() {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) continue;
     let html = fs.readFileSync(p, 'utf8');
-    if (html.includes('class="share-bar"')) continue;
     const m = html.match(/<link rel="canonical" href="([^"]+)">/);
+    if (html.includes('class="share-bar"')) {
+      // 已有分享列(手寫頁存在原始檔裡):換成最新版按鈕(冪等)
+      const nu = html.replace(/<div class="share-bar">[\s\S]*?<\/div>/, mm => {
+        const um = mm.match(/lineit\/share\?url=([^"&]+)/);
+        return um ? shareBar(decodeURIComponent(um[1])) : mm;
+      });
+      if (nu !== html) { fs.writeFileSync(p, nu); n++; }
+      continue;
+    }
     if (!m) continue;
     const i = html.indexOf('<footer>');
     if (i < 0) continue;
@@ -2012,13 +2068,15 @@ apply(cur);
 var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
 w.addEventListener('resize',function(){hdr();tbl()});w.addEventListener('load',function(){hdr();tbl()});var nc=d.getElementById('nav-check');if(nc)nc.addEventListener('change',hdr);
 function foc(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(x){}}}
-function go(id,push,focus){var g=d.getElementById(id);if(!g)return false;var c=d.getElementById('nav-check');if(c&&c.checked){c.checked=false;hdr()}
+function opn(g){var r=false;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){p.open=true;r=true}return r}
+function go(id,push,focus){var g=d.getElementById(id);if(!g)return false;opn(g);var c=d.getElementById('nav-check');if(c&&c.checked){c.checked=false;hdr()}
 if(push&&w.history&&history.pushState&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
 if(focus){if(!g.hasAttribute('tabindex'))g.setAttribute('tabindex','-1');foc(g)}
 w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTop||0)-hd()-16));return true}
 var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
-function fix(){var m=/^#(sec-\\d+|toc)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
+function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\\d+|toc|refs(-\\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
 w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
+var pr=[];w.addEventListener('beforeprint',function(){var r=d.querySelectorAll('details.refs');pr=[];for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}});w.addEventListener('afterprint',function(){for(var i=0;i<pr.length;i++)pr[i].open=false;pr=[]});
 var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
 w.addEventListener('scroll',chk);chk();
 t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}

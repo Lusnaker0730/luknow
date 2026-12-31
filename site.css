@@ -715,3 +715,37 @@ html{scroll-padding-bottom:84px}
 @media(max-width:640px){.stage-table th,.stage-table td{min-width:5.5em}.stage-table th:first-child,.stage-table td:first-child{min-width:6.5em}}
 .stage-table:focus{outline:3px solid var(--teal);outline-offset:2px}
 .stage-table:focus:not(:focus-visible){outline:none}
+/* ---------- 長者閱讀改版(三) 2026-12-31:參考文獻預設收合、分享到 LINE ---------- */
+/* 參考文獻段包成 <details class="refs">(內容仍在 HTML 裡);summary 是大按鈕;沒 JS 也能點開 */
+.article-body .refs{display:block;margin:1.4rem 0 1.2rem;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:0 16px}
+.article-body .refs-sum{display:flex;flex-wrap:wrap;align-items:center;min-height:52px;padding:10px 0;cursor:pointer;list-style:none;white-space:normal;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif;font-size:1.06rem;line-height:1.45;color:var(--teal);font-weight:700}
+.article-body .refs-sum::-webkit-details-marker{display:none}
+.article-body .refs-sum::marker{content:""}
+.article-body .refs-sum::before{content:"▸";color:var(--accent);margin-right:8px;font-size:1.1rem}
+.article-body .refs[open]>.refs-sum::before{content:"▾"}
+.article-body .refs-t{color:var(--ink);margin-right:4px}
+.article-body .refs-n{text-decoration:underline;text-decoration-color:rgba(12,108,115,.35);text-underline-offset:3px}
+.article-body .refs[open] .refs-act{display:none}
+.article-body .refs[open] .refs-act-x{display:inline}
+.article-body .refs-body{display:block;padding:4px 0 14px;border-top:1px solid var(--line);font-size:.95em;word-wrap:break-word;overflow-wrap:break-word;overflow-wrap:anywhere}
+.article-body .refs-body .sec-h{margin-top:.8rem}
+.article-body .refs-sum:focus{outline:3px solid var(--teal);outline-offset:2px}
+.article-body .refs-sum:focus:not(:focus-visible){outline:none}
+/* 分享到 LINE:綠底 #067A36 白字(對比 5.46:1),≥44px */
+.share-btn.line{background:#067A36}
+.share-top{margin-top:12px}
+.share-btn.line-top,.share-bar .share-btn.line{min-height:48px;padding:8px 20px;font-size:1.02rem;font-weight:700}
+.toc-jump + .share-top{display:inline-block;margin-left:10px;vertical-align:top}
+@media(max-width:400px){.toc-jump + .share-top{margin-left:0}}
+.share-btn:focus{outline:3px solid var(--teal);outline-offset:2px}
+.share-btn:focus:not(:focus-visible){outline:none}
+.share-bar .share-btn{margin:0}
+/* 列印:參考文獻全部展開(另有 JS beforeprint 打開 details,舊瀏覽器也展開) */
+@media print{
+  .article-body .refs-sum{display:none}
+  .article-body .refs{border:0;padding:0;background:none}
+  .article-body .refs::details-content{content-visibility:visible;display:contents}
+  .article-body .refs>.refs-body{display:block!important;border:0}
+  .share-top,.share-bar{display:none}
+}
+.article-body .refs{scroll-margin-top:84px;scroll-margin-top:calc(var(--hdr,64px) + 12px)}
