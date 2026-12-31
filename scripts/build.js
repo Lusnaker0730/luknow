@@ -179,10 +179,10 @@ const fmtBody = html => {
     if (i === items.length - 1) break;
     // 找下一個非空行;中間的空行連同換行字元一起處理
     let j = i + 1; while (j < items.length && isBlank(items[j]) && j < items.length - 1) j++;
-    const nl = '\n'.repeat(j - i);
-    const pad = items.slice(i + 1, j).map(x => x.t).join(''); // 空行裡的空白(通常是空字串)
+    // 換行與空行內容(可能含空白/Tab)依原順序交錯串回,確保逐字不變
+    const run = items.slice(i + 1, j).map(x => '\n' + x.t).join('') + '\n';
     const touchesBlock = !!(it.b || items[j].b);
-    out += touchesBlock ? `<span class="bk">${nl}${pad}</span>` : nl + pad;
+    out += touchesBlock ? `<span class="bk">${run}</span>` : run;
     i = j;
   }
   return out;
