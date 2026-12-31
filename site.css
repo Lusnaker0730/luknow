@@ -607,3 +607,92 @@ nav.top a{font-size:.875rem;min-height:44px;display:inline-flex;align-items:cent
 .hero-stats{flex-wrap:wrap;row-gap:16px}
 .hero-stats .s span{white-space:nowrap}
 @media(max-width:520px){.hero-stats{column-gap:22px}}
+
+/* =========================================================
+   長者閱讀改版(二) 2026-12-31
+   字級按鈕、回到最上面、文章目錄、首頁「我想知道…」入口、
+   沒有「▎」的小標、「・」列點懸掛縮排
+   ========================================================= */
+/* --- 字級:根字級放大(站上字級幾乎都是 rem,跟著放大) --- */
+html.fs-l{font-size:116.667%}
+html.fs-xl{font-size:133.333%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.fs-row{display:none;max-width:var(--maxw);margin:0 auto;padding:8px 20px 0}
+html.js-fs .fs-row{display:block}
+.fs-bar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.fs-lbl{font-size:15px;font-weight:700;color:var(--ink-2);margin-right:4px}
+.fs-btn{min-height:44px;min-width:52px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:var(--sans);font-weight:700;line-height:1.1;cursor:pointer}
+.fs-btn.fs-m{font-size:16px}.fs-btn.fs-l{font-size:19px}.fs-btn.fs-xl{font-size:22px}
+.fs-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fs-btn:focus-visible,.to-top:focus-visible,.toc a:focus-visible,.toc summary:focus-visible,.quick-entry a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main:focus{outline:none}
+
+/* --- 回到最上面 --- */
+.to-top{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-height:56px;min-width:56px;padding:8px 18px;border:0;border-radius:28px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:17px;font-weight:700;line-height:1.2;box-shadow:0 8px 22px -6px rgba(20,50,58,.55);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.to-top[hidden]{display:none}
+.to-top-arrow{font-size:22px;line-height:1}
+footer{padding-bottom:88px}
+
+/* --- 文章目錄 --- */
+.toc{margin:0 0 26px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:6px 16px 10px}
+.toc summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:10px 0 6px;cursor:pointer;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::before{content:"▾";color:var(--accent);font-size:1.1rem;margin-right:2px}
+.toc details:not([open]) summary::before{content:"▸"}
+.toc .toc-t{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--ink)}
+.toc .toc-hint{font-size:.95rem;color:var(--muted)}
+.toc ul{list-style:none;margin:4px 0 0;padding:0}
+.toc li{border-top:1px solid var(--line)}
+.toc li:first-child{border-top:0}
+.toc a{display:flex;align-items:center;min-height:48px;padding:8px 4px;font-size:1.06rem;line-height:1.45;color:var(--teal);font-weight:600;text-decoration:underline;text-decoration-color:rgba(12,108,115,.35);text-underline-offset:3px;word-wrap:break-word;overflow-wrap:break-word}
+.toc a::after{content:"↓";margin-left:auto;padding-left:10px;color:var(--muted);text-decoration:none}
+.article-body .sec-h{scroll-margin-top:84px;scroll-margin-top:calc(var(--hdr,64px) + 20px)}
+@media(min-width:1101px){.article-body .sec-h{scroll-margin-top:calc(var(--hdr,124px) + 20px)}}
+
+/* --- 沒有「▎」的小標、「・」列點懸掛縮排(行內元素,不影響原本換行) --- */
+.article-body .sub-h{font-weight:700;font-size:1.08em;color:var(--ink)}
+.article-body .li{display:inline-block;vertical-align:top;padding-left:1em;text-indent:-1em;max-width:100%;box-sizing:border-box}
+
+/* --- 首頁「我想知道…」入口 --- */
+.quick-entry{margin:0 0 30px}
+.quick-entry .qe-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--ink);margin:0 0 12px;line-height:1.3}
+.qe-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qe-grid a{display:flex;align-items:center;gap:8px;min-height:60px;height:100%;padding:10px 14px 10px 16px;border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;background:var(--card);color:var(--ink);font-size:1.1rem;font-weight:700;line-height:1.3;box-shadow:0 6px 16px -12px rgba(20,50,58,.5)}
+.qe-grid a:hover{border-color:var(--accent)}
+.qe-grid a::after{content:"→";margin-left:auto;color:var(--accent);font-weight:700}
+.qe-all{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;font-size:1.05rem;font-weight:700;color:var(--accent)}
+@media(max-width:860px){
+  .home-hero{padding:18px 0 40px}
+  .home-hero .eyebrow{margin-bottom:10px}
+  .home-hero h1{font-size:2rem;margin-bottom:16px}
+  .home-hero .lead{font-size:1rem}
+  .qe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:340px){.qe-grid a{font-size:1rem;padding:10px}}
+/* 放大字級時 header 維持原尺寸(避免品牌字把漢堡選單擠到第二行);手機展開的選單項目照樣放大 */
+html.fs-l header .brand .mark,html.fs-xl header .brand .mark{font-size:22.4px}
+html.fs-l header .brand .sub,html.fs-xl header .brand .sub{font-size:14px}
+@media(min-width:1101px){html.fs-l nav.top a,html.fs-xl nav.top a{font-size:14px}}
+@media(max-width:1100px){html.fs-l header .brand .mark,html.fs-xl header .brand .mark{font-size:15.2px;font-size:clamp(15.2px,4.3vw,18.4px)}}
+/* 字級列、回頂按鈕用系統字型:字不進 Google Fonts 子集(避免頁面超過子集字數上限退回完整字型) */
+.fs-bar,.fs-btn,.to-top,.toc summary,.toc .toc-t,.toc-jump{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif}
+/* 放大字級時區塊標題列可換行,避免「查看全部 N 篇 →」撐出水平捲軸 */
+@media(max-width:640px){.sec-head{flex-wrap:wrap;align-items:flex-start}.sec-head .more{white-space:normal}}
+/* 手寫頁/產生頁遺留的小字與淡字(長者閱讀二 5a) */
+.quiz-intro small{font-size:.9rem}
+.sched-table td.off{color:#6d6259}
+.closing .kicker,.about .lbl{color:#eba39b}
+/* 放大字級時窄螢幕不撐破:格線欄位可縮、長英文字可斷行 */
+@media(max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .article-video{grid-template-columns:110px minmax(0,1fr)}
+  .article-video.wide{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:400px){.video-grid{grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px}}
+.card,.article-video .av-text,.video-card{min-width:0}
+.card-title,.card-subtitle,.card-meta,.card-tag,.article-video .av-title,.article-video .av-kicker,.video-card,.toc a,.qe-grid a{word-wrap:break-word;overflow-wrap:break-word;word-break:break-word}
+h1,h2,h3,.article-body{word-wrap:break-word;overflow-wrap:break-word}
+/* 文章標題區「看這篇的目錄 ↓」(有影片排在目錄上面時才出現) */
+.toc-jump{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:8px 18px;border:2px solid var(--teal);border-radius:999px;color:var(--teal);font-weight:700;font-size:1rem;background:var(--card)}
+.toc-jump:hover{background:var(--teal);color:#fff}
+.toc{scroll-margin-top:84px;scroll-margin-top:calc(var(--hdr,64px) + 12px)}

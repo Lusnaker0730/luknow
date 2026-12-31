@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHAMPION-AF 試驗 — 呂侑穎醫師</title>
 <meta name="description" content="左心耳封堵術 vs NOAC：3,000 名患者的隨機對照試驗。中風預防非劣於 NOAC，出血顯著減少（16.5% vs 9.9%）">
@@ -64,6 +65,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <div class="content-wrap">
 <a class="back-link" href="../index.html">&larr; 回到全部文章</a>
@@ -80,7 +82,21 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </div>
 <div class="content-card">
-<div class="article-body">【ACC 2026 學術討論：CHAMPION-AF 試驗】
+<nav class="toc" id="toc" aria-label="文章目錄">
+<details open>
+<summary class="toc-sum"><span class="toc-t">這篇在講什麼</span><span class="toc-hint">點標題,直接跳過去</span></summary>
+<ul>
+<li><a href="#sec-1">研究背景</a></li>
+<li><a href="#sec-2">試驗設計</a></li>
+<li><a href="#sec-3">主要結果</a></li>
+<li><a href="#sec-4">出血終點（第二共同主要終點）</a></li>
+<li><a href="#sec-5">安全性與裝置相關結果</a></li>
+<li><a href="#sec-6">臨床影響與未來展望</a></li>
+<li><a href="#sec-7">總結</a></li>
+</ul>
+</details>
+</nav>
+<div class="article-body"><span class="sub-h" role="heading" aria-level="3">【ACC 2026 學術討論：CHAMPION-AF 試驗】</span>
 左心耳封堵術 vs NOAC：心房顫動中風預防的新選擇？
 
 來源：ACC 2026 Late-breaker Discussion｜Radcliffe Cardiology
@@ -90,19 +106,19 @@ gtag('config', 'G-BC1Z8X6BQT');
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎研究背景</span><span class="bk">
+</span><span class="sec-h" id="sec-1" role="heading" aria-level="2">▎研究背景</span><span class="bk">
 
 </span>CHAMPION-AF（NCT04394546）是一項全球性隨機試驗，旨在比較 WATCHMAN FLX 左心耳封堵裝置與非維他命 K 口服抗凝血劑（NOAC）在非瓣膜性心房顫動（AF）患者中預防中風的效果。
 
 在此試驗之前，已有兩項重要研究發表於《新英格蘭醫學雜誌》：
 
-・OPTION 試驗：針對接受心房顫動消融術的患者，比較左心耳封堵與繼續抗凝治療。結果顯示左心耳封堵組的無事件生存率非劣於抗凝治療組（約 96% vs 93%）
+<span class="li">・OPTION 試驗：針對接受心房顫動消融術的患者，比較左心耳封堵與繼續抗凝治療。結果顯示左心耳封堵組的無事件生存率非劣於抗凝治療組（約 96% vs 93%）</span>
 
-・CLOSURE-AF 試驗：較大規模的試驗，針對一般心房顫動人群（非消融後），比較左心耳封堵與繼續口服抗凝治療。結果顯示左心耳封堵在主要終點上非劣於口服抗凝治療<span class="bk">
+<span class="li">・CLOSURE-AF 試驗：較大規模的試驗，針對一般心房顫動人群（非消融後），比較左心耳封堵與繼續口服抗凝治療。結果顯示左心耳封堵在主要終點上非劣於口服抗凝治療</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎試驗設計</span><span class="bk">
+</span><span class="sec-h" id="sec-2" role="heading" aria-level="2">▎試驗設計</span><span class="bk">
 
 </span>【試驗類型】非劣性試驗設計，隨機對照
 
@@ -110,24 +126,24 @@ gtag('config', 'G-BC1Z8X6BQT');
 → WATCHMAN FLX 組：接受左心耳封堵裝置植入
 → NOAC 組：繼續口服抗凝治療
 
-【入選標準】
-・非瓣膜性心房顫動
-・CHA₂DS₂-VASc 評分：女性 ≥ 3 分，男性 ≥ 2 分
-・同時適合接受裝置植入和 NOAC 治療
+<span class="sub-h" role="heading" aria-level="3">【入選標準】</span>
+<span class="li">・非瓣膜性心房顫動</span>
+<span class="li">・CHA₂DS₂-VASc 評分：女性 ≥ 3 分，男性 ≥ 2 分</span>
+<span class="li">・同時適合接受裝置植入和 NOAC 治療</span>
 
-【統計設計】
-・三年期的主要終點預估事件率約 12%
-・非劣性邊界設定為 4.8%（相對風險 1.4）
-・預估 12.5% 的失訪率
-・3,000 名患者可提供 97% 的統計效力
+<span class="sub-h" role="heading" aria-level="3">【統計設計】</span>
+<span class="li">・三年期的主要終點預估事件率約 12%</span>
+<span class="li">・非劣性邊界設定為 4.8%（相對風險 1.4）</span>
+<span class="li">・預估 12.5% 的失訪率</span>
+<span class="li">・3,000 名患者可提供 97% 的統計效力</span>
 
 【隨訪期限】平均隨說 3 年<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎主要結果</span><span class="bk">
+</span><span class="sec-h" id="sec-3" role="heading" aria-level="2">▎主要結果</span><span class="bk">
 
-</span>【第一共同主要終點】
+</span><span class="sub-h" role="heading" aria-level="3">【第一共同主要終點】</span>
 中風、心血管死亡和全身性栓塞的複合終點
 
 → NOAC 組事件率：4.8%
@@ -138,42 +154,42 @@ gtag('config', 'G-BC1Z8X6BQT');
 ✓ 達到非劣性標準（p &lt; 0.001）
 ✗ 未達到優赪性標準
 
-【第一主要終點的組成分析】
-・心血管死亡：兩組均為 2.7%，無差異
-・全身性栓塞：NOAC 組 0.1%，左心耳封堵組 0%
-・中風方面：缺血性中風在兩組間無統計學差異<span class="bk">
+<span class="sub-h" role="heading" aria-level="3">【第一主要終點的組成分析】</span>
+<span class="li">・心血管死亡：兩組均為 2.7%，無差異</span>
+<span class="li">・全身性栓塞：NOAC 組 0.1%，左心耳封堵組 0%</span>
+<span class="li">・中風方面：缺血性中風在兩組間無統計學差異</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎出血終點（第二共同主要終點）</span><span class="bk">
+</span><span class="sec-h" id="sec-4" role="heading" aria-level="2">▎出血終點（第二共同主要終點）</span><span class="bk">
 
-</span>【重大出血和臨床相關非重大出血】
+</span><span class="sub-h" role="heading" aria-level="3">【重大出血和臨床相關非重大出血】</span>
 → NOAC 組：16.5%
 → 左心耳封堵組：9.9%
 
 ✓ 達到優越性標準
 
-【出血結果的臨床意義】
+<span class="sub-h" role="heading" aria-level="3">【出血結果的臨床意義】</span>
 裝置組在出血終點上的優越性結果具有重要臨床意義，因為重大出血與不良預後密切相關。在 NOAC 時代，仍有大量患者因出血而被迫停藥，左心耳封堵為這些患者提供了一個重要的替代選項。<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎安全性與裝置相關結果</span><span class="bk">
+</span><span class="sec-h" id="sec-5" role="heading" aria-level="2">▎安全性與裝置相關結果</span><span class="bk">
 
 </span>【裝置植入成功率】超過 98% 的患者在初次手術中成功完成裝置植入
 【裝置相關血栓（DRT）】發生率非常低，處於可接受範圍<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎臨床影響與未來展望</span><span class="bk">
+</span><span class="sec-h" id="sec-6" role="heading" aria-level="2">▎臨床影響與未來展望</span><span class="bk">
 
-</span>・目前指南建議左心耳封堵僅用於不適合口服抗凝的患者（IIb 推薦）
-・CHAMPION-AF 證明即使在適合口服抗凝的患者中，左心耳封堵也是一個合理的替代選擇
-・未來可能將推薦等級提升至 IIa 或更高<span class="bk">
+</span><span class="li">・目前指南建議左心耳封堵僅用於不適合口服抗凝的患者（IIb 推薦）</span>
+<span class="li">・CHAMPION-AF 證明即使在適合口服抗凝的患者中，左心耳封堵也是一個合理的替代選擇</span>
+<span class="li">・未來可能將推薦等級提升至 IIa 或更高</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎總結</span><span class="bk">
+</span><span class="sec-h" id="sec-7" role="heading" aria-level="2">▎總結</span><span class="bk">
 
 </span>CHAMPION-AF 是目前最大規模的左心耳封堵 vs NOAC 隨機對照試驗，結果與 CLOSURE-AF 試驗一致。在預防中風方面，左心耳封堵非劣於 NOAC 治療；在減少出血方面，左心耳封堵顯示出優越性。<span class="bk">
 
@@ -242,5 +258,18 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

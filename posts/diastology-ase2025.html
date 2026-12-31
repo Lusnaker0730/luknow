@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2025 ASE 超音波舒張期評估指南 — 呂侑穎醫師</title>
 <meta name="description" content="Dr. Elias Hanna 教學：E'、E/E'、TR velocity 三大核心 + PV 波形、LA reservoir strain、L lump、IVRT 等擴充變數；含 AF / MAC 特殊情境與運動壓力測試陽性標準">
@@ -64,6 +65,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <div class="content-wrap">
 <a class="back-link" href="../index.html">&larr; 回到全部文章</a>
@@ -79,7 +81,34 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </div>
 <div class="content-card">
-<div class="article-body">【Echo 舒張期評估：2025 ASE 指南精華與演算法】
+<nav class="toc" id="toc" aria-label="文章目錄">
+<details open>
+<summary class="toc-sum"><span class="toc-t">這篇在講什麼</span><span class="toc-hint">點標題,直接跳過去</span></summary>
+<ul>
+<li><a href="#sec-1">前言：2016 vs. 2025 指南</a></li>
+<li><a href="#sec-2">2025 ASE 指南：精神不變，變數擴增</a></li>
+<li><a href="#sec-3">整體邏輯</a></li>
+<li><a href="#sec-4">從二尖瓣血流一眼看出 LA 壓力</a></li>
+<li><a href="#sec-5">E' 為什麼是最純粹的舒張功能指標</a></li>
+<li><a href="#sec-6">E/E' 公式：LA 壓力最純粹的替代</a></li>
+<li><a href="#sec-7">LA 容積：LA 壓力的歷史足跡</a></li>
+<li><a href="#sec-8">E DT：高壓下 E 又高又短</a></li>
+<li><a href="#sec-9">L lump</a></li>
+<li><a href="#sec-10">IVRT：反直覺</a></li>
+<li><a href="#sec-11">肺靜脈波形</a></li>
+<li><a href="#sec-12">PV A reversal（LVEDP 獨家指標）</a></li>
+<li><a href="#sec-13">B bump（M-mode）→ 反映 LVEDP</a></li>
+<li><a href="#sec-14">實例：Grade III 舒張功能異常</a></li>
+<li><a href="#sec-15">LA Reservoir Strain</a></li>
+<li><a href="#sec-16">PR velocity</a></li>
+<li><a href="#sec-17">特殊情境 ①｜AF</a></li>
+<li><a href="#sec-18">特殊情境 ②｜MAC</a></li>
+<li><a href="#sec-19">舒張期運動壓力測試</a></li>
+<li><a href="#sec-20">結論演算法</a></li>
+</ul>
+</details>
+</nav>
+<div class="article-body"><span class="sub-h" role="heading" aria-level="3">【Echo 舒張期評估：2025 ASE 指南精華與演算法】</span>
 Dr. Elias Hanna 的簡化教學<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
@@ -91,9 +120,9 @@ Dr. Elias Hanna 的簡化教學<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎前言：2016 vs. 2025 指南</span><span class="bk">
+</span><span class="sec-h" id="sec-1" role="heading" aria-level="2">▎前言：2016 vs. 2025 指南</span><span class="bk">
 
-</span>【2016 指南四大變數】
+</span><span class="sub-h" role="heading" aria-level="3">【2016 指南四大變數】</span>
   ① E' 降低 → 純粹反映舒張功能異常與心肌放鬆受損
   ② E/E' 升高 → LA 壓力最佳替代指標
   ③ TR velocity ≥2.8 m/s
@@ -104,42 +133,42 @@ Dr. Elias Hanna 的簡化教學<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎2025 ASE 指南：精神不變，變數擴增</span><span class="bk">
+</span><span class="sec-h" id="sec-2" role="heading" aria-level="2">▎2025 ASE 指南：精神不變，變數擴增</span><span class="bk">
 
 </span>新增替代變數：
-  ・Pulmonary vein S/D 逆轉
-  ・Pulmonary vein A 反流異常
-  ・IVRT
-  ・LA reservoir strain
-  ・L lump
-  ・Pulmonic regurgitation end-diastolic velocity
+  <span class="li">・Pulmonary vein S/D 逆轉</span>
+  <span class="li">・Pulmonary vein A 反流異常</span>
+  <span class="li">・IVRT</span>
+  <span class="li">・LA reservoir strain</span>
+  <span class="li">・L lump</span>
+  <span class="li">・Pulmonic regurgitation end-diastolic velocity</span>
 
 Dr. Hanna 加一項：嚴重 LV 肥厚（ESC HFA-PEFF 演算法用）<span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎整體邏輯</span><span class="bk">
-</span>  ・2 項 → 舒張異常 + LA 壓力正常/不明
-  ・3 項 → 舒張異常 + LA 壓力升高
+</span><span class="sec-h" id="sec-3" role="heading" aria-level="2">▎整體邏輯</span><span class="bk">
+</span>  <span class="li">・2 項 → 舒張異常 + LA 壓力正常/不明</span>
+  <span class="li">・3 項 → 舒張異常 + LA 壓力升高</span>
     → E/A &lt;2：Grade II
     → E/A ≥2：Grade III<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎從二尖瓣血流一眼看出 LA 壓力</span><span class="bk">
+</span><span class="sec-h" id="sec-4" role="heading" aria-level="2">▎從二尖瓣血流一眼看出 LA 壓力</span><span class="bk">
 
-</span>【綠框一：反向 E/A &lt;0.8 + E &lt;50 cm/s】
+</span><span class="sub-h" role="heading" aria-level="3">【綠框一：反向 E/A &lt;0.8 + E &lt;50 cm/s】</span>
   → LA 壓力正常
 
-【綠框二：E/A &gt;2 在 &gt;40 歲患者】
+<span class="sub-h" role="heading" aria-level="3">【綠框二：E/A &gt;2 在 &gt;40 歲患者】</span>
   → LA 壓力升高<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎E' 為什麼是最純粹的舒張功能指標</span><span class="bk">
+</span><span class="sec-h" id="sec-5" role="heading" aria-level="2">▎E' 為什麼是最純粹的舒張功能指標</span><span class="bk">
 
 </span>▸ 2025 新正常值（多數病人 &gt;40 歲）
-  ・Medial E' ≥ 6 cm/s
-  ・Lateral E' ≥ 7 cm/s（40–65 歲可放寬 8）
-  ・平均 E' ≥ 6.5–7 cm/s
+  <span class="li">・Medial E' ≥ 6 cm/s</span>
+  <span class="li">・Lateral E' ≥ 7 cm/s（40–65 歲可放寬 8）</span>
+  <span class="li">・平均 E' ≥ 6.5–7 cm/s</span>
 
 ▸ E' 不可靠的四種心衰竭
   ① AF ② 高輸出心衰 ③ LVEF 正常 MR ④ Constrictive pericarditis
@@ -148,48 +177,48 @@ Dr. Hanna 加一項：嚴重 LV 肥厚（ESC HFA-PEFF 演算法用）<span class
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎E/E' 公式：LA 壓力最純粹的替代</span><span class="bk">
+</span><span class="sec-h" id="sec-6" role="heading" aria-level="2">▎E/E' 公式：LA 壓力最純粹的替代</span><span class="bk">
 
 </span>  E ∝ LA 壓力 × LV 放鬆
   E' ∝ LV 放鬆
   ∴ E/E' ∝ LA 壓力
 
-【異常標準】
-  ・Septal E/E' ≥ 15
-  ・Lateral E/E' ≥ 13
-  ・Average E/E' ≥ 14
+<span class="sub-h" role="heading" aria-level="3">【異常標準】</span>
+  <span class="li">・Septal E/E' ≥ 15</span>
+  <span class="li">・Lateral E/E' ≥ 13</span>
+  <span class="li">・Average E/E' ≥ 14</span>
 
-【重要計算】
+<span class="sub-h" role="heading" aria-level="3">【重要計算】</span>
   Average E/E' = E ÷ [(Septal E' + Lateral E') / 2]<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎LA 容積：LA 壓力的歷史足跡</span><span class="bk">
+</span><span class="sec-h" id="sec-7" role="heading" aria-level="2">▎LA 容積：LA 壓力的歷史足跡</span><span class="bk">
 
 </span>LA 擴大反映某時刻壓力曾升高，不等於當下仍高。<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎E DT：高壓下 E 又高又短</span><span class="bk">
+</span><span class="sec-h" id="sec-8" role="heading" aria-level="2">▎E DT：高壓下 E 又高又短</span><span class="bk">
 
-</span>【異常：DT &lt;140–160 ms】<span class="bk">
-
-</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
-
-</span><span class="sec-h" role="heading" aria-level="2">▎L lump</span><span class="bk">
-
-</span>【異常：L wave ≥ 40 cm/s】<span class="bk">
+</span><span class="sub-h" role="heading" aria-level="3">【異常：DT &lt;140–160 ms】</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎IVRT：反直覺</span><span class="bk">
+</span><span class="sec-h" id="sec-9" role="heading" aria-level="2">▎L lump</span><span class="bk">
 
-</span>  ・代償期舒張異常 → IVRT 延長
-  ・失代償高 LA 壓力 → IVRT &lt;70 ms<span class="bk">
+</span><span class="sub-h" role="heading" aria-level="3">【異常：L wave ≥ 40 cm/s】</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎肺靜脈波形</span><span class="bk">
+</span><span class="sec-h" id="sec-10" role="heading" aria-level="2">▎IVRT：反直覺</span><span class="bk">
+
+</span>  <span class="li">・代償期舒張異常 → IVRT 延長</span>
+  <span class="li">・失代償高 LA 壓力 → IVRT &lt;70 ms</span><span class="bk">
+
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
+
+</span><span class="sec-h" id="sec-11" role="heading" aria-level="2">▎肺靜脈波形</span><span class="bk">
 
 </span>  S 對應 X descent（S=X）
   D 對應 Y descent
@@ -198,71 +227,71 @@ Dr. Hanna 加一項：嚴重 LV 肥厚（ESC HFA-PEFF 演算法用）<span class
 ▸ S/D 異常：S/D &lt;2/3，嚴重者 S reversal
 ▸ 完整 S reversal：重度 MR 最特異<span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎PV A reversal（LVEDP 獨家指標）</span><span class="bk">
-</span>  ・振幅 &gt;35 cm/s
-  ・比 mitral A duration 長 &gt;30 ms<span class="bk">
+</span><span class="sec-h" id="sec-12" role="heading" aria-level="2">▎PV A reversal（LVEDP 獨家指標）</span><span class="bk">
+</span>  <span class="li">・振幅 &gt;35 cm/s</span>
+  <span class="li">・比 mitral A duration 長 &gt;30 ms</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎B bump（M-mode）→ 反映 LVEDP</span><span class="bk">
+</span><span class="sec-h" id="sec-13" role="heading" aria-level="2">▎B bump（M-mode）→ 反映 LVEDP</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎實例：Grade III 舒張功能異常</span><span class="bk">
+</span><span class="sec-h" id="sec-14" role="heading" aria-level="2">▎實例：Grade III 舒張功能異常</span><span class="bk">
 
 </span>Dr. Hanna 示範案例：
-  ・Lateral E' = 6 cm/s
-  ・E/A = 3
-  ・L lump ≈ 50 cm/s
-  ・DT &lt;160 ms
-  ・Lateral E/E' = 23
-  ・PV S/D 反轉
-  ・PV A duration 157 ms vs. mitral A 95 ms<span class="bk">
+  <span class="li">・Lateral E' = 6 cm/s</span>
+  <span class="li">・E/A = 3</span>
+  <span class="li">・L lump ≈ 50 cm/s</span>
+  <span class="li">・DT &lt;160 ms</span>
+  <span class="li">・Lateral E/E' = 23</span>
+  <span class="li">・PV S/D 反轉</span>
+  <span class="li">・PV A duration 157 ms vs. mitral A 95 ms</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎LA Reservoir Strain</span><span class="bk">
+</span><span class="sec-h" id="sec-15" role="heading" aria-level="2">▎LA Reservoir Strain</span><span class="bk">
 
-</span>【正常：&gt;+18%】
+</span><span class="sub-h" role="heading" aria-level="3">【正常：&gt;+18%】</span>
 低 LA reservoir strain = LA 壓力升高<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎PR velocity</span><span class="bk">
+</span><span class="sec-h" id="sec-16" role="heading" aria-level="2">▎PR velocity</span><span class="bk">
 
 </span>▸ End-diastolic velocity² ≈ PAD − RVEDP
   PAD ≈ velocity² + RA pressure<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎特殊情境 ①｜AF</span><span class="bk">
+</span><span class="sec-h" id="sec-17" role="heading" aria-level="2">▎特殊情境 ①｜AF</span><span class="bk">
 
-</span>  ・Medial E/E' cutoff 改為 ≥ 11
-  ・推薦：低 DT、低 IVRT
-  ・多心動週期平均（5 週期）<span class="bk">
-
-</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
-
-</span><span class="sec-h" role="heading" aria-level="2">▎特殊情境 ②｜MAC</span><span class="bk">
-
-</span>  ・E/A &lt;0.8：正常
-  ・E/A &gt;1.8：LA 壓力升高
-  ・IVRT &lt;80 ms：LA 壓力升高<span class="bk">
+</span>  <span class="li">・Medial E/E' cutoff 改為 ≥ 11</span>
+  <span class="li">・推薦：低 DT、低 IVRT</span>
+  <span class="li">・多心動週期平均（5 週期）</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎舒張期運動壓力測試</span><span class="bk">
+</span><span class="sec-h" id="sec-18" role="heading" aria-level="2">▎特殊情境 ②｜MAC</span><span class="bk">
+
+</span>  <span class="li">・E/A &lt;0.8：正常</span>
+  <span class="li">・E/A &gt;1.8：LA 壓力升高</span>
+  <span class="li">・IVRT &lt;80 ms：LA 壓力升高</span><span class="bk">
+
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
+
+</span><span class="sec-h" id="sec-19" role="heading" aria-level="2">▎舒張期運動壓力測試</span><span class="bk">
 
 </span>▸ 測量時機：跑步機後 1–2 分鐘恢復期（心跳約 100）
 
-【陽性判讀】
-  ・Septal E/E' ≥ 15
-  ・Average E/E' ≥ 14
-  ・TR velocity &gt;3.2 m/s（非靜息 2.8）<span class="bk">
+<span class="sub-h" role="heading" aria-level="3">【陽性判讀】</span>
+  <span class="li">・Septal E/E' ≥ 15</span>
+  <span class="li">・Average E/E' ≥ 14</span>
+  <span class="li">・TR velocity &gt;3.2 m/s（非靜息 2.8）</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎結論演算法</span><span class="bk">
+</span><span class="sec-h" id="sec-20" role="heading" aria-level="2">▎結論演算法</span><span class="bk">
 
 </span>  ① 三大核心：E'、E/E'、TR velocity（+ LA volume）
   ② 擴充變數：PV S/D、PV A reversal、IVRT、LA strain、L lump、PR、LVH
@@ -337,5 +366,18 @@ Dr. Hanna 加一項：嚴重 LV 肥厚（ESC HFA-PEFF 演算法用）<span class
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

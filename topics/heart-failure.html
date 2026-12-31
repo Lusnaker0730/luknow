@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>心臟衰竭:衛教與文章整理 — 呂侑穎醫師</title>
 <meta name="description" content="喘、腳腫、心臟無力:心臟衰竭的治療、用藥與日常照顧。心臟內科呂侑穎醫師整理 2 個衛教主題、13 篇相關文章。">
@@ -67,6 +68,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <nav class="crumb" aria-label="麵包屑"><a href="../index.html">首頁</a><span class="sep">›</span><a href="../topics.html">主題</a><span class="sep">›</span><span class="cur">心臟衰竭</span></nav>
 <div class="hero">
@@ -256,5 +258,18 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

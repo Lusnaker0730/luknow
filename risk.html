@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AHA PREVENT 心血管風險計算器（中文線上版）：10 年與 30 年風險 — 呂侑穎醫師</title>
 <meta name="description" content="全中文心血管風險計算器，採用最新 AHA PREVENT 方程式（2023，現行指引建議取代舊版 Pooled Cohort Equations）：不分種族、納入腎功能 eGFR 與 BMI，估算 10 年與 30 年的動脈粥狀硬化性心血管疾病（ASCVD）、總心血管疾病與心臟衰竭風險。純衛教參考，不構成診斷。">
@@ -71,6 +72,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <nav class="crumb" aria-label="breadcrumb"><a href="index.html">首頁</a><span class="sep">›</span><span class="cur">AHA PREVENT 心血管風險計算器</span></nav>
 
@@ -313,10 +315,10 @@ gtag('config', 'G-BC1Z8X6BQT');
   }
   function band(r){
     // 2026 ACC/AHA 血脂指引 PREVENT-ASCVD 10 年風險分級：低<3、邊緣3-<5、中度5-<10、高≥10
-    if(r<3) return {t:'低風險',c:'#2e9e5b',bg:'#e7f4ec'};
-    if(r<5) return {t:'邊緣風險',c:'#b8860b',bg:'#fbf4e0'};
-    if(r<10) return {t:'中度風險',c:'#c96a26',bg:'#fbeee2'};
-    return {t:'高風險',c:'#c0392b',bg:'#fbeae7'};
+    if(r<3) return {t:'低風險',c:'#1d6e3e',bg:'#e7f4ec'};
+    if(r<5) return {t:'邊緣風險',c:'#7f5c06',bg:'#fbf4e0'};
+    if(r<10) return {t:'中度風險',c:'#9a4a14',bg:'#fbeee2'};
+    return {t:'高風險',c:'#a93226',bg:'#fbeae7'};
   }
   function advice(r){
     var base='數值高低都一樣：控制三高、戒菸、健康飲食與規律運動，是降低風險的根本。';
@@ -389,30 +391,30 @@ gtag('config', 'G-BC1Z8X6BQT');
     document.getElementById('riskNum').textContent=pct(a10);
     document.getElementById('riskNum').style.color=b.c;
     var be=document.getElementById('riskBand'); be.textContent=b.t; be.style.color=b.c;
-    function mcard(lbl,val,sub,hl){return '<div style="flex:1;min-width:92px;text-align:center;padding:9px 6px;background:'+(hl?'#fff7f0':'#fff')+';border:1px solid '+(hl?b.c:'#e6ded1')+';border-radius:10px;margin:3px"><div style="font-size:.76rem;color:#8a7f78;line-height:1.3">'+lbl+'</div><div style="font-size:1.2rem;font-weight:700;color:'+(hl?b.c:'#14323a')+'">'+pct(val)+'</div><div style="font-size:.68rem;color:#a89e93">'+sub+'</div></div>';}
+    function mcard(lbl,val,sub,hl){return '<div style="flex:1;min-width:92px;text-align:center;padding:9px 6px;background:'+(hl?'#fff7f0':'#fff')+';border:1px solid '+(hl?b.c:'#e6ded1')+';border-radius:10px;margin:3px"><div style="font-size:.875rem;color:#5f554e;line-height:1.3">'+lbl+'</div><div style="font-size:1.2rem;font-weight:700;color:'+(hl?b.c:'#14323a')+'">'+pct(val)+'</div><div style="font-size:.875rem;color:#5f554e">'+sub+'</div></div>';}
     var note='<div style="font-weight:700;margin-bottom:2px">10 年風險</div>'+
       '<div style="display:flex;flex-wrap:wrap;margin:0 -3px">'+
       mcard('ASCVD',a10,'心臟病＋中風',true)+mcard('總 CVD',c10,'ASCVD＋心衰')+mcard('心臟衰竭 HF',h10,'心臟衰竭')+'</div>'+
-      '<div style="font-size:.78rem;color:#8a7f78;margin-top:5px">＊<strong>ASCVD</strong>（心臟病＋中風）是指引用來分級的主要指標，也是上方的大數字；<strong>總 CVD</strong>＝ASCVD 再加上心臟衰竭。</div>';
+      '<div style="font-size:.875rem;color:#5f554e;margin-top:5px">＊<strong>ASCVD</strong>（心臟病＋中風）是指引用來分級的主要指標，也是上方的大數字；<strong>總 CVD</strong>＝ASCVD 再加上心臟衰竭。</div>';
     var a30=NaN;
     if(age<60){
       a30=riskFrom(PV.ascvd30[sx],pp,true);
       var c30=riskFrom(PV.cvd30[sx],pp,true);
       var h30=riskFrom(PV.hf30[sx],pp,true);
-      note+='<div style="font-weight:700;margin:14px 0 2px">30 年風險 <span style="font-weight:400;color:#8a7f78;font-size:.82rem">（30–59 歲適用）</span></div>'+
+      note+='<div style="font-weight:700;margin:14px 0 2px">30 年風險 <span style="font-weight:400;color:#5f554e;font-size:.875rem">（30–59 歲適用）</span></div>'+
         '<div style="display:flex;flex-wrap:wrap;margin:0 -3px">'+
         mcard('ASCVD',a30,'心臟病＋中風')+mcard('總 CVD',c30,'ASCVD＋心衰')+mcard('心臟衰竭 HF',h30,'心臟衰竭')+'</div>';
     }
     // 進階模型精修（選填 UACR / HbA1c）——base 之外的官方加強模型
     function enh(mdl,extra,label){
       var blk='<div style="font-weight:700;margin:14px 0 2px">'+label+'</div>'+
-        '<div style="font-size:.72rem;color:#8a7f78;margin-bottom:3px">10 年</div>'+
+        '<div style="font-size:.875rem;color:#5f554e;margin-bottom:3px">10 年</div>'+
         '<div style="display:flex;flex-wrap:wrap;margin:0 -3px">'+
         mcard('ASCVD',riskEx(PVX[mdl].ascvd10[sx],pp,false,extra),'心臟病＋中風')+
         mcard('總 CVD',riskEx(PVX[mdl].cvd10[sx],pp,false,extra),'ASCVD＋心衰')+
         mcard('心臟衰竭 HF',riskEx(PVX[mdl].hf10[sx],pp,false,extra),'心臟衰竭')+'</div>';
       if(age<60){
-        blk+='<div style="font-size:.72rem;color:#8a7f78;margin:6px 0 3px">30 年</div>'+
+        blk+='<div style="font-size:.875rem;color:#5f554e;margin:6px 0 3px">30 年</div>'+
           '<div style="display:flex;flex-wrap:wrap;margin:0 -3px">'+
           mcard('ASCVD',riskEx(PVX[mdl].ascvd30[sx],pp,true,extra),'心臟病＋中風')+
           mcard('總 CVD',riskEx(PVX[mdl].cvd30[sx],pp,true,extra),'ASCVD＋心衰')+
@@ -422,7 +424,7 @@ gtag('config', 'G-BC1Z8X6BQT');
     }
     if(!isNaN(uacr)) note+=enh('uacr',[Math.log(uacr),0],'加入 UACR '+uacr+' mg/g（進階精修）');
     if(!isNaN(a1c)) note+=enh('hba1c',(o.dm?[a1c-5.3,0,0]:[0,a1c-5.3,0]),'加入 HbA1c '+a1c+'%（進階精修）');
-    if(!isNaN(uacr)&&!isNaN(a1c)) note+='<div style="font-size:.78rem;color:#8a7f78;margin-top:6px">＊官方 PREVENT 沒有「UACR＋HbA1c 合併」模型（合併版需社會剝奪指數 SDI，台灣不適用），故上方以兩個單項模型分別呈現。上方大數字仍以基礎模型分級。</div>';
+    if(!isNaN(uacr)&&!isNaN(a1c)) note+='<div style="font-size:.875rem;color:#5f554e;margin-top:6px">＊官方 PREVENT 沒有「UACR＋HbA1c 合併」模型（合併版需社會剝奪指數 SDI，台灣不適用），故上方以兩個單項模型分別呈現。上方大數字仍以基礎模型分級。</div>';
     note+='<div style="margin-top:14px">'+advice(a10)+'</div>';
     var ckmItems=ckm(o,a10,c10,h10,a30);
     if(ckmItems.length){
@@ -436,5 +438,18 @@ gtag('config', 'G-BC1Z8X6BQT');
 })();
 </script>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

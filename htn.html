@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>高血壓完整衛教 — 呂侑穎醫師</title>
 <meta name="description" content="高血壓（hypertension）完整中文衛教：什麼是「沉默的殺手」、血壓分類標準、為何要控制血壓、八大生活型態改變（飲食、限酒、運動、壓力、體重、戒菸、規律服藥、與醫療團隊合作）與居家血壓量測。翻譯整理自美國心臟協會 AHA。">
@@ -69,6 +70,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <nav class="crumb" aria-label="breadcrumb"><a href="index.html">首頁</a><span class="sep">›</span><a href="health.html">衛教專區</a><span class="sep">›</span><span class="cur">高血壓</span></nav>
 
@@ -100,7 +102,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <tr><td><span class="bp-stage2">第二期高血壓 Stage 2</span></td><td>140 以上</td><td>或 (or)</td><td>90 以上</td></tr>
 <tr><td><span class="bp-crisis">高血壓危象 Crisis</span></td><td>高於 180</td><td>和／或 (and/or)</td><td>高於 120</td></tr>
 </table>
-<p style="font-size:.85rem;color:var(--sub)">※ 當收縮壓與舒張壓落在不同分類時，以<strong>較嚴重的那一類</strong>為準。單次量測偏高不等於確診高血壓，應於不同時間多次量測，並由醫師綜合判斷。</p>
+<p style="font-size:.875rem;color:var(--sub)">※ 當收縮壓與舒張壓落在不同分類時，以<strong>較嚴重的那一類</strong>為準。單次量測偏高不等於確診高血壓，應於不同時間多次量測，並由醫師綜合判斷。</p>
 <div class="danger">
 <strong>高血壓危象（Hypertensive Crisis）：</strong>若血壓超過 <strong>180/120 mmHg</strong>，請先休息 5 分鐘後再量一次。
 <ul style="margin-top:10px">
@@ -272,5 +274,18 @@ AHA 推薦的「<strong>得舒飲食</strong>（DASH，Dietary Approaches to Sto
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

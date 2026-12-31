@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>生酮後膽固醇飆高,真的沒關係嗎?——「瘦體型高反應者(LMHR)」研究一次看懂 — 每周精選閱讀 — 呂侑穎醫師</title>
 <meta name="description" content="吃生酮瘦了、血糖變好,壞膽固醇卻飆到 300?網路說你是 LMHR、沒關係。這篇把證據講清楚:支持「沒關係」的關鍵研究已撤稿,2026 美國血脂指引也直接點名生酮。">
@@ -64,6 +65,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <div class="content-wrap">
 <a class="back-link" href="../featured.html">&larr; 回到每周精選閱讀</a>
@@ -80,10 +82,10 @@ gtag('config', 'G-BC1Z8X6BQT');
 <div class="article-body">「醫師,我吃生酮兩年,瘦了、血糖也變好,可是壞膽固醇從 120 飆到 300。網路上說我是 LMHR,這種膽固醇高沒關係?」這篇把「瘦體型高反應者」的來龍去脈、正反證據和該怎麼辦,一次講清楚。
 
 重點整理:
-・正常體重的人吃生酮,壞膽固醇可能明顯上升:隨機試驗統合分析顯示,比對照飲食平均高約 42 mg/dL。
-・曾被用來支持「LMHR 的高膽固醇不會讓斑塊變多」的 2025 年 KETO-CTA 追蹤研究,已在 2026 年由作者和期刊編輯共同撤稿。
-・壞膽固醇會造成動脈硬化,是被大量研究確認的因果關係;好膽固醇高、三酸甘油酯低,不能當作忽略它的理由,鈣化分數 0 分也不代表沒有斑塊。
-・2026 年美國血脂指引直接點名:生酮飲食可能造成嚴重高膽固醇,應詳細詢問飲食史,並在保有原本飲食目標的前提下設法降低壞膽固醇;壞膽固醇 ≥190 mg/dL 建議使用 statin。
+<span class="li">・正常體重的人吃生酮,壞膽固醇可能明顯上升:隨機試驗統合分析顯示,比對照飲食平均高約 42 mg/dL。</span>
+<span class="li">・曾被用來支持「LMHR 的高膽固醇不會讓斑塊變多」的 2025 年 KETO-CTA 追蹤研究,已在 2026 年由作者和期刊編輯共同撤稿。</span>
+<span class="li">・壞膽固醇會造成動脈硬化,是被大量研究確認的因果關係;好膽固醇高、三酸甘油酯低,不能當作忽略它的理由,鈣化分數 0 分也不代表沒有斑塊。</span>
+<span class="li">・2026 年美國血脂指引直接點名:生酮飲食可能造成嚴重高膽固醇,應詳細詢問飲食史,並在保有原本飲食目標的前提下設法降低壞膽固醇;壞膽固醇 ≥190 mg/dL 建議使用 statin。</span>
 
 一句話帶走:以目前證據,不能把 LMHR 的高膽固醇當作無害——再驗一次、加驗載脂蛋白 B 和脂蛋白(a)、排除其他原因,跟醫師討論調整飲食和用藥。</div>
 
@@ -146,5 +148,18 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

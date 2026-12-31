@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>高三酸甘油酯血症完整衛教 — 呂侑穎醫師</title>
 <meta name="description" content="高三酸甘油酯血症（hypertriglyceridemia）完整中文衛教：什麼是三酸甘油酯、數值分級（正常/偏高/非常高）、為何非常高會引發急性胰臟炎、與心臟病中風的關係、成因（飲食/肥胖/糖尿病/遺傳/藥物）、空腹抽血診斷，以及飲食限糖限酒、omega-3、fibrate 等治療。整理自美國克里夫蘭醫學中心（Cleveland Clinic）。">
@@ -72,6 +73,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <nav class="crumb" aria-label="breadcrumb"><a href="index.html">首頁</a><span class="sep">›</span><a href="health.html">衛教專區</a><span class="sep">›</span><span class="cur">高三酸甘油酯血症</span></nav>
 
@@ -104,7 +106,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <tr><td><span class="bp-stage2">偏高 High</span></td><td>200 – 499</td></tr>
 <tr><td><span class="bp-crisis">非常高 Very High</span></td><td>500 以上</td></tr>
 </table>
-<p style="font-size:.85rem;color:var(--muted)">※ 10–19 歲兒童青少年的空腹值應低於 90 mg/dL。單次數值偏高不等於確診，應由醫師結合整體血脂與風險判斷。</p>
+<p style="font-size:.875rem;color:var(--muted)">※ 10–19 歲兒童青少年的空腹值應低於 90 mg/dL。單次數值偏高不等於確診，應由醫師結合整體血脂與風險判斷。</p>
 <div class="highlight">
 高三酸甘油酯其實<strong>很常見</strong>：美國約<strong>每 5 位成人就有 1 位</strong>數值高於 150 mg/dL；而且隨年齡上升——<strong>60 歲以上約 42%</strong>。</div>
 
@@ -257,5 +259,18 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

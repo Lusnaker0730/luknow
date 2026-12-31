@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>膽固醇完整衛教 — 呂侑穎醫師</title>
 <meta name="description" content="膽固醇（cholesterol）完整中文衛教：什麼是膽固醇、LDL 壞膽固醇與 HDL 好膽固醇、三酸甘油酯、血脂檢測與參考數值、為何高膽固醇危險、成因風險因子，以及飲食、運動、戒菸與藥物等控制方法。翻譯整理自美國心臟協會 AHA。">
@@ -72,6 +73,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <nav class="crumb" aria-label="breadcrumb"><a href="index.html">首頁</a><span class="sep">›</span><a href="health.html">衛教專區</a><span class="sep">›</span><span class="cur">膽固醇</span></nav>
 
@@ -125,7 +127,7 @@ Triglycerides，是身體<strong>最常見的脂肪</strong>，用來儲存多�
 <p>近年很重要的一個觀念是<strong>「膽固醇累積暴露（cumulative LDL exposure）」</strong>，也常被形容成<strong>「膽固醇債務」</strong>。意思是：傷害血管的不只是「你現在的壞膽固醇（LDL-C）數字」，而是<strong>「壞膽固醇濃度 × 暴露的年數」長期累積的總量</strong>。就像債會利滾利——壞膽固醇待在血管裡的時間越久、濃度越高，欠下的「債」就越多。</p>
 <figure style="margin:22px 0;padding:12px;background:#fff;border:1px solid #ece5d8;border-radius:14px">
 <img width="1688" height="1125" src="img/chol-debt-cumulative-exposure.webp" alt="膽固醇累積暴露理論：以壞膽固醇 LDL-C 乘以年齡估算心血管風險累積值，比較邊緣偏高未治療、家族性高膽固醇血症與控制良好三種情境何時達到 5,000 與 8,000 的門檻" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px" decoding="async">
-<figcaption style="margin-top:10px;color:var(--muted);font-size:.85rem;text-align:center">膽固醇累積暴露理論：LDL-C × 年齡 ≈ 心血管風險累積值（概念示意圖）。</figcaption>
+<figcaption style="margin-top:10px;color:var(--muted);font-size:.875rem;text-align:center">膽固醇累積暴露理論：LDL-C × 年齡 ≈ 心血管風險累積值（概念示意圖）。</figcaption>
 </figure>
 <p>把壞膽固醇乘上年齡當作粗略的「累積暴露量」，可以看出一個規律：</p>
 <div class="info-grid">
@@ -303,5 +305,18 @@ AHA <strong>不建議</strong>依賴市售保健食品來「降膽固醇」—�
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

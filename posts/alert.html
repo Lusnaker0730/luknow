@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALERT 試驗 — 呂侑穎醫師</title>
 <meta name="description" content="AI 自動化 EHR 警示改善嚴重瓣膜疾病治療不足。2,046 名患者叢集 RCT，轉介率 24% vs 19.9%，絕對增加 4.4%">
@@ -64,6 +65,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <div class="content-wrap">
 <a class="back-link" href="../index.html">&larr; 回到全部文章</a>
@@ -80,7 +82,22 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </div>
 <div class="content-card">
-<div class="article-body">【ACC 2026 Late-breaker：ALERT 試驗】
+<nav class="toc" id="toc" aria-label="文章目錄">
+<details open>
+<summary class="toc-sum"><span class="toc-t">這篇在講什麼</span><span class="toc-hint">點標題,直接跳過去</span></summary>
+<ul>
+<li><a href="#sec-1">研究背景</a></li>
+<li><a href="#sec-2">試驗設計</a></li>
+<li><a href="#sec-3">患者特徵</a></li>
+<li><a href="#sec-4">主要結果</a></li>
+<li><a href="#sec-5">亞組分析</a></li>
+<li><a href="#sec-6">分析方法</a></li>
+<li><a href="#sec-7">實施考量</a></li>
+<li><a href="#sec-8">結論</a></li>
+</ul>
+</details>
+</nav>
+<div class="article-body"><span class="sub-h" role="heading" aria-level="3">【ACC 2026 Late-breaker：ALERT 試驗】</span>
 自動化電子病歷警示能否改善嚴重瓣膜疾病的治療不足？
 
 來源：ACC 2026 Late-breaker Discussion｜Radcliffe Cardiology
@@ -90,7 +107,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎研究背景</span><span class="bk">
+</span><span class="sec-h" id="sec-1" role="heading" aria-level="2">▎研究背景</span><span class="bk">
 
 </span>嚴重瓣膜性心臟病（valvular heart disease）的治療不足是心臟病學中長期存在的問題。研究顯示，約 50% 的嚴重主動脈瓣狹窄（aortic stenosis, AS）患者從未被轉介至專科醫師進行進一步評估，這個問題已被認知多年，卻一直缺乏有效的系統性解決方案。
 
@@ -98,16 +115,16 @@ ALERT 試驗的核心理念是：利用人工智慧（AI）與自然語言處理
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎試驗設計</span><span class="bk">
+</span><span class="sec-h" id="sec-2" role="heading" aria-level="2">▎試驗設計</span><span class="bk">
 
 </span>【試驗類型】實用性（pragmatic）、多中心、叢集隨機對照試驗（cluster-randomised），以臨床醫師為隨機化單位
 
 【技術平台】Tempus Next 平台——使用 AI 與 NLP 技術持續掃描心臟超音波報告，自動識別符合條件的患者
 
-【納入標準】
-・嚴重主動脈瓣狹窄（severe AS）
-・中重度至重度二尖瓣逆流（moderate-severe 或 severe MR）
-・尚未轉介至多專科心臟團隊的患者
+<span class="sub-h" role="heading" aria-level="3">【納入標準】</span>
+<span class="li">・嚴重主動脈瓣狹窄（severe AS）</span>
+<span class="li">・中重度至重度二尖瓣逆流（moderate-severe 或 severe MR）</span>
+<span class="li">・尚未轉介至多專科心臟團隊的患者</span>
 
 【隨機分組】以臨床醫師為單位隨機分配：
 → 警示組（Alert arm）：376 位臨床醫師，1,034 名患者
@@ -120,64 +137,64 @@ ALERT 試驗的核心理念是：利用人工智慧（AI）與自然語言處理
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎患者特徵</span><span class="bk">
+</span><span class="sec-h" id="sec-3" role="heading" aria-level="2">▎患者特徵</span><span class="bk">
 
 </span>本試驗排除已轉介至多專科心臟團隊的患者，納入真正「被遺漏」的族群：
 
-【主動脈瓣狹窄患者】
-・平均主動脈瓣面積：0.85 cm²
-・平均壓差：31 mmHg
-・峰值壓差：51 mmHg
+<span class="sub-h" role="heading" aria-level="3">【主動脈瓣狹窄患者】</span>
+<span class="li">・平均主動脈瓣面積：0.85 cm²</span>
+<span class="li">・平均壓差：31 mmHg</span>
+<span class="li">・峰值壓差：51 mmHg</span>
 → 低流量低壓差 AS 患者比例較高，正是最容易被忽略的族群
 
-【二尖瓣逆流患者】
-・2/3 為中重度（3+）MR
-・1/3 為真正重度 MR
-・約 50% 射血分率 &lt; 50%<span class="bk">
+<span class="sub-h" role="heading" aria-level="3">【二尖瓣逆流患者】</span>
+<span class="li">・2/3 為中重度（3+）MR</span>
+<span class="li">・1/3 為真正重度 MR</span>
+<span class="li">・約 50% 射血分率 &lt; 50%</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎主要結果</span><span class="bk">
+</span><span class="sec-h" id="sec-4" role="heading" aria-level="2">▎主要結果</span><span class="bk">
 
-</span>【主要複合終點（90 天）】
+</span><span class="sub-h" role="heading" aria-level="3">【主要複合終點（90 天）】</span>
   警示組：24% 獲得轉介或瓣膜介入
   無警示組：19.9%
   絕對差異：+4.4%
   ✓ 達到統計學顯著性
 
-【次要終點】
-・多專科心臟團隊轉介時間：警示組顯著縮短
-・瓣膜介入治療時間：警示組顯著縮短
+<span class="sub-h" role="heading" aria-level="3">【次要終點】</span>
+<span class="li">・多專科心臟團隊轉介時間：警示組顯著縮短</span>
+<span class="li">・瓣膜介入治療時間：警示組顯著縮短</span>
 → 兩項個別終點均達統計學顯著性<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎亞組分析</span><span class="bk">
+</span><span class="sec-h" id="sec-5" role="heading" aria-level="2">▎亞組分析</span><span class="bk">
 
 </span>警示效果在所有預設亞組中一致，無顯著異質性：
-・年齡（&gt; 65 歲 vs ≤ 65 歲）
-・性別、種族、社會剝奪指數
-・住院 vs 門診、城市 vs 鄉村
-・心臟科 vs 非心臟科醫師
-・五個參與研究中心<span class="bk">
+<span class="li">・年齡（&gt; 65 歲 vs ≤ 65 歲）</span>
+<span class="li">・性別、種族、社會剝奪指數</span>
+<span class="li">・住院 vs 門診、城市 vs 鄉村</span>
+<span class="li">・心臟科 vs 非心臟科醫師</span>
+<span class="li">・五個參與研究中心</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎分析方法</span><span class="bk">
+</span><span class="sec-h" id="sec-6" role="heading" aria-level="2">▎分析方法</span><span class="bk">
 
 </span>主要分析基於修正意向治療（Modified ITT）族群，排除了 102 例因研究中心失去 EHR 存取權限而無法執行的心臟超音波。此排除同時影響兩組，未造成偏差。<span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎實施考量</span><span class="bk">
+</span><span class="sec-h" id="sec-7" role="heading" aria-level="2">▎實施考量</span><span class="bk">
 
-</span>・AI 軟體需與各醫療系統的 EHR 進行整合（API/HL7）
-・正式實施需支付軟體授權與部署費用
-・成本分析顯示介入帶來的效益足以證明成本合理性<span class="bk">
+</span><span class="li">・AI 軟體需與各醫療系統的 EHR 進行整合（API/HL7）</span>
+<span class="li">・正式實施需支付軟體授權與部署費用</span>
+<span class="li">・成本分析顯示介入帶來的效益足以證明成本合理性</span><span class="bk">
 
 </span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-</span><span class="sec-h" role="heading" aria-level="2">▎結論</span><span class="bk">
+</span><span class="sec-h" id="sec-8" role="heading" aria-level="2">▎結論</span><span class="bk">
 
 </span>ALERT 試驗證明自動化 EHR 警示能顯著增加嚴重瓣膜疾病患者的及時轉介率與介入治療率。這是電子病歷臨床決策支持工具在瓣膜疾病領域的重要實證，未來將進一步分析臨床醫師層面差異與健康不平等議題。<span class="bk">
 
@@ -246,5 +263,18 @@ ALERT 試驗的核心理念是：利用人工智慧（AI）與自然語言處理
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>

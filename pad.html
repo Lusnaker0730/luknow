@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>周邊動脈疾病完整衛教 — 呂侑穎醫師</title>
 <meta name="description" content="周邊動脈疾病（PAD）完整中文衛教：什麼是 PAD、間歇性跛行等症狀、四期分期、風險因子、為何是心臟病與中風的警訊、ABI 踝肱指數等診斷，以及戒菸、監督式運動、控三高、cilostazol 等藥物與血管介入治療、足部自我照護與何時就醫。整理自美國克里夫蘭醫學中心（Cleveland Clinic）與 AHA。">
@@ -72,6 +73,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <nav class="crumb" aria-label="breadcrumb"><a href="index.html">首頁</a><span class="sep">›</span><a href="health.html">衛教專區</a><span class="sep">›</span><span class="cur">周邊動脈疾病</span></nav>
 
@@ -120,7 +122,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 <tr><td><span class="bp-stage2">慢性肢體威脅性缺血（CLTI）</span></td><td>嚴重阻塞導致靜止痛、傷口不癒，甚至組織壞死（壞疽）</td><td>每 100 名 PAD 約 12–20 人</td></tr>
 <tr><td><span class="bp-crisis">急性動脈阻塞</span></td><td>血栓突然堵住下肢血流，屬急症，須立即處置</td><td>每 100 名有症狀 PAD 少於 2 人</td></tr>
 </table>
-<p style="font-size:.85rem;color:var(--sub)">※ 分期僅為概念性說明，實際評估仍須由醫師依症狀、檢查與影像綜合判斷。</p>
+<p style="font-size:.875rem;color:var(--sub)">※ 分期僅為概念性說明，實際評估仍須由醫師依症狀、檢查與影像綜合判斷。</p>
 
 <h2>為什麼 PAD 很重要？</h2>
 <div class="danger">
@@ -289,5 +291,18 @@ PAD 是<strong>需要長期管理</strong>的慢性病，無法「治好」，�
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span>回到最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function hdr(){var e=d.querySelector('header');if(e&&h.style.setProperty)h.style.setProperty('--hdr',Math.round(e.getBoundingClientRect().height)+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr()}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',hdr);w.addEventListener('load',hdr);
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){w.scrollTo(0,0);var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');try{m.focus({preventScroll:true})}catch(e){}}})}
+if(!('scrollMarginTop' in h.style)){var ls=d.querySelectorAll('.toc a');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){var id=this.getAttribute('href').slice(1),g=d.getElementById(id),hd=d.querySelector('header');if(!g)return;e.preventDefault();w.scrollTo(0,g.getBoundingClientRect().top+(w.pageYOffset||0)-(hd?hd.getBoundingClientRect().height:0)-16);if(w.history&&history.replaceState)history.replaceState(null,'','#'+id)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>
