@@ -396,7 +396,7 @@ section.band{position:relative;z-index:2;padding:30px 0}
 /* ---------- 手機漢堡選單（純 CSS，checkbox 技巧） ---------- */
 .nav-check{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;display:none}
 .nav-burger{display:none}
-@media(max-width:860px){
+@media(max-width:1100px){ /* 2026-12-31 由 860 放寬到 1100:平板直式也用漢堡選單,header 單行 */
   .nav-check{display:block}
   .nav-check:focus-visible ~ .nav-burger{outline:2px solid var(--accent);outline-offset:2px}
   .nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:40px;margin-left:auto;padding:8px 9px;box-sizing:border-box;cursor:pointer;border-radius:10px}
@@ -535,12 +535,13 @@ section.band{position:relative;z-index:2;padding:30px 0}
 .stage-table th,.sched-table thead th,.sched-table tbody th{font-size:.95rem}
 .num-box p{font-size:1rem}
 /* 「▎」段落標題(build.js 包成 .sec-h)與「━」分隔線(.sec-hr) */
-.article-body .sec-h{display:block;font-family:var(--serif);font-size:1.3em;font-weight:700;line-height:1.45;color:var(--ink);margin:1.5em 0 .55em}
-.article-body .sec-h:first-child{margin-top:0}
-.article-body .sec-hr{display:block;height:0;margin:2em 0 0;border-top:2px solid var(--line);overflow:hidden;color:transparent;font-size:0;line-height:0}
-.article-body .sec-hr:first-child{display:none}
-.article-body .sec-hr + .sec-h{margin-top:1.1em}
-.article-body a{overflow-wrap:anywhere}
+.article-body .bk{display:none}
+.article-body .sec-h{display:block;font-family:var(--serif);font-size:1.3em;font-weight:700;line-height:1.45;color:var(--ink);margin:1.6rem 0 .8rem}
+.article-body .sec-hr{display:block;height:0;margin:1.8rem 0 1.4rem;border-top:2px solid var(--line);overflow:hidden;color:transparent;font-size:0;line-height:0}
+.article-body .sec-hr + .bk + .sec-h{margin-top:0}
+.article-body .sec-h.sec-first{margin-top:0}
+.article-body .sec-hr.sec-first{display:none}
+.article-body a{word-wrap:break-word;overflow-wrap:break-word;overflow-wrap:anywhere}
 .article-extra h2,.related-posts h2,.topic-latest h2{font-size:1.25rem}
 .article-extra li,.related-posts li,.topic-latest li{font-size:1.05rem;line-height:1.75}
 
@@ -581,23 +582,28 @@ nav.top a{font-size:.875rem;min-height:44px;display:inline-flex;align-items:cent
 .sec-head .more,.topic-latest .tl-more,.topic-filter-link a,.quiz-again{display:inline-flex;align-items:center;min-height:44px}
 .related-posts li,.topic-latest li{margin:2px 0}
 .related-posts li a,.topic-latest li a{display:inline-block;padding:9px 0}
-.article-byline a,.foot-bottom a,.source a{display:inline-block;padding:11px 0;margin:-11px 0}
+.article-byline a{display:inline-flex;align-items:center;min-height:44px}
+.about .principles .n{color:#ec8a80}
+.bp-elevated{color:#8f6500}.bp-stage1{color:#9e5510}
+.calc-result .risk-lbl{font-size:.9rem}
 .article-extra li a{padding:6px 0}
 .search-box input{min-height:48px}
 .calc-field input,.calc-field select{min-height:44px}
 
-/* --- 手機 header:單行、≤64px --- */
-@media(max-width:860px){
+/* --- 手機/平板 header:單行、≤64px --- */
+@media(max-width:1100px){
   .nav-row{min-height:56px;padding-top:6px;padding-bottom:6px;gap:10px;flex-wrap:wrap}
   .brand{flex:1 1 auto;min-width:0}
   .brand .mark{font-size:clamp(.95rem,4.3vw,1.15rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
   .brand .sub{display:none}
   .nav-burger{width:44px;height:44px;flex:none}
   nav.top a{font-size:1rem;padding:10px 14px}
+  .nav-check:checked ~ nav.top{max-height:calc(100vh - 72px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 }
 @media(max-width:520px){
   .article-body{padding:22px 18px}
   .content-body{padding:24px 18px}
 }
+.hero-stats{flex-wrap:wrap;row-gap:16px}
 .hero-stats .s span{white-space:nowrap}
-@media(max-width:520px){.hero-stats{gap:22px}}
+@media(max-width:520px){.hero-stats{column-gap:22px}}

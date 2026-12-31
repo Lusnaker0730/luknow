@@ -157,25 +157,34 @@ const autoLink = s => String(s).replace(
 const escAttr = s => escHtml(s).replace(/"/g, '&quot;');
 // 2026-12-31 長者閱讀改版:文章內文(已跳脫、已 autoLink 的 pre-wrap 純文字)的版面包裝。
 // 「▎xxx」整行 → <span class="sec-h">(段落標題,放大加粗);整行「━━━」→ <span class="sec-hr">(CSS 畫線,不溢出)。
-// 只加標籤、不改任何文字;區塊前後的空行去掉,改由 CSS margin 控制間距(否則 pre-wrap 會多出空白行)。
+// 只加標籤、不改任何文字,換行字元也全部保留:緊貼區塊的換行/空行包進 <span class="bk">,
+// 新版 site.css 把 .bk 隱藏、改由 margin 控制間距;舊版(快取的)site.css 不認得這些 class,畫面就跟改版前一樣。
 const fmtBody = html => {
-  const segs = String(html).split('\n').map(line => {
-    if (/^━{3,}\s*$/.test(line)) return { b: `<span class="sec-hr" aria-hidden="true">${line.trim()}</span>` };
-    if (/^▎/.test(line)) return { b: `<span class="sec-h" role="heading" aria-level="2">${line.replace(/\s+$/, '')}</span>` };
+  const items = String(html).split('\n').map(line => {
+    if (/^━{3,}\s*$/.test(line)) return { b: 'hr', h: line };
+    if (/^▎/.test(line)) return { b: 'h', h: line };
     return { t: line };
   });
-  const keep = segs.filter((s, i) => {
-    if (s.b !== undefined || s.t.trim() !== '') return true;
-    // 空行:往前、往後找到第一個非空行,任一邊是區塊就丟掉
-    let j = i - 1; while (j >= 0 && segs[j].t !== undefined && segs[j].t.trim() === '') j--;
-    let k = i + 1; while (k < segs.length && segs[k].t !== undefined && segs[k].t.trim() === '') k++;
-    return !((j >= 0 && segs[j].b !== undefined) || (k < segs.length && segs[k].b !== undefined));
-  });
-  let out = '';
-  keep.forEach((s, i) => {
-    if (i > 0 && keep[i - 1].t !== undefined && s.t !== undefined) out += '\n';
-    out += s.b !== undefined ? s.b : s.t;
-  });
+  const isBlank = it => it.t !== undefined && it.t.trim() === '';
+  let out = '', seenContent = false, i = 0;
+  while (i < items.length) {
+    const it = items[i];
+    if (it.b) {
+      const first = !seenContent ? ' sec-first' : '';
+      out += it.b === 'hr'
+        ? `<span class="sec-hr${first}" aria-hidden="true">${it.h}</span>`
+        : `<span class="sec-h${first}" role="heading" aria-level="2">${it.h}</span>`;
+    } else out += it.t;
+    if (!isBlank(it)) seenContent = true;
+    if (i === items.length - 1) break;
+    // 找下一個非空行;中間的空行連同換行字元一起處理
+    let j = i + 1; while (j < items.length && isBlank(items[j]) && j < items.length - 1) j++;
+    const nl = '\n'.repeat(j - i);
+    const pad = items.slice(i + 1, j).map(x => x.t).join(''); // 空行裡的空白(通常是空字串)
+    const touchesBlock = !!(it.b || items[j].b);
+    out += touchesBlock ? `<span class="bk">${nl}${pad}</span>` : nl + pad;
+    i = j;
+  }
   return out;
 };
 const decodeEnt = s => String(s).replace(/&rarr;/g, '→').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&middot;/g, '·').replace(/&le;/g, '≤').replace(/&ge;/g, '≥');
