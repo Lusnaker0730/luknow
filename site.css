@@ -6,8 +6,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --paper:#f4f0e8; --paper-2:#ece5d8; --card:#fffdf9;
-  --ink:#14323a; --ink-2:#3c5158; --muted:#5c6668;
-  --line:#e3dbcc; --accent:#c43d34; --accent-deep:#9c2f28; --teal:#0f7a82;
+  --ink:#14323a; --ink-2:#2f454c; --muted:#4f5a5c; /* 2026-12-31 長者閱讀:內文/灰字加深(原 #3c5158 / #5c6668) */
+  --line:#e3dbcc; --accent:#b8362e; --accent-deep:#9c2f28; --teal:#0c6c73; /* 2026-12-31:accent #c43d34→#b8362e、teal #0f7a82→#0c6c73,淺底對比 ≥4.5 */
   --serif:"Fraunces","Noto Serif TC",Georgia,"Noto Serif CJK TC","Songti TC",serif;
   --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;
   --maxw:1080px; --readw:760px;
@@ -163,11 +163,8 @@ footer{position:relative;z-index:2;background:var(--paper-2);border-top:1px soli
 .foot-bottom{max-width:var(--maxw);margin:0 auto;padding:20px 28px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
 @media(max-width:760px){.foot-bottom{padding:20px 20px 0}}
 
-/* ---------- reveal animation ---------- */
-.reveal{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.31s}.d4{animation-delay:.44s}.d5{animation-delay:.57s}
-@media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}.ecg path{animation:none;stroke-dashoffset:0}}
+/* ---------- reveal animation:2026-12-31 長者閱讀改版移除進場淡入,內容直接顯示 ---------- */
+.reveal{opacity:1;transform:none;animation:none}
 
 /* ========== HOMEPAGE ========== */
 .home-hero{position:relative;padding:70px 0 60px;overflow:hidden}
@@ -192,8 +189,7 @@ footer{position:relative;z-index:2;background:var(--paper-2);border-top:1px soli
 .portrait .badge span{font-size:.72rem;color:var(--muted)}
 .portrait .blob{position:absolute;inset:-30px -30px auto auto;width:78%;aspect-ratio:1;background:radial-gradient(circle at 60% 40%,rgba(15,122,130,.16),transparent 62%);z-index:1;border-radius:50%}
 .ecg{position:absolute;left:0;right:0;bottom:30px;width:100%;height:120px;z-index:0;opacity:.38;pointer-events:none}
-.ecg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s .4s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+.ecg path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round} /* 2026-12-31 移除心電圖描線動畫 */
 section.band{position:relative;z-index:2;padding:30px 0}
 .band .wrap{max-width:var(--maxw)}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px}
@@ -524,3 +520,84 @@ section.band{position:relative;z-index:2;padding:30px 0}
 .search-suggest p{color:var(--muted);font-size:.9rem;margin:0 0 10px}
 .search-suggest .topic-chips{margin-top:0}
 .search-syn{color:var(--muted);font-size:.8rem;margin:-6px 2px 8px}
+
+/* =========================================================
+   長者閱讀改版(一) 2026-12-31
+   放大內文、所有可見字最小 14px、可點區 ≥44px、手機 header 單行、
+   文章內「▎」段落標題/「━」分隔線樣式。放在檔尾以覆蓋前面的規則。
+   ========================================================= */
+/* --- 文章內文 --- */
+.article-body{font-size:1.125rem;line-height:1.85;color:var(--ink-2)}
+.content-body{font-size:1.125rem;line-height:1.85}
+.content-body .highlight,.content-body .warning,.content-body .danger{font-size:1.05rem}
+.content-body .info-box strong{font-size:1rem}
+.stage-table,.fast-table,.sched-table{font-size:1rem}
+.stage-table th,.sched-table thead th,.sched-table tbody th{font-size:.95rem}
+.num-box p{font-size:1rem}
+/* 「▎」段落標題(build.js 包成 .sec-h)與「━」分隔線(.sec-hr) */
+.article-body .sec-h{display:block;font-family:var(--serif);font-size:1.3em;font-weight:700;line-height:1.45;color:var(--ink);margin:1.5em 0 .55em}
+.article-body .sec-h:first-child{margin-top:0}
+.article-body .sec-hr{display:block;height:0;margin:2em 0 0;border-top:2px solid var(--line);overflow:hidden;color:transparent;font-size:0;line-height:0}
+.article-body .sec-hr:first-child{display:none}
+.article-body .sec-hr + .sec-h{margin-top:1.1em}
+.article-body a{overflow-wrap:anywhere}
+.article-extra h2,.related-posts h2,.topic-latest h2{font-size:1.25rem}
+.article-extra li,.related-posts li,.topic-latest li{font-size:1.05rem;line-height:1.75}
+
+/* --- 小字最小 14px(.875rem) --- */
+.brand .sub,.card-tag,.article-head .card-tag,.tile .tag,.sr-cat,.sr-topic,.card-vplay,
+.eyebrow,.sec-head .kicker,.about .lbl,.closing .kicker,.weekly-badge .lbl,.quiz-q .qnum,
+.foot-grid h5,.foot-grid h2,.portrait .badge span,.art .meta,
+.sched-table tbody th small,.sched-table td small,.topic-sec-title span,.calc-field label .u{font-size:.875rem}
+.card-meta,.weekly-meta,.article-meta,.article-byline,.topic-chips .tc-label,.topic-latest time,
+.hero p.page-updated,.article-count,.crumb,.hero-stats .s span,.foot-bottom,.clinic-legend,
+.session-box .p,.source,.source-cta .source-note,.table-notes,.article-figure figcaption,
+.cert-grid figcaption,.video-meta,.hub-banner .hb-kicker,.article-video .av-kicker,.sr-snip,.search-syn{font-size:.9rem}
+.card-subtitle,.tile p,.art p,.weekly-lead,.foot-grid p,.sr-desc,.comments-note,.about .principles span,
+.clinic-note,.hub-sec-head p,.video-desc,.article-video .av-desc,.date-pill,.session-box .d span,.calc-field label{font-size:1rem}
+.read-btn,.weekly-card .read-btn,.clinic-home .read-btn,.tile .go{font-size:.95rem}
+.art .meta{letter-spacing:.04em}
+.num-box .n{font-size:.875rem;width:28px;height:28px}
+.video-meta{color:var(--muted)}
+.hub-banner .hb-kicker{opacity:1}
+.crumb .sep{opacity:.7}
+
+/* --- 可點區 ≥ 44px --- */
+nav.top a{font-size:.875rem;min-height:44px;display:inline-flex;align-items:center;padding:8px 9px}
+.brand{min-height:44px;align-items:center}
+.clinic-home .pill{font-size:.9rem}
+.btn{min-height:48px}
+.cat-chip{font-size:.9rem;min-height:44px;padding:8px 18px}
+.content-wrap .back-link{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;margin-bottom:10px}
+.topic-chips{gap:8px}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;padding:6px 16px}
+.share-label{font-size:.95rem}
+.share-btn{min-height:44px;padding:8px 18px;font-size:.95rem}
+.foot-grid .col a{font-size:.95rem;padding:0;min-height:44px;display:flex;align-items:center}
+.crumb a{display:inline-flex;align-items:center;min-height:44px}
+.hub-toc a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem}
+.hub-banner .hb-go{display:inline-flex;align-items:center;min-height:44px}
+.video-links a,.article-video .av-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;padding:6px 16px}
+.sec-head .more,.topic-latest .tl-more,.topic-filter-link a,.quiz-again{display:inline-flex;align-items:center;min-height:44px}
+.related-posts li,.topic-latest li{margin:2px 0}
+.related-posts li a,.topic-latest li a{display:inline-block;padding:9px 0}
+.article-byline a,.foot-bottom a,.source a{display:inline-block;padding:11px 0;margin:-11px 0}
+.article-extra li a{padding:6px 0}
+.search-box input{min-height:48px}
+.calc-field input,.calc-field select{min-height:44px}
+
+/* --- 手機 header:單行、≤64px --- */
+@media(max-width:860px){
+  .nav-row{min-height:56px;padding-top:6px;padding-bottom:6px;gap:10px;flex-wrap:wrap}
+  .brand{flex:1 1 auto;min-width:0}
+  .brand .mark{font-size:clamp(.95rem,4.3vw,1.15rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .brand .sub{display:none}
+  .nav-burger{width:44px;height:44px;flex:none}
+  nav.top a{font-size:1rem;padding:10px 14px}
+}
+@media(max-width:520px){
+  .article-body{padding:22px 18px}
+  .content-body{padding:24px 18px}
+}
+.hero-stats .s span{white-space:nowrap}
+@media(max-width:520px){.hero-stats{gap:22px}}

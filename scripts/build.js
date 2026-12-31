@@ -155,6 +155,29 @@ const autoLink = s => String(s).replace(
   '<a href="$1" target="_blank" rel="noopener">$1</a>'
 );
 const escAttr = s => escHtml(s).replace(/"/g, '&quot;');
+// 2026-12-31 長者閱讀改版:文章內文(已跳脫、已 autoLink 的 pre-wrap 純文字)的版面包裝。
+// 「▎xxx」整行 → <span class="sec-h">(段落標題,放大加粗);整行「━━━」→ <span class="sec-hr">(CSS 畫線,不溢出)。
+// 只加標籤、不改任何文字;區塊前後的空行去掉,改由 CSS margin 控制間距(否則 pre-wrap 會多出空白行)。
+const fmtBody = html => {
+  const segs = String(html).split('\n').map(line => {
+    if (/^━{3,}\s*$/.test(line)) return { b: `<span class="sec-hr" aria-hidden="true">${line.trim()}</span>` };
+    if (/^▎/.test(line)) return { b: `<span class="sec-h" role="heading" aria-level="2">${line.replace(/\s+$/, '')}</span>` };
+    return { t: line };
+  });
+  const keep = segs.filter((s, i) => {
+    if (s.b !== undefined || s.t.trim() !== '') return true;
+    // 空行:往前、往後找到第一個非空行,任一邊是區塊就丟掉
+    let j = i - 1; while (j >= 0 && segs[j].t !== undefined && segs[j].t.trim() === '') j--;
+    let k = i + 1; while (k < segs.length && segs[k].t !== undefined && segs[k].t.trim() === '') k++;
+    return !((j >= 0 && segs[j].b !== undefined) || (k < segs.length && segs[k].b !== undefined));
+  });
+  let out = '';
+  keep.forEach((s, i) => {
+    if (i > 0 && keep[i - 1].t !== undefined && s.t !== undefined) out += '\n';
+    out += s.b !== undefined ? s.b : s.t;
+  });
+  return out;
+};
 const decodeEnt = s => String(s).replace(/&rarr;/g, '→').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&middot;/g, '·').replace(/&le;/g, '≤').replace(/&ge;/g, '≥');
 const toDesc = s => decodeEnt(String(s).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim().slice(0, 150);
 
@@ -731,7 +754,7 @@ ${metaHtml}
 </div>
 </div>
 <div class="content-card">
-${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager" fetchpriority="high">\n` : ''}${(a.figures || []).map((f, i) => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" ${i === 0 && !a.hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${autoLink(escHtml(a.body))}</div>
+${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager" fetchpriority="high">\n` : ''}${(a.figures || []).map((f, i) => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" ${i === 0 && !a.hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${fmtBody(autoLink(escHtml(a.body)))}</div>
 ${postExtras(a)}</div>
 ${hubsFor(a.slug).map(h => `<div class="hub-banner-wrap">${hubBanner(h, '../')}</div>`).join('\n')}
 ${relatedBlock(a)}
@@ -845,7 +868,7 @@ ${shellHeader(null, '../')}
 </div>
 ${f.image ? `<figure class="article-figure"><img src="../${escAttr(f.image)}" alt="${escAttr(f.title)}" width="${ogW}" height="${ogH}" loading="lazy">${f.imageCaption ? `<figcaption>${escHtml(f.imageCaption)}</figcaption>` : ''}</figure>` : ''}
 <div class="content-card">
-<div class="article-body">${escHtml(f.body)}</div>
+<div class="article-body">${fmtBody(escHtml(f.body))}</div>
 ${renderFeaturedTables(f)}
 </div>
 <div class="source-cta">
