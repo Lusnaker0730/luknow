@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>會議重點摘要 — 呂侑穎醫師</title>
 <meta name="description" content="心臟學國際會議 Late-breaking 重點整理：EHRA 2026、ACC 2026、ESC、AHA 等會議多試驗總覽與專家對談摘要。">
@@ -66,6 +67,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <div class="hero">
 <h1>Conference Highlights</h1>
@@ -262,6 +264,33 @@ gtag('config', 'G-BC1Z8X6BQT');
 <span>內容僅供衛教與學術參考，不構成臨床診療建議・<a href="privacy.html">隱私權政策</a></span>
 </div>
 </footer>
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-long">回到</span>最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function menuOpen(){var c=d.getElementById('nav-check'),g=d.querySelector('.nav-burger');return !!(c&&c.checked&&g&&w.getComputedStyle&&getComputedStyle(g).display!=='none')}
+function hd(){var e=d.querySelector('header');return e?Math.round(e.getBoundingClientRect().height):0}
+function hdr(){if(menuOpen())return;if(h.style.setProperty)h.style.setProperty('--hdr',hd()+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr();tbl()}
+function tbl(){var t=d.querySelectorAll('.stage-table');for(var i=0;i<t.length;i++){if(t[i].scrollWidth>t[i].clientWidth+1)t[i].setAttribute('tabindex','0');else if(t[i].getAttribute('tabindex')==='0')t[i].removeAttribute('tabindex')}}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',function(){hdr();tbl()});w.addEventListener('load',function(){hdr();tbl()});var nc=d.getElementById('nav-check');if(nc)nc.addEventListener('change',hdr);
+function foc(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(x){}}}
+function opn(g){var r=false;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){p.open=true;r=true}return r}
+function go(id,push,focus){var g=d.getElementById(id);if(!g)return false;opn(g);var c=d.getElementById('nav-check');if(c&&c.checked){c.checked=false;hdr()}
+if(push&&w.history&&history.pushState&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+if(focus){if(!g.hasAttribute('tabindex'))g.setAttribute('tabindex','-1');foc(g)}
+w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTop||0)-hd()-16));return true}
+var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
+function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\d+|toc|refs(-\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
+w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
+var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
+w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>
 </content>

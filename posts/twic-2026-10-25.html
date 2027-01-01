@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>【醫療新知・醫師版】心臟研究導覽(2026/10/25–31):STEMI 再通時機、非阻塞型 HCM、TRIC-I-HF 三尖瓣修補、AI 問診 — 呂侑穎醫師</title>
 <meta name="description" content="給醫療同業的研究導覽:STEMI 多支血管病變立即完全再通一年死亡 HR 1.50 但證據力脆弱,心衰竭徵象與 ≥70 歲宜分次;ACACIA 與 ODYSSEY 差異可能來自劑量規則與收案;TRIC-I-HF 三尖瓣修補三年死亡或心衰竭住院 HR 0.40;AMIE 在醫師監督下可行。每項附研究目">
@@ -64,6 +65,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <div class="content-wrap">
 <a class="back-link" href="../index.html">&larr; 回到全部文章</a>
@@ -78,6 +80,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <span>醫師版</span>
 <span>OPTION-STEMI、ACACIA/ODYSSEY、TRIC-I-HF、AMIE</span>
 </div>
+<a class="toc-jump" href="#toc">看這篇的目錄 ↓</a>
+<div class="share-top"><a class="share-btn line line-top" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Ftwic-2026-10-25.html" target="_blank" rel="noopener noreferrer" aria-label="分享這篇到 LINE(另開新視窗)">分享到 LINE</a></div>
 </div>
 <div class="content-card">
 <!--vid:twic-2026-10-25-->
@@ -97,104 +101,116 @@ gtag('config', 'G-BC1Z8X6BQT');
 if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e.target.closest('.article-video .yt-lite');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);});}
 </script>
 <!--/vid:twic-2026-10-25-->
-<div class="article-body">━━━━━━━━━━━━━━━━━━━━━━━
+<nav class="toc" id="toc" aria-label="文章目錄">
+<details open>
+<summary class="toc-sum"><span class="toc-t">這篇在講什麼</span><span class="toc-hint">點標題,直接跳過去</span></summary>
+<ul>
+<li><a href="#sec-1">一句話重點</a></li>
+<li><a href="#sec-2">一、STEMI 多支血管病變:非主要病灶血管要同次還是分次處理?</a></li>
+<li><a href="#sec-3">二、非阻塞型 HCM:為什麼 ACACIA 達標、ODYSSEY 沒有?</a></li>
+<li><a href="#sec-4">三、三尖瓣經導管修補:TRIC-I-HF 與 PASCAL 核准</a></li>
+<li><a href="#sec-5">四、AI 問診:AMIE 進入真實門診(Lancet 2026)</a></li>
+</ul>
+</details>
+</nav>
+<div class="article-body"><span class="sec-hr sec-first" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-這篇是寫給醫療同業看的研究導覽,選讀四個近期值得關注的心臟主題,並參考 Medscape《This Week in Cardiology》(2026/10/23)節目中專家學者的評論。數字以原始論文為準;評論觀點會標明。每項依序整理研究目的、設計、結果與臨床判讀。
+</span>這篇是寫給醫療同業看的研究導覽,選讀四個近期值得關注的心臟主題,並參考 Medscape《This Week in Cardiology》(2026/10/23)節目中專家學者的評論。數字以原始論文為準;評論觀點會標明。每項依序整理研究目的、設計、結果與臨床判讀。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎一句話重點
+</span><span class="sec-h" id="sec-1" role="heading" aria-level="2">▎一句話重點</span><span class="bk">
 
-① STEMI 多支血管病變:非主要病灶血管「立即」完全血管再通,一年全死因死亡比「分次」高(HR 1.50;1.02–2.21),但預測區間跨 1、證據力脆弱。分次處理是合理選擇,心衰竭徵象或 70 歲以上更要審慎。
+</span>① STEMI 多支血管病變:非主要病灶血管「立即」完全血管再通,一年全死因死亡比「分次」高(HR 1.50;1.02–2.21),但預測區間跨 1、證據力脆弱。分次處理是合理選擇,心衰竭徵象或 70 歲以上更要審慎。
 ② 非阻塞型 HCM:ACACIA-HCM 達標、ODYSSEY-HCM 未達標,兩者點估計接近;差異可能與劑量規則、收案方式有關,仍是假說。
 ③ 三尖瓣經導管修補:TRIC-I-HF(NEJM)修補加藥物優於單純藥物,心衰竭住院減少最明顯;FDA 核准 PASCAL Precision,但其樞紐試驗 CLASP II TR 尚未發表。
-④ AI 問診:Lancet 的 AMIE 研究顯示醫師監督下的 AI 診前對話可行,但尚未證明改善病人結果。
+④ AI 問診:Lancet 的 AMIE 研究顯示醫師監督下的 AI 診前對話可行,但尚未證明改善病人結果。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎一、STEMI 多支血管病變:非主要病灶血管要同次還是分次處理?
+</span><span class="sec-h" id="sec-2" role="heading" aria-level="2">▎一、STEMI 多支血管病變:非主要病灶血管要同次還是分次處理?</span><span class="bk">
 
-【研究目的】
+</span><span class="sub-h" role="heading" aria-level="3">【研究目的】</span>
 對沒有心因性休克、適合介入治療的 STEMI 多支血管病變病人,完全血管再通是重要策略。這篇 JACC Cardiovascular Interventions 統合分析比較的是時機:非主要病灶血管在同一次手術立即處理,還是之後分次處理;兩組都規劃完全血管再通。
 
-【設計】
+<span class="sub-h" role="heading" aria-level="3">【設計】</span>
 4 個隨機試驗、2,651 人:OPTION-STEMI(994 人,分次組在同次住院另一天)、MULTISTARS AMI(840 人,分次中位數第 37 天)、BIOVASC 的 STEMI 族群(608 人,6 週內)、提早終止的 COCUA(209 人,平均 4.4 天)。主要終點:一年全死因死亡。
 
-【結果】
-・全死因死亡:立即組較高,HR 1.50(1.02–2.21),P = 0.04;預測區間 0.80–2.81。
-・心臟死亡、非計畫再血管化:未見顯著差異。
-・心肌梗塞:包含手術相關心梗的定義下立即組較少(HR 0.58;0.36–0.94);只看自發性心梗 HR 0.91(0.55–1.48),沒有差異。STEMI 急性期 Troponin 正在變動,同次手術造成的心肌損傷較難區分,這部分要搭配自發性心梗一起解讀。
+<span class="sub-h" role="heading" aria-level="3">【結果】</span>
+<span class="li">・全死因死亡:立即組較高,HR 1.50(1.02–2.21),P = 0.04;預測區間 0.80–2.81。</span>
+<span class="li">・心臟死亡、非計畫再血管化:未見顯著差異。</span>
+<span class="li">・心肌梗塞:包含手術相關心梗的定義下立即組較少(HR 0.58;0.36–0.94);只看自發性心梗 HR 0.91(0.55–1.48),沒有差異。STEMI 急性期 Troponin 正在變動,同次手術造成的心肌損傷較難區分,這部分要搭配自發性心梗一起解讀。</span>
 
-【次族群(OPTION-STEMI)】
-・心衰竭徵象(Killip ≥II):立即處理主要複合終點較差,22.8% 對 13.3%,HR 1.79(1.05–3.05),交互作用 P = 0.04。
-・年齡次分析(JACC Cardiovasc Interv 2026):≥70 歲立即 22.3% 對分次 13.8%,HR 1.68(1.06–2.69);&lt;70 歲 6.8% 對 8.4%,HR 0.80(0.45–1.45)。年齡連續變數交互作用 P = 0.015;年長組差異主要來自全死因死亡(16.8% 對 10.0%)。屬事後分析,作者表示需檢定力足夠的試驗確認。
+<span class="sub-h" role="heading" aria-level="3">【次族群(OPTION-STEMI)】</span>
+<span class="li">・心衰竭徵象(Killip ≥II):立即處理主要複合終點較差,22.8% 對 13.3%,HR 1.79(1.05–3.05),交互作用 P = 0.04。</span>
+<span class="li">・年齡次分析(JACC Cardiovasc Interv 2026):≥70 歲立即 22.3% 對分次 13.8%,HR 1.68(1.06–2.69);&lt;70 歲 6.8% 對 8.4%,HR 0.80(0.45–1.45)。年齡連續變數交互作用 P = 0.015;年長組差異主要來自全死因死亡(16.8% 對 10.0%)。屬事後分析,作者表示需檢定力足夠的試驗確認。</span>
 
-【怎麼看】
+<span class="sub-h" role="heading" aria-level="3">【怎麼看】</span>
 作者強調死亡事件數少、證據力脆弱,需謹慎解讀;原因可能和急性期手術負荷有關,但仍不確定。
 
-【臨床上怎麼用】
-不宜把立即完全血管再通當成所有病人的固定策略。分次處理是合理選擇,尤其有心衰竭徵象或 70 歲以上的病人,更要審慎評估;實際時機仍需考量血流動力學、腎功能、病灶複雜度與手術負荷。
+<span class="sub-h" role="heading" aria-level="3">【臨床上怎麼用】</span>
+不宜把立即完全血管再通當成所有病人的固定策略。分次處理是合理選擇,尤其有心衰竭徵象或 70 歲以上的病人,更要審慎評估;實際時機仍需考量血流動力學、腎功能、病灶複雜度與手術負荷。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎二、非阻塞型 HCM:為什麼 ACACIA 達標、ODYSSEY 沒有?
+</span><span class="sec-h" id="sec-3" role="heading" aria-level="2">▎二、非阻塞型 HCM:為什麼 ACACIA 達標、ODYSSEY 沒有?</span><span class="bk">
 
-【研究目的】
+</span><span class="sub-h" role="heading" aria-level="3">【研究目的】</span>
 ACACIA-HCM(aficamten,36 週)KCCQ-CSS 組間差 3.0(0.5–5.5;P = 0.02)、peak VO2 0.67 mL/kg/min(0.22–1.11;P = 0.003),雙主要終點達標。ODYSSEY-HCM(mavacamten,48 週)KCCQ 2.7(−0.1–5.6;P = 0.06)、peak VO2 0.47(−0.03–0.98;P = 0.07),未達標。差異能否從試驗設計解釋?
 
-【可能的差異一:射出分率處理規則】
+<span class="sub-h" role="heading" aria-level="3">【可能的差異一:射出分率處理規則】</span>
 參與兩試驗的專家來信指出:ODYSSEY 射出分率 &lt;50% 須暫停至少 4 週,恢復後降劑量重啟,mavacamten 組 21.5% 出現 EF &lt;50%;ACACIA 低於 50% 多先減量、低於 40% 暫停,aficamten 組 10.5% 出現 EF &lt;50%。暫停較多可能減少藥物暴露,是值得研究的解釋之一。
 
-【可能的差異二:阻塞的篩檢方式】
+<span class="sub-h" role="heading" aria-level="3">【可能的差異二:阻塞的篩檢方式】</span>
 ODYSSEY 要求運動超音波誘發後流出道壓差仍 &lt;50 mmHg;ACACIA 公布的入選條件著重靜息與 Valsalva 壓差。有專家學者認為,若收進運動時才阻塞的病人,整體效果可能被推高;這仍是假說。
 
-【ODYSSEY 事後分析(JACC 2026)】
+<span class="sub-h" role="heading" aria-level="3">【ODYSSEY 事後分析(JACC 2026)】</span>
 沒有心房心律不整病史、且篩檢時 EF ≥65% 的病人(病程較短、舒張功能較好):KCCQ 組間差 4.65(0.61–8.69)、peak VO2 0.85(0.10–1.61);其餘病人 1.35(−2.32–5.02)、0.30(−0.36–0.97)。EF &lt;50% 比例 17.5% 對 24.4%。作者強調:未預先設計、未校正多重比較,只能產生假說。
 
-【臨床上怎麼用】
-兩試驗點估計接近,但不是頭對頭比較,不能說兩藥等效或誰較好。若未來用於非阻塞型,先找出症狀的其他原因(例如心房顫動);哪些表型最可能受益仍待研究。
+<span class="sub-h" role="heading" aria-level="3">【臨床上怎麼用】</span>
+兩試驗點估計接近,但不是頭對頭比較,不能說兩藥等效或誰較好。若未來用於非阻塞型,先找出症狀的其他原因(例如心房顫動);哪些表型最可能受益仍待研究。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎三、三尖瓣經導管修補:TRIC-I-HF 與 PASCAL 核准
+</span><span class="sec-h" id="sec-4" role="heading" aria-level="2">▎三、三尖瓣經導管修補:TRIC-I-HF 與 PASCAL 核准</span><span class="bk">
 
-【FDA 核准】
+</span><span class="sub-h" role="heading" aria-level="3">【FDA 核准】</span>
 2026/10/21 Edwards 宣布 FDA 核准 PASCAL Precision 系統用於三尖瓣緣對緣修補:最佳藥物治療後仍有症狀的嚴重三尖瓣逆流、經心臟團隊評估手術風險中等以上且適合者;適應症為改善生活品質與功能狀態。樞紐試驗 CLASP II TR(器材+最佳藥物 vs 最佳藥物)為開放試驗、無盲性設計、無假手術對照;廠商表示一年結果將於 TCT 公布,截至 10/25 未找到完整同儕審查結果。
 
 【TRIC-I-HF(NEJM,8/30 線上、10 月刊出)研究目的】
 修補加藥物能否比單純藥物減少死亡與心衰竭住院、改善生活品質?德國 29 家大型瓣膜中心,360 位有症狀、心衰竭事件風險高的嚴重三尖瓣逆流病人,平均 80 歲,2:1 隨機,開放試驗、無盲性設計。做緣對緣修補者中 65.6% 用 PASCAL、33.0% 用 TriClip。
 
-【結果】
-・一年階層主要終點(死亡、心衰竭住院、生活品質):win ratio 2.42(1.76–3.33)。
-・三年死亡或心衰竭住院:HR 0.40(0.29–0.55);三年無事件 52.4% 對 21.0%(Kaplan–Meier 估計)。
-・心衰竭住院 HR 0.35(0.25–0.51);全死因死亡 HR 0.62(0.40–0.96),屬次要終點。
-・30 天主要不良事件 5.9%。
+<span class="sub-h" role="heading" aria-level="3">【結果】</span>
+<span class="li">・一年階層主要終點(死亡、心衰竭住院、生活品質):win ratio 2.42(1.76–3.33)。</span>
+<span class="li">・三年死亡或心衰竭住院:HR 0.40(0.29–0.55);三年無事件 52.4% 對 21.0%(Kaplan–Meier 估計)。</span>
+<span class="li">・心衰竭住院 HR 0.35(0.25–0.51);全死因死亡 HR 0.62(0.40–0.96),屬次要終點。</span>
+<span class="li">・30 天主要不良事件 5.9%。</span>
 
-【怎麼看】
+<span class="sub-h" role="heading" aria-level="3">【怎麼看】</span>
 好處以心衰竭住院減少最明顯,死亡也較低但為次要終點。無盲性設計下生活品質分數可能受期待影響;藥物組心衰竭住院後可交叉接受修補;多器材策略試驗,不能比較 PASCAL 與其他器材。
 
-【臨床上怎麼用】
-選定的高風險病人已有隨機證據支持修補,由心臟團隊評估;PASCAL 本身的樞紐數據待 CLASP II TR 完整發表。
+<span class="sub-h" role="heading" aria-level="3">【臨床上怎麼用】</span>
+選定的高風險病人已有隨機證據支持修補,由心臟團隊評估;PASCAL 本身的樞紐數據待 CLASP II TR 完整發表。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎四、AI 問診:AMIE 進入真實門診(Lancet 2026)
+</span><span class="sec-h" id="sec-5" role="heading" aria-level="2">▎四、AI 問診:AMIE 進入真實門診(Lancet 2026)</span><span class="bk">
 
-【研究目的】
+</span><span class="sub-h" role="heading" aria-level="3">【研究目的】</span>
 醫師監督下,讓病人在急件基層門診前 5 天內先與 Google 的 AMIE 對話,是否可行、品質如何、病人與醫師能否接受。
 
-【設計與結果】
+<span class="sub-h" role="heading" aria-level="3">【設計與結果】</span>
 單中心、單組可行性研究,114 人收案、98 人完成。依預設安全標準 0 次中止;監督者記錄 1 次幻覺、5 次補充臨床資訊。臨床評估者 17 項指標正面 87–100%,病人 16 項指標 48–96%。看診前讀過逐字稿的 44 個個案中,33 個被評為有助看診準備。
 次要結果:探索性診斷評估中,AMIE 第一順位診斷與最終診斷相符 56%、前三名 75%、前七名 90%;處置計畫盲性比較,品質相當 47 例(48%)、偏好 AMIE 25 例、偏好醫師 26 例,適當性 AMIE 83% 對醫師 94%(P = 0.08)、安全性 93% 對 95%。作者說明 AI 與醫師的鑑別診斷因干擾太大未直接比較。
 
-【臨床上怎麼用】
-無對照組、醫師全程監督、Alphabet 資助。目前支持的是醫師監督下的可行性,尚未證明改善診斷、人力或病人結果;可以留意,不能取代醫師判斷。
+<span class="sub-h" role="heading" aria-level="3">【臨床上怎麼用】</span>
+無對照組、醫師全程監督、Alphabet 資助。目前支持的是醫師監督下的可行性,尚未證明改善診斷、人力或病人結果;可以留意,不能取代醫師判斷。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-⚠ 本文為醫療專業人員的研究導覽,依各試驗原始論文、廠商公告與 Medscape《This Week in Cardiology》(2026/10/23)評論整理,並經 2026/10/25 事實查核;評論觀點已標明,不代表本站立場,也不構成治療建議。
+</span>⚠ 本文為醫療專業人員的研究導覽,依各試驗原始論文、廠商公告與 Medscape《This Week in Cardiology》(2026/10/23)評論整理,並經 2026/10/25 事實查核;評論觀點已標明,不代表本站立場,也不構成治療建議。<span class="bk">
 
-參考文獻:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">參考文獻</span><span class="refs-n">(共 10 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
 立即 vs 分次完全血管再通統合分析(JACC Cardiovasc Interv 2026):<a href="https://doi.org/10.1016/j.jcin.2026.07.033" target="_blank" rel="noopener">https://doi.org/10.1016/j.jcin.2026.07.033</a>
 OPTION-STEMI(Lancet 2025):<a href="https://doi.org/10.1016/S0140-6736(25" target="_blank" rel="noopener">https://doi.org/10.1016/S0140-6736(25</a>)01529-6
 OPTION-STEMI 年齡次分析(JACC Cardiovasc Interv 2026):<a href="https://doi.org/10.1016/j.jcin.2026.08.025" target="_blank" rel="noopener">https://doi.org/10.1016/j.jcin.2026.08.025</a>
@@ -204,8 +220,14 @@ ODYSSEY-HCM 事後分析(J Am Coll Cardiol 2026):<a href="https://doi.org/10.101
 TRIC-I-HF(N Engl J Med 2026):<a href="https://doi.org/10.1056/NEJMoa2606934" target="_blank" rel="noopener">https://doi.org/10.1056/NEJMoa2606934</a>
 Edwards PASCAL Precision FDA 核准公告:<a href="https://www.edwards.com/newsroom/news/2026-10-21-fda-approval-of-edwards-lifesciences--pascal-preci" target="_blank" rel="noopener">https://www.edwards.com/newsroom/news/2026-10-21-fda-approval-of-edwards-lifesciences--pascal-preci</a>
 AMIE(Lancet 2026):<a href="https://doi.org/10.1016/S0140-6736(26" target="_blank" rel="noopener">https://doi.org/10.1016/S0140-6736(26</a>)01535-7
-Medscape《This Week in Cardiology》:<a href="https://podcasts.apple.com/au/podcast/this-week-in-cardiology/id991125169" target="_blank" rel="noopener">https://podcasts.apple.com/au/podcast/this-week-in-cardiology/id991125169</a>
+Medscape《This Week in Cardiology》:<a href="https://podcasts.apple.com/au/podcast/this-week-in-cardiology/id991125169" target="_blank" rel="noopener">https://podcasts.apple.com/au/podcast/this-week-in-cardiology/id991125169</a></div></details><span class="bk">
+</span></div>
 </div>
+<div class="share-bar">
+<span class="share-label">分享這篇：</span>
+<a class="share-btn line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Ftwic-2026-10-25.html" target="_blank" rel="noopener noreferrer" aria-label="分享這篇到 LINE(另開新視窗)">分享到 LINE</a>
+<a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdrluyy.com%2Fposts%2Ftwic-2026-10-25.html" target="_blank" rel="noopener" aria-label="分享到 Facebook">Facebook</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Ftwic-2026-10-25.html" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>
 
 <nav class="related-posts" aria-label="相關文章"><h2>相關文章</h2><ul>
@@ -214,13 +236,6 @@ Medscape《This Week in Cardiology》:<a href="https://podcasts.apple.com/au/pod
 <li><a href="react-silent-atherosclerosis.html">超過一半「健康」成年人已有沉默的動脈硬化:REACT 研究(NEJM 2026)</a></li>
 <li><a href="cardiac-rehab-chd.html">得過心臟病,運動不是「養病」而是「處方」——Cochrane 大改版怎麼說?</a></li>
 </ul></nav>
-</div>
-
-<div class="share-bar">
-<span class="share-label">分享這篇：</span>
-<a class="share-btn line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Ftwic-2026-10-25.html" target="_blank" rel="noopener" aria-label="分享到 LINE">LINE</a>
-<a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdrluyy.com%2Fposts%2Ftwic-2026-10-25.html" target="_blank" rel="noopener" aria-label="分享到 Facebook">Facebook</a>
-<a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Ftwic-2026-10-25.html" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>
 
 <section class="comments-wrap">
@@ -268,5 +283,32 @@ Medscape《This Week in Cardiology》:<a href="https://podcasts.apple.com/au/pod
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-long">回到</span>最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function menuOpen(){var c=d.getElementById('nav-check'),g=d.querySelector('.nav-burger');return !!(c&&c.checked&&g&&w.getComputedStyle&&getComputedStyle(g).display!=='none')}
+function hd(){var e=d.querySelector('header');return e?Math.round(e.getBoundingClientRect().height):0}
+function hdr(){if(menuOpen())return;if(h.style.setProperty)h.style.setProperty('--hdr',hd()+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr();tbl()}
+function tbl(){var t=d.querySelectorAll('.stage-table');for(var i=0;i<t.length;i++){if(t[i].scrollWidth>t[i].clientWidth+1)t[i].setAttribute('tabindex','0');else if(t[i].getAttribute('tabindex')==='0')t[i].removeAttribute('tabindex')}}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',function(){hdr();tbl()});w.addEventListener('load',function(){hdr();tbl()});var nc=d.getElementById('nav-check');if(nc)nc.addEventListener('change',hdr);
+function foc(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(x){}}}
+function opn(g){var r=false;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){p.open=true;r=true}return r}
+function go(id,push,focus){var g=d.getElementById(id);if(!g)return false;opn(g);var c=d.getElementById('nav-check');if(c&&c.checked){c.checked=false;hdr()}
+if(push&&w.history&&history.pushState&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+if(focus){if(!g.hasAttribute('tabindex'))g.setAttribute('tabindex','-1');foc(g)}
+w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTop||0)-hd()-16));return true}
+var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
+function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\d+|toc|refs(-\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
+w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
+var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
+w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>
