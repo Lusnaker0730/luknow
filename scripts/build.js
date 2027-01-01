@@ -155,6 +155,132 @@ const autoLink = s => String(s).replace(
   '<a href="$1" target="_blank" rel="noopener">$1</a>'
 );
 const escAttr = s => escHtml(s).replace(/"/g, '&quot;');
+// 2026-12-31 長者閱讀改版:文章內文(已跳脫、已 autoLink 的 pre-wrap 純文字)的版面包裝。
+// 「▎xxx」整行 → <span class="sec-h">(段落標題,放大加粗);整行「━━━」→ <span class="sec-hr">(CSS 畫線,不溢出)。
+// 只加標籤、不改任何文字,換行字元也全部保留:緊貼區塊的換行/空行包進 <span class="bk">,
+// 新版 site.css 把 .bk 隱藏、改由 margin 控制間距;舊版(快取的)site.css 不認得這些 class,畫面就跟改版前一樣。
+// 第二階段(2026-12-31):
+//   ・「▎」段落標題依序給 id="sec-1"、"sec-2"…(文章目錄錨點;不用中文 id)
+//   ・沒有「▎」的小標(整行【…】,或空行後、緊接列點的短行)→ <span class="sub-h">(行內加粗,不是區塊,換行不受影響)
+//   ・「・」列點 → <span class="li">(inline-block 懸掛縮排;換行後對齊列點後的文字)
+//   以上都只加標籤,文字與換行逐字不變。
+const plainLine = s => String(s).replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const SUBH_LIST = /^\s*([・•‧·✓✗✔✘→\-\*]|[①-⑳]|\d+[\.、)）]|[(（]\d+[)）])/;
+const isSecLine = s => /^▎/.test(s) || /^━{3,}\s*$/.test(s);
+// 保守規則(全部 164 篇的判定清單與抽查見 PR 說明):
+//   A. 整行是【…】(括號內 1–30 字,行首行尾沒有空白)
+//   B. 前一行是空行/段落標題/分隔線/文章開頭,本行 ≤16 字、不以列點或數字開頭、不以標點結尾、不含句號逗號與網址,
+//      而且下一行緊接列點(・ ✓ ① 1. …)或下一行是空行
+function isSubHead(lines, i) {
+  const l = plainLine(lines[i]), s = l.trim();
+  if (!s || l !== s || isSecLine(s)) return false;
+  if (/^【[^】\n]{1,30}】$/.test(s)) return true;
+  if (s.length > 16 || SUBH_LIST.test(s) || /^[\d０-９「『"(（※>]/.test(s) || /[。！？!?，,、；;…：:」』]$/.test(s) || /[。，]/.test(s) || s.includes('http')) return false;
+  if (!/^[\w\u3400-\u9fff\s()（）/／+＋\-–·．.&%:：、µ≥≤<>=~—]+$/u.test(s)) return false;
+  const prev = i === 0 ? '' : plainLine(lines[i - 1]);
+  if (!(i === 0 || prev.trim() === '' || isSecLine(prev.trim()))) return false;
+  if (i + 1 >= lines.length) return false;
+  const nxt = plainLine(lines[i + 1]);
+  return nxt.trim() === '' || SUBH_LIST.test(nxt);
+}
+const fmtLine = (lines, i) => {
+  const line = lines[i];
+  if (isSubHead(lines, i)) return `<span class="sub-h" role="heading" aria-level="3">${line}</span>`;
+  const m = line.match(/^(\s*)(・[\s\S]*)$/);
+  if (m) return `${m[1]}<span class="li">${m[2]}</span>`;
+  return line;
+};
+// 文章目錄用:依序列出「▎」段落標題(id 與 fmtBody 給的一致)
+const secHeadings = html => String(html).split('\n').filter(l => /^▎/.test(l))
+  .map((l, i) => ({ id: `sec-${i + 1}`, text: plainLine(l).replace(/^▎\s*/, '').trim() }));
+// 長文章(≥3 個段落標題,或內文 >3000 字且至少 2 個)才放目錄;「先講重點/先講結論/先講答案/一句話重點」排第一個
+function tocBlock(html, rawBody) {
+  let hs = secHeadings(html).filter(h => h.text);
+  if (!(hs.length >= 3 || (String(rawBody || '').length > 3000 && hs.length >= 2))) return '';
+  const k = hs.findIndex(h => /^(先講|一句話重點)/.test(h.text));
+  if (k > 0) hs = [hs[k], ...hs.slice(0, k), ...hs.slice(k + 1)];
+  return `<nav class="toc" id="toc" aria-label="文章目錄">
+<details open>
+<summary class="toc-sum"><span class="toc-t">這篇在講什麼</span><span class="toc-hint">點標題,直接跳過去</span></summary>
+<ul>
+${hs.map(h => `<li><a href="#${h.id}">${escHtml(h.text)}</a></li>`).join('\n')}
+</ul>
+</details>
+</nav>
+`;
+}
+// 第三階段(2026-12-31):參考文獻段預設收合
+//   段落開頭:整行是「(▎)參考文獻 / 參考資料 / 資料來源 / 參考文獻與資料來源 / 來源」(可接冒號或括號說明)
+//   段落結尾:往下吃到「▎ 下一個段落標題」「━━━ 分隔線」「⚠」「延伸閱讀」「作者:」「本文…」之前;
+//             遇到空行時,只有下一個非空行是編號(1. )、列點(・)或「內文引用/延伸參考」小標才繼續
+//   延伸閱讀不收。只包 <details>,文字一個字都不刪;判定清單見 ops/elder-ux/stage3/refs-list.tsv
+const REF_HEAD = /^(▎\s*)?(參考文獻與資料來源|參考文獻|參考資料|資料來源|來源)\s*[:：]?\s*([(（][^\n]*[)）])?\s*[:：]?$/;
+const REF_SUB = /^(內文引用|延伸參考)[^:：]{0,30}[:：]$/;
+const REF_ITEM = /^\s*(\d+[\.、)）]|・|•)/;
+const REF_STOP = /^\s*(▎|━{3,}|⚠|延伸(閱讀|收聽|觀看|資源)|作者\s*[:：]|本文)/;
+function refRanges(lines) {
+  const L = lines.map(plainLine), out = [];
+  for (let i = 0; i < L.length; i++) {
+    if (L[i] !== L[i].trim() || !REF_HEAD.test(L[i])) continue;
+    let end = i, j = i + 1;
+    while (j < L.length) {
+      const s = L[j].trim();
+      if (!s) {
+        let k = j; while (k < L.length && !L[k].trim()) k++;
+        if (k < L.length && !REF_STOP.test(L[k]) && (REF_ITEM.test(L[k]) || REF_SUB.test(L[k].trim()))) { j = k; continue; }
+        break;
+      }
+      if (REF_STOP.test(s) || REF_HEAD.test(s)) break;
+      end = j; j++;
+    }
+    if (end > i) {
+      const body = L.slice(i + 1, end + 1).map(s => s.trim()).filter(Boolean);
+      const num = body.filter(s => /^\d+[\.、)）]/.test(s)).length;
+      const bul = body.filter(s => /^[・•]/.test(s)).length;
+      const plain = body.filter(s => !REF_SUB.test(s));
+      const n = num && bul ? 0 : num || bul || (plain.every(s => /https?:|doi|PMID|\(\d{4}\)|(19|20)\d\d/i.test(s)) ? plain.length : 0);
+      out.push({ s: i, e: end, n, label: /^(▎\s*)?(資料來源|來源)/.test(L[i]) ? '資料來源' : /^(▎\s*)?參考資料/.test(L[i]) ? '參考資料' : '參考文獻' });
+    }
+    i = end;
+  }
+  return out;
+}
+// summary 的可朗讀名稱固定為「參考文獻(共 N 筆)」,展開/收合狀態由瀏覽器原生宣告;「點開看/點這裡收起」只給眼睛看(aria-hidden)
+const REF_ACT = '<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span>';
+const refSummary = r => `<summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">${r.label}</span><span class="refs-n">${r.n ? `(共 ${r.n} 筆<span aria-hidden="true">,${REF_ACT}</span>)` : `<span aria-hidden="true">(${REF_ACT})</span>`}</span></summary>`;
+const fmtBody = html => {
+  const lines = String(html).split('\n');
+  const items = lines.map((line, i) => {
+    if (/^━{3,}\s*$/.test(line)) return { b: 'hr', h: line };
+    if (/^▎/.test(line)) return { b: 'h', h: line };
+    return { t: line, f: fmtLine(lines, i) };
+  });
+  const refs = refRanges(lines);
+  refs.forEach((r, k) => { items[r.s].refStart = { ...r, id: k ? `refs-${k + 1}` : 'refs' }; items[r.e].refEnd = true; });
+  const isBlank = it => it.t !== undefined && it.t.trim() === '';
+  let out = '', seenContent = false, i = 0, secN = 0;
+  while (i < items.length) {
+    const it = items[i];
+    if (it.refStart) out += `<details class="refs" id="${it.refStart.id}">${refSummary(it.refStart)}<div class="refs-body">`;
+    if (it.b) {
+      const first = !seenContent ? ' sec-first' : '';
+      out += it.b === 'hr'
+        ? `<span class="sec-hr${first}" aria-hidden="true">${it.h}</span>`
+        : `<span class="sec-h${first}" id="sec-${++secN}" role="heading" aria-level="2">${it.h}</span>`;
+    } else out += it.f;
+    if (it.refEnd) out += '</div></details>';
+    if (!isBlank(it)) seenContent = true;
+    if (i === items.length - 1) break;
+    // 找下一個非空行;中間的空行連同換行字元一起處理
+    let j = i + 1; while (j < items.length && isBlank(items[j]) && j < items.length - 1) j++;
+    // 換行與空行內容(可能含空白/Tab)依原順序交錯串回,確保逐字不變
+    const run = items.slice(i + 1, j).map(x => '\n' + x.t).join('') + '\n';
+    const touchesBlock = !!(it.b || items[j].b || it.refEnd || items[j].refStart);
+    out += touchesBlock ? `<span class="bk">${run}</span>` : run;
+    i = j;
+  }
+  return out;
+};
 const decodeEnt = s => String(s).replace(/&rarr;/g, '→').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&middot;/g, '·').replace(/&le;/g, '≤').replace(/&ge;/g, '≥');
 const toDesc = s => decodeEnt(String(s).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim().slice(0, 150);
 
@@ -280,6 +406,9 @@ const decodeAllEnt = s => s.replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCo
 function pageFontUrl(file, html) {
   if (FONT_FULL_PAGES.has(file)) return FONT_CSS_URL;
   let body = html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  // 字級列與回頂按鈕用系統字型(site.css .fs-bar/.to-top),不佔字型子集名額(2026-12-31 長者閱讀二)
+  body = body.replace(/<!--elder-ui-->[\s\S]*?<!--\/elder-ui-->/g, '').replace(/<summary class="toc-sum">[\s\S]*?<\/summary>/g, '').replace(/<a class="toc-jump"[^>]*>[\s\S]*?<\/a>/g, '')
+    .replace(/<summary class="refs-sum">[\s\S]*?<\/summary>/g, ''); // 參考文獻收合鈕也用系統字型(長者閱讀三)
   for (const m of html.matchAll(/<script[^>]*\ssrc="([^"]+\.js)"/g)) {
     const p = path.join(ROOT, path.dirname(file), m[1]);
     if (!/^https?:/.test(m[1]) && fs.existsSync(p)) body += fs.readFileSync(p, 'utf8');
@@ -472,6 +601,18 @@ ${shellHeader('index.html', '')}
 <div class="hero-copy">
 <div class="eyebrow reveal d1">心臟內科 · 實證整理</div>
 <h1 class="reveal d2">心臟的事，<br>值得<span class="hl">好好說清楚</span>。</h1>
+<nav class="quick-entry" aria-labelledby="qe-title">
+<h2 class="qe-title" id="qe-title">我想知道…</h2>
+<ul class="qe-grid">
+<li><a href="blood-pressure.html">血壓</a></li>
+<li><a href="cholesterol.html">膽固醇</a></li>
+<li><a href="cad.html">心臟不舒服・冠心病</a></li>
+<li><a href="glp1.html">瘦瘦針</a></li>
+<li><a href="longevity.html">長壽保健</a></li>
+<li><a href="clinic.html">門診時間</a></li>
+</ul>
+<a class="qe-all" href="health.html">看全部衛教主題 →</a>
+</nav>
 <p class="lead reveal d3">把 ACC、AHA、ESC 等國際會議與最新指南的心臟醫學重點，連同實證衛教，整理成<strong>準確、好讀的繁體中文</strong>——給同行，也給每一位想懂自己心臟的人。</p>
 <div class="hero-cta reveal d4">
 <a href="health.html" class="btn btn-primary">瀏覽衛教專區 →</a>
@@ -501,7 +642,7 @@ ${shellHeader('index.html', '')}
 <div class="lbl">關於醫師</div>
 <h2>呂侑穎 醫師</h2>
 <p>台北台安醫院心臟內科主治醫師。長期把 ACC／AHA／ESC 等國際會議與最新指南的心臟醫學重點，拆解、翻譯、整理成準確又好讀的繁體中文——給同行，也給每一位想懂自己心臟的人。</p>
-<p style="margin-top:14px"><a href="about.html" style="color:var(--accent);font-weight:600">看完整醫師簡介 →</a></p>
+<p style="margin-top:14px"><a href="about.html" style="color:#ffb3ab;font-weight:600">看完整醫師簡介 →</a></p>
 </div>
 <div class="principles">
 <div class="pr"><span class="n">✓</span><div><b>內科專科</b><span>Internal Medicine</span></div></div>
@@ -671,7 +812,12 @@ function assertPostDates(articles) {
   if (bad.length) { console.error('  ✗ assertPostDates:\n    ' + bad.join('\n    ')); process.exit(1); }
   console.log(`  ✓ assertPostDates: ${articles.length} posts 都有作者列+發布/更新日`);
 }
+// 文章有短影音時,影片(placeArticleVideos)會排在目錄上面 → 標題區放「看這篇的目錄 ↓」讓第一屏就找得到目錄
+let VIDEO_ARTICLES = null;
 function renderPost(a) {
+  if (!VIDEO_ARTICLES) VIDEO_ARTICLES = new Set(loadVideos().filter(v => v.youtube && v.article).map(v => v.article));
+  const toc = tocBlock(autoLink(escHtml(a.body)), a.body);
+  const hasVideoAbove = VIDEO_ARTICLES.has(`posts/${a.slug}.html`);
   const url = `${BASE_URL}/posts/${a.slug}.html`;
   const ogImg = `${BASE_URL}/img/og/${a.slug}.png`;
   const desc = toDesc(a.subtitle || a.body);
@@ -729,10 +875,11 @@ ${topicChips(a.topics, '../')}
 <div class="article-meta">
 ${metaHtml}
 </div>
-</div>
+${toc && hasVideoAbove ? '<a class="toc-jump" href="#toc">看這篇的目錄 ↓</a>\n' : ''}${shareTop(url)}</div>
 <div class="content-card">
-${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager" fetchpriority="high">\n` : ''}${(a.figures || []).map((f, i) => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" ${i === 0 && !a.hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${autoLink(escHtml(a.body))}</div>
+${toc}${a.hero ? `<img class="article-hero" src="../img/og/${a.slug}.png" alt="${escAttr(a.title)}" loading="eager" fetchpriority="high">\n` : ''}${(a.figures || []).map((f, i) => `<figure class="article-figure"><a href="../img/fig/${escAttr(f.name)}.png" target="_blank" rel="noopener"><img src="../img/fig/${escAttr(f.name)}.png" alt="${escAttr(f.alt)}" width="1080" height="1350" ${i === 0 && !a.hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}></a>${f.caption ? `<figcaption>${escHtml(f.caption)}</figcaption>` : ''}</figure>\n`).join('')}<div class="article-body">${fmtBody(autoLink(escHtml(a.body)))}</div>
 ${postExtras(a)}</div>
+${shareBar(url)}
 ${hubsFor(a.slug).map(h => `<div class="hub-banner-wrap">${hubBanner(h, '../')}</div>`).join('\n')}
 ${relatedBlock(a)}
 </div>
@@ -842,10 +989,10 @@ ${shellHeader(null, '../')}
 <span>來源 ${escHtml(srcLabel)}</span>
 <span>${escHtml(f.date || '')}</span>
 </div>
-</div>
+${shareTop(url)}</div>
 ${f.image ? `<figure class="article-figure"><img src="../${escAttr(f.image)}" alt="${escAttr(f.title)}" width="${ogW}" height="${ogH}" loading="lazy">${f.imageCaption ? `<figcaption>${escHtml(f.imageCaption)}</figcaption>` : ''}</figure>` : ''}
 <div class="content-card">
-<div class="article-body">${escHtml(f.body)}</div>
+${tocBlock(escHtml(f.body), f.body)}<div class="article-body">${fmtBody(escHtml(f.body))}</div>
 ${renderFeaturedTables(f)}
 </div>
 <div class="source-cta">
@@ -1647,11 +1794,16 @@ function placeHubIllos() {
   console.log('  placeHubIllos: health.html updated');
 }
 // social share bar (LINE / Facebook / X) — injected before <footer> on article pages (idempotent)
+// 長者閱讀改版(三):LINE 按鈕寫「分享到 LINE」(綠底白字,對比 ≥4.5);文章/精選頁標題區另放一顆(shareTop)。
+// 都用 canonical 網址、純連結,不載入 LINE 的 script;rel=noopener noreferrer。
+const lineShareHref = url => `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`;
+const lineShareA = (url, cls) => `<a class="share-btn line${cls ? ' ' + cls : ''}" href="${lineShareHref(url)}" target="_blank" rel="noopener noreferrer" aria-label="分享這篇到 LINE(另開新視窗)">分享到 LINE</a>`;
+const shareTop = url => `<div class="share-top">${lineShareA(url, 'line-top')}</div>\n`;
 function shareBar(url) {
   const u = encodeURIComponent(url);
   return `<div class="share-bar">
 <span class="share-label">分享這篇：</span>
-<a class="share-btn line" href="https://social-plugins.line.me/lineit/share?url=${u}" target="_blank" rel="noopener" aria-label="分享到 LINE">LINE</a>
+${lineShareA(url)}
 <a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="分享到 Facebook">Facebook</a>
 <a class="share-btn x" href="https://twitter.com/intent/tweet?url=${u}" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>`;
@@ -1667,8 +1819,18 @@ function placeShare() {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) continue;
     let html = fs.readFileSync(p, 'utf8');
-    if (html.includes('class="share-bar"')) continue;
     const m = html.match(/<link rel="canonical" href="([^"]+)">/);
+    if (html.includes('class="share-bar"')) {
+      // 已有分享列(手寫頁存在原始檔裡):換成最新版按鈕(冪等)
+      const nu = html.replace(/<div class="share-bar">[\s\S]*?<\/div>/, mm => {
+        if (m) return shareBar(m[1]);
+        const um = mm.match(/lineit\/share\?url=([^"&]+)/);
+        let u = null; try { u = um && decodeURIComponent(um[1]); } catch (e) { u = null; }
+        return u ? shareBar(u) : mm;
+      });
+      if (nu !== html) { fs.writeFileSync(p, nu); n++; }
+      continue;
+    }
     if (!m) continue;
     const i = html.indexOf('<footer>');
     if (i < 0) continue;
@@ -1887,6 +2049,61 @@ function placePerf() {
     if (html !== before) { write(f, html); n++; }
   }
   console.log(`  placePerf: ${n} page(s) updated, ${swapped} <img> → WebP, ${subsetPages}/${files.length} 頁用字型子集`);
+}
+
+// ---------------------------------------------------------------------------
+// 長者閱讀改版(二) 2026-12-31:全站字級按鈕、回到最上面按鈕(冪等;含手寫頁)
+//   <head>:極小的 inline script,在畫面畫出來前就套用記住的字級(避免閃一下);沒 JS 時什麼都不做
+//   </header> 後:「字體大小 標準/大/特大」列(沒 JS 時用 CSS 隱藏)
+//   </body> 前:「回到最上面」按鈕 + 行為 script
+//   字級:html.fs-l / html.fs-xl 把根字級調成 116.7% / 133.3%(站上字級幾乎都用 rem,一起放大)
+// ---------------------------------------------------------------------------
+const FS_KEY = 'luknowFontSize';
+const FS_HEAD = `<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('${FS_KEY}');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>`;
+const FS_BAR = `<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->`;
+const ELDER_JS = `(function(){var d=document,h=d.documentElement,w=window,K='${FS_KEY}';
+function menuOpen(){var c=d.getElementById('nav-check'),g=d.querySelector('.nav-burger');return !!(c&&c.checked&&g&&w.getComputedStyle&&getComputedStyle(g).display!=='none')}
+function hd(){var e=d.querySelector('header');return e?Math.round(e.getBoundingClientRect().height):0}
+function hdr(){if(menuOpen())return;if(h.style.setProperty)h.style.setProperty('--hdr',hd()+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\\s)fs-(l|xl)(?=\\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr();tbl()}
+function tbl(){var t=d.querySelectorAll('.stage-table');for(var i=0;i<t.length;i++){if(t[i].scrollWidth>t[i].clientWidth+1)t[i].setAttribute('tabindex','0');else if(t[i].getAttribute('tabindex')==='0')t[i].removeAttribute('tabindex')}}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',function(){hdr();tbl()});w.addEventListener('load',function(){hdr();tbl()});var nc=d.getElementById('nav-check');if(nc)nc.addEventListener('change',hdr);
+function foc(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(x){}}}
+function opn(g){var r=false;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){p.open=true;r=true}return r}
+function go(id,push,focus){var g=d.getElementById(id);if(!g)return false;opn(g);var c=d.getElementById('nav-check');if(c&&c.checked){c.checked=false;hdr()}
+if(push&&w.history&&history.pushState&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+if(focus){if(!g.hasAttribute('tabindex'))g.setAttribute('tabindex','-1');foc(g)}
+w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTop||0)-hd()-16));return true}
+var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
+function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\\d+|toc|refs(-\\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
+w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
+var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
+w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
+})();`;
+const ELDER_TAIL = `<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-long">回到</span>最上面</button>
+<script id="elder-ui">${ELDER_JS}</script><!--/elder-ui-->`;
+function placeElderUI() {
+  let n = 0;
+  for (const f of allHtmlFiles()) {
+    let html = read(f);
+    const before = html;
+    if (!html.includes('</header>') || !html.includes('</body>')) continue;
+    html = html.replace(/<script id="fs-init">[\s\S]*?<\/script>\n?/g, '').replace(/<!--elder-ui-->[\s\S]*?<!--\/elder-ui-->\n?/g, '');
+    if (/<meta charset="[^"]*">\n?/i.test(html)) html = html.replace(/(<meta charset="[^"]*">\n?)/i, m => (m.endsWith('\n') ? m : m + '\n') + FS_HEAD + '\n');
+    else html = html.replace('<head>', '<head>\n' + FS_HEAD);
+    html = html.replace('</header>', '</header>\n' + FS_BAR);
+    const b = html.lastIndexOf('</body>');
+    html = html.slice(0, b) + ELDER_TAIL + '\n' + html.slice(b);
+    if (html !== before) { write(f, html); n++; }
+  }
+  console.log(`  placeElderUI: ${n} page(s)`);
 }
 
 // ---------------------------------------------------------------------------
@@ -2349,6 +2566,7 @@ function main() {
   placeAnalytics();
   placeUpdatedDate();
   placeOgImages();
+  placeElderUI();
   placePerf();
 
   write('sitemap.xml', renderSitemap(articles, featured, quizzes));

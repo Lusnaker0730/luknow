@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<script id="fs-init">(function(){var h=document.documentElement;h.className+=' js-fs';try{var v=localStorage.getItem('luknowFontSize');if(v==='l'||v==='xl')h.className+=' fs-'+v}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>「醫師,我吃了降膽固醇藥,鈣化分數怎麼反而變高?」 — 呂侑穎醫師</title>
 <meta name="description" content="吃了降膽固醇藥,再照一次冠狀動脈鈣化分數,怎麼反而變高?鈣化分數的算法會把「較緻密」的鈣化算成較高分;研究發現,高強度史他汀讓斑塊消退的同時,也讓斑塊更鈣化,而同樣的鈣化體積下,密度較高的人心血管風險較低。2026 年新研究也發現,鈣化密度會隨時間上升,吃降血脂藥的人上升更多。這篇整理三個研究,以及">
@@ -64,6 +65,7 @@ gtag('config', 'G-BC1Z8X6BQT');
 </div>
 </header>
 <main id="main">
+<!--elder-ui--><div class="fs-row"><div class="fs-bar" role="group" aria-label="字體大小"><span class="fs-lbl" aria-hidden="true">字體大小</span><button type="button" class="fs-btn fs-m" data-fs="m" aria-pressed="true">標準</button><button type="button" class="fs-btn fs-l" data-fs="l" aria-pressed="false">大</button><button type="button" class="fs-btn fs-xl" data-fs="xl" aria-pressed="false">特大</button></div></div><!--/elder-ui-->
 
 <div class="content-wrap">
 <a class="back-link" href="../index.html">&larr; 回到全部文章</a>
@@ -77,6 +79,8 @@ gtag('config', 'G-BC1Z8X6BQT');
 <span>醫療新知</span>
 <span>EuroIntervention 2026 + JACC 2015 + JAMA 2014</span>
 </div>
+<a class="toc-jump" href="#toc">看這篇的目錄 ↓</a>
+<div class="share-top"><a class="share-btn line line-top" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Fcac-score-rise-on-statin.html" target="_blank" rel="noopener noreferrer" aria-label="分享這篇到 LINE(另開新視窗)">分享到 LINE</a></div>
 </div>
 <div class="content-card">
 <!--vid:cac-statin-->
@@ -96,79 +100,94 @@ gtag('config', 'G-BC1Z8X6BQT');
 if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e.target.closest('.article-video .yt-lite');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f);});}
 </script>
 <!--/vid:cac-statin-->
+<nav class="toc" id="toc" aria-label="文章目錄">
+<details open>
+<summary class="toc-sum"><span class="toc-t">這篇在講什麼</span><span class="toc-hint">點標題,直接跳過去</span></summary>
+<ul>
+<li><a href="#sec-1">先講結論</a></li>
+<li><a href="#sec-2">先認識:鈣化分數怎麼算?</a></li>
+<li><a href="#sec-3">2026 年新研究:鈣化斑塊的平均密度隨時間上升</a></li>
+<li><a href="#sec-4">研究二:高強度史他汀讓斑塊比例下降,鈣化卻增加</a></li>
+<li><a href="#sec-5">研究三:鈣化較緻密的人,風險較低</a></li>
+<li><a href="#sec-6">三個研究放在一起看</a></li>
+<li><a href="#sec-7">但也要誠實說</a></li>
+<li><a href="#sec-8">那我該怎麼做?</a></li>
+</ul>
+</details>
+</nav>
 <figure class="article-figure"><a href="../img/fig/cac-density-6.png" target="_blank" rel="noopener"><img src="../img/fig/cac-density-6.webp" alt="吃降膽固醇藥後鈣化分數變高,怎麼看" width="1080" height="1350" loading="eager" fetchpriority="high" decoding="async"></a><figcaption>一張圖看懂鈣化分數變高(點圖看大圖、可存圖分享)</figcaption></figure>
-<div class="article-body">【醫療新知】「醫師,我吃了降膽固醇藥,鈣化分數怎麼反而變高?」
+<div class="article-body">【醫療新知】「醫師,我吃了降膽固醇藥,鈣化分數怎麼反而變高?」<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-有些病人會遇到這種情況:幾年前做冠狀動脈鈣化分數檢查,分數偏高,開始吃降膽固醇藥(史他汀);後來再照一次,分數不但沒降,反而升高了。病人很緊張:「藥是不是沒效?要不要停?」
+</span>有些病人會遇到這種情況:幾年前做冠狀動脈鈣化分數檢查,分數偏高,開始吃降膽固醇藥(史他汀);後來再照一次,分數不但沒降,反而升高了。病人很緊張:「藥是不是沒效?要不要停?」
 
-2026 年 10 月,《歐洲介入心臟學期刊》(EuroIntervention)刊出一篇研究,追蹤同一批鈣化斑塊多年,發現鈣化不只「量」會增加,平均「密度」也會上升,而且有接受降血脂治療的人上升得更多。把它和過去兩個重要研究放在一起看,可以提供一些線索——不過三個研究的測量方法不同,只能互相補充,不能直接串成因果。
+2026 年 10 月,《歐洲介入心臟學期刊》(EuroIntervention)刊出一篇研究,追蹤同一批鈣化斑塊多年,發現鈣化不只「量」會增加,平均「密度」也會上升,而且有接受降血脂治療的人上升得更多。把它和過去兩個重要研究放在一起看,可以提供一些線索——不過三個研究的測量方法不同,只能互相補充,不能直接串成因果。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎先講結論
+</span><span class="sec-h" id="sec-1" role="heading" aria-level="2">▎先講結論</span><span class="bk">
 
-① 鈣化分數(英文 Agatston score)是「鈣化面積 × 密度分級權重」加總;鈣化變得更緻密、跨進較高的密度級距時,分數就可能上升。
+</span>① 鈣化分數(英文 Agatston score)是「鈣化面積 × 密度分級權重」加總;鈣化變得更緻密、跨進較高的密度級距時,分數就可能上升。
 ② 吃降膽固醇藥(史他汀)後,斑塊可能變得更鈣化;這可能是斑塊穩定化的一種表現,但不能只憑鈣化增加,就認定自己的斑塊變穩定了。
 ③ 大型觀察研究發現:鈣化體積相同時,密度較高的人,心血管事件風險較低。
 ④ 所以吃藥後鈣化分數上升,不能單獨判斷治療成敗,更不要自己停藥;評估治療效果,主要看壞膽固醇降了多少、有沒有達到目標。
-⑤ 鈣化分數上升也可能代表斑塊真的變多,前後掃描的機器與參數不同也會影響數字,要由醫師綜合判斷。
+⑤ 鈣化分數上升也可能代表斑塊真的變多,前後掃描的機器與參數不同也會影響數字,要由醫師綜合判斷。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎先認識:鈣化分數怎麼算?
+</span><span class="sec-h" id="sec-2" role="heading" aria-level="2">▎先認識:鈣化分數怎麼算?</span><span class="bk">
 
-・冠狀動脈鈣化分數是用電腦斷層,看心臟血管壁上有多少鈣化斑塊。
-・最常用的算法(Agatston 分數),是把每個鈣化點的「面積」乘上「密度權重」再加總。權重依該點最高密度分 4 級:130–199 HU 乘 1、200–299 乘 2、300–399 乘 3、400 以上乘 4(HU 是電腦斷層的密度單位)。
-・也就是說,面積一樣的斑塊,如果鈣化變得更緻密、跨進較高的級距,分數就會上升。
+</span><span class="li">・冠狀動脈鈣化分數是用電腦斷層,看心臟血管壁上有多少鈣化斑塊。</span>
+<span class="li">・最常用的算法(Agatston 分數),是把每個鈣化點的「面積」乘上「密度權重」再加總。權重依該點最高密度分 4 級:130–199 HU 乘 1、200–299 乘 2、300–399 乘 3、400 以上乘 4(HU 是電腦斷層的密度單位)。</span>
+<span class="li">・也就是說,面積一樣的斑塊,如果鈣化變得更緻密、跨進較高的級距,分數就會上升。</span><span class="bk">
 
-▎2026 年新研究:鈣化斑塊的平均密度隨時間上升
+</span><span class="sec-h" id="sec-3" role="heading" aria-level="2">▎2026 年新研究:鈣化斑塊的平均密度隨時間上升</span><span class="bk">
 
-・美國紐約一家心臟中心,回溯分析 117 位成人、共 326 次鈣化電腦斷層,在每條血管選最前段的鈣化病灶持續追蹤,共 215 個;每人中位數照 3 次,從第一次到最後一次中位數約 4.7 年。
-・結果:鈣化病灶的平均密度,估計每年約上升 5.7 HU;鈣化分數、鈣化體積、鈣化質量也都一起上升。這是整體的平均趨勢,不代表每個斑塊每年都上升。
-・有糖尿病的人,密度上升較快(每年約 9.8 對 5.2)。
-・有接受降血脂治療的人,密度上升也較快(每年約 7.2 對 3.9);但研究沒有細分藥物種類,無法確認是藥物造成的。
-・作者推測:鈣化斑塊會隨時間「成熟、壓實」;但這是單一中心的回溯性研究,只能當作「產生假說」,文中也沒有報告心肌梗塞等臨床結果。
+</span><span class="li">・美國紐約一家心臟中心,回溯分析 117 位成人、共 326 次鈣化電腦斷層,在每條血管選最前段的鈣化病灶持續追蹤,共 215 個;每人中位數照 3 次,從第一次到最後一次中位數約 4.7 年。</span>
+<span class="li">・結果:鈣化病灶的平均密度,估計每年約上升 5.7 HU;鈣化分數、鈣化體積、鈣化質量也都一起上升。這是整體的平均趨勢,不代表每個斑塊每年都上升。</span>
+<span class="li">・有糖尿病的人,密度上升較快(每年約 9.8 對 5.2)。</span>
+<span class="li">・有接受降血脂治療的人,密度上升也較快(每年約 7.2 對 3.9);但研究沒有細分藥物種類,無法確認是藥物造成的。</span>
+<span class="li">・作者推測:鈣化斑塊會隨時間「成熟、壓實」;但這是單一中心的回溯性研究,只能當作「產生假說」,文中也沒有報告心肌梗塞等臨床結果。</span><span class="bk">
 
-▎研究二:高強度史他汀讓斑塊比例下降,鈣化卻增加
+</span><span class="sec-h" id="sec-4" role="heading" aria-level="2">▎研究二:高強度史他汀讓斑塊比例下降,鈣化卻增加</span><span class="bk">
 
-・美國克里夫蘭醫學中心利用 8 個前瞻性隨機試驗的資料、3,495 位冠心病病人,做事後分析:用血管內超音波前後比較同一段血管(《美國心臟病學院期刊》2015)。
-・吃高強度史他汀的人,斑塊占血管壁的比例平均下降;研究中歸為低強度史他汀或沒吃史他汀的人,這個比例上升。
-・但三組的斑塊鈣化都增加,而且兩個史他汀組增加得比沒吃的人多。
-・作者的結論:史他汀除了讓斑塊消退,也會促進斑塊鈣化——這可能是它讓斑塊比較穩定的方式之一。這裡的鈣化是用超音波估計的指標,和電腦斷層的鈣化分數不是同一種量法。
+</span><span class="li">・美國克里夫蘭醫學中心利用 8 個前瞻性隨機試驗的資料、3,495 位冠心病病人,做事後分析:用血管內超音波前後比較同一段血管(《美國心臟病學院期刊》2015)。</span>
+<span class="li">・吃高強度史他汀的人,斑塊占血管壁的比例平均下降;研究中歸為低強度史他汀或沒吃史他汀的人,這個比例上升。</span>
+<span class="li">・但三組的斑塊鈣化都增加,而且兩個史他汀組增加得比沒吃的人多。</span>
+<span class="li">・作者的結論:史他汀除了讓斑塊消退,也會促進斑塊鈣化——這可能是它讓斑塊比較穩定的方式之一。這裡的鈣化是用超音波估計的指標,和電腦斷層的鈣化分數不是同一種量法。</span><span class="bk">
 
-▎研究三:鈣化較緻密的人,風險較低
+</span><span class="sec-h" id="sec-5" role="heading" aria-level="2">▎研究三:鈣化較緻密的人,風險較低</span><span class="bk">
 
-・美國 MESA 研究追蹤 3,398 位沒有已知心血管疾病、但已有鈣化的 45–84 歲成人,中位數 7.6 年(《美國醫學會期刊》2014)。
-・鈣化「體積」越大,冠心病和心血管事件風險越高。
-・但調整鈣化體積後,一開始鈣化「密度」較高的人,後來的風險較低:密度分數每高一個標準差,冠心病的風險比約 0.73(約低 27%)。這是不同人之間比較的相關性,不是同一個人吃藥後密度增加的效果。
-・作者認為,用鈣化分數評估風險時,應該把密度提供的資訊也考慮進去。
+</span><span class="li">・美國 MESA 研究追蹤 3,398 位沒有已知心血管疾病、但已有鈣化的 45–84 歲成人,中位數 7.6 年(《美國醫學會期刊》2014)。</span>
+<span class="li">・鈣化「體積」越大,冠心病和心血管事件風險越高。</span>
+<span class="li">・但調整鈣化體積後,一開始鈣化「密度」較高的人,後來的風險較低:密度分數每高一個標準差,冠心病的風險比約 0.73(約低 27%)。這是不同人之間比較的相關性,不是同一個人吃藥後密度增加的效果。</span>
+<span class="li">・作者認為,用鈣化分數評估風險時,應該把密度提供的資訊也考慮進去。</span><span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎三個研究放在一起看
+</span><span class="sec-h" id="sec-6" role="heading" aria-level="2">▎三個研究放在一起看</span><span class="bk">
 
-・鈣化分數同時反映「斑塊有多少」和「鈣化有多緻密」。
-・吃史他汀後,斑塊可能消退、變穩定,但鈣化變多變緻密,分數就可能不降反升。
-・所以單看鈣化分數的數字變化,很難判斷治療好不好。
-・三個研究的測量方法不同,只能互相補充;不能證明吃藥造成的密度上升,就是風險下降的原因。
+</span><span class="li">・鈣化分數同時反映「斑塊有多少」和「鈣化有多緻密」。</span>
+<span class="li">・吃史他汀後,斑塊可能消退、變穩定,但鈣化變多變緻密,分數就可能不降反升。</span>
+<span class="li">・所以單看鈣化分數的數字變化,很難判斷治療好不好。</span>
+<span class="li">・三個研究的測量方法不同,只能互相補充;不能證明吃藥造成的密度上升,就是風險下降的原因。</span><span class="bk">
 
-▎但也要誠實說
+</span><span class="sec-h" id="sec-7" role="heading" aria-level="2">▎但也要誠實說</span><span class="bk">
 
-1. 這三個研究都不是專門用來回答「吃藥後分數上升代表什麼」的隨機試驗:兩個是觀察研究,一個是隨機試驗資料的事後分析;新研究是小型、回溯性的,也沒有報告臨床結果。
+</span>1. 這三個研究都不是專門用來回答「吃藥後分數上升代表什麼」的隨機試驗:兩個是觀察研究,一個是隨機試驗資料的事後分析;新研究是小型、回溯性的,也沒有報告臨床結果。
 2. 鈣化分數上升,也可能是斑塊真的變多、動脈硬化在進展;不能一概說是好事。
 3. 前後兩次掃描的機器、參數不同,也會影響數字。
-4. 有胸痛、喘、活動力變差等症狀,不管分數多少,都要就醫評估。
+4. 有胸痛、喘、活動力變差等症狀,不管分數多少,都要就醫評估。<span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-▎那我該怎麼做?
+</span><span class="sec-h" id="sec-8" role="heading" aria-level="2">▎那我該怎麼做?</span><span class="bk">
 
-・吃降膽固醇藥後鈣化分數上升,不要自己停藥。
-・治療效果主要看壞膽固醇降了多少、有沒有到醫師設定的目標,以及血壓、血糖、抽菸等危險因子有沒有一起控制好。
-・鈣化分數最大的用處,是在治療決策還不確定的時候,幫忙評估風險、決定要不要治療和治療強度;它不適合拿來追蹤藥效。2026 年美國血脂指引明確寫到:開始降血脂治療後,不需要再重複照鈣化分數,因為史他汀常讓分數上升,同時卻可能讓斑塊穩定或縮小、改善預後。美國國家脂質協會 2021 年的聲明也指出,鈣化分數的增加不能用來衡量史他汀的療效。其他檢查依醫師評估安排。
-・如果已經照了、分數上升,醫師會綜合看你的壞膽固醇、危險因子和症狀,判斷是否需要調整治療。
+</span><span class="li">・吃降膽固醇藥後鈣化分數上升,不要自己停藥。</span>
+<span class="li">・治療效果主要看壞膽固醇降了多少、有沒有到醫師設定的目標,以及血壓、血糖、抽菸等危險因子有沒有一起控制好。</span>
+<span class="li">・鈣化分數最大的用處,是在治療決策還不確定的時候,幫忙評估風險、決定要不要治療和治療強度;它不適合拿來追蹤藥效。2026 年美國血脂指引明確寫到:開始降血脂治療後,不需要再重複照鈣化分數,因為史他汀常讓分數上升,同時卻可能讓斑塊穩定或縮小、改善預後。美國國家脂質協會 2021 年的聲明也指出,鈣化分數的增加不能用來衡量史他汀的療效。其他檢查依醫師評估安排。</span>
+<span class="li">・如果已經照了、分數上升,醫師會綜合看你的壞膽固醇、危險因子和症狀,判斷是否需要調整治療。</span>
 
 延伸閱讀:
 什麼是冠狀動脈電腦斷層?什麼人適合做?和鈣化分數差在哪?
@@ -180,18 +199,24 @@ if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e
 心臟電腦斷層
 <a href="https://drluyy.com/cardiac-ct.html" target="_blank" rel="noopener">https://drluyy.com/cardiac-ct.html</a>
 膽固醇專區
-<a href="https://drluyy.com/cholesterol.html" target="_blank" rel="noopener">https://drluyy.com/cholesterol.html</a>
+<a href="https://drluyy.com/cholesterol.html" target="_blank" rel="noopener">https://drluyy.com/cholesterol.html</a><span class="bk">
 
-━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="sec-hr" aria-hidden="true">━━━━━━━━━━━━━━━━━━━━━━━</span><span class="bk">
 
-⚠ 本文依 Chong L, et al.《歐洲介入心臟學期刊》(EuroIntervention)2026;22:e1064–e1066 全文、Puri R, et al.《美國心臟病學院期刊》2015、Criqui MH, et al.《美國醫學會期刊》2014(MESA 研究),以及 2026 年美國心臟學院/美國心臟協會等多學會血脂指引、2021 年美國國家脂質協會鈣化分數聲明整理。本文為衛教說明,不構成個別診療建議。
+</span>⚠ 本文依 Chong L, et al.《歐洲介入心臟學期刊》(EuroIntervention)2026;22:e1064–e1066 全文、Puri R, et al.《美國心臟病學院期刊》2015、Criqui MH, et al.《美國醫學會期刊》2014(MESA 研究),以及 2026 年美國心臟學院/美國心臟協會等多學會血脂指引、2021 年美國國家脂質協會鈣化分數聲明整理。本文為衛教說明,不構成個別診療建議。<span class="bk">
 
-參考文獻:
+</span><details class="refs" id="refs"><summary class="refs-sum"><span class="refs-arr" aria-hidden="true"></span><span class="refs-t">參考文獻</span><span class="refs-n">(共 5 筆<span aria-hidden="true">,<span class="refs-act">點開看</span><span class="refs-act-x" hidden>點這裡收起</span></span>)</span></summary><div class="refs-body">參考文獻:
 <a href="https://doi.org/10.4244/EIJ-D-26-00382" target="_blank" rel="noopener">https://doi.org/10.4244/EIJ-D-26-00382</a>
 <a href="https://pubmed.ncbi.nlm.nih.gov/25835438/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/25835438/</a>
 <a href="https://pubmed.ncbi.nlm.nih.gov/24247483/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/24247483/</a>
 <a href="https://pubmed.ncbi.nlm.nih.gov/41824552/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/41824552/</a>
-<a href="https://pubmed.ncbi.nlm.nih.gov/33419719/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/33419719/</a></div>
+<a href="https://pubmed.ncbi.nlm.nih.gov/33419719/" target="_blank" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/33419719/</a></div></details></div>
+</div>
+<div class="share-bar">
+<span class="share-label">分享這篇：</span>
+<a class="share-btn line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Fcac-score-rise-on-statin.html" target="_blank" rel="noopener noreferrer" aria-label="分享這篇到 LINE(另開新視窗)">分享到 LINE</a>
+<a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdrluyy.com%2Fposts%2Fcac-score-rise-on-statin.html" target="_blank" rel="noopener" aria-label="分享到 Facebook">Facebook</a>
+<a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Fcac-score-rise-on-statin.html" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>
 <div class="hub-banner-wrap"><a class="hub-banner" href="../cholesterol.html"><span class="hb-kicker">收錄於專區</span><span class="hb-title">膽固醇專區</span><span class="hb-text">認識膽固醇、吃藥與副作用、飲食、最新研究,一次看</span><span class="hb-go">前往專區 &rarr;</span></a></div>
 <nav class="related-posts" aria-label="相關文章"><h2>相關文章</h2><ul>
@@ -200,13 +225,6 @@ if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e
 <li><a href="statin-side-effects.html">吃降膽固醇藥(史他汀)副作用很多?大型雙盲試驗告訴你:哪些是真的、哪些是誤會</a></li>
 <li><a href="keto-ldl-lmhr.html">生酮後膽固醇飆高,真的沒關係嗎?</a></li>
 </ul></nav>
-</div>
-
-<div class="share-bar">
-<span class="share-label">分享這篇：</span>
-<a class="share-btn line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Fcac-score-rise-on-statin.html" target="_blank" rel="noopener" aria-label="分享到 LINE">LINE</a>
-<a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdrluyy.com%2Fposts%2Fcac-score-rise-on-statin.html" target="_blank" rel="noopener" aria-label="分享到 Facebook">Facebook</a>
-<a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdrluyy.com%2Fposts%2Fcac-score-rise-on-statin.html" target="_blank" rel="noopener" aria-label="分享到 X">X</a>
 </div>
 
 <section class="comments-wrap">
@@ -254,5 +272,32 @@ if(!window.__ytl){window.__ytl=1;document.addEventListener('click',e=>{const b=e
 </div>
 </footer>
 
+<!--elder-ui--><button type="button" class="to-top" hidden><span class="to-top-arrow" aria-hidden="true">↑</span><span class="to-top-long">回到</span>最上面</button>
+<script id="elder-ui">(function(){var d=document,h=d.documentElement,w=window,K='luknowFontSize';
+function menuOpen(){var c=d.getElementById('nav-check'),g=d.querySelector('.nav-burger');return !!(c&&c.checked&&g&&w.getComputedStyle&&getComputedStyle(g).display!=='none')}
+function hd(){var e=d.querySelector('header');return e?Math.round(e.getBoundingClientRect().height):0}
+function hdr(){if(menuOpen())return;if(h.style.setProperty)h.style.setProperty('--hdr',hd()+'px')}
+function apply(v){if(v!=='l'&&v!=='xl')v='m';h.className=h.className.replace(/(^|\s)fs-(l|xl)(?=\s|$)/g,'')+(v==='m'?'':' fs-'+v);var b=d.querySelectorAll('.fs-btn');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-fs')===v?'true':'false');hdr();tbl()}
+function tbl(){var t=d.querySelectorAll('.stage-table');for(var i=0;i<t.length;i++){if(t[i].scrollWidth>t[i].clientWidth+1)t[i].setAttribute('tabindex','0');else if(t[i].getAttribute('tabindex')==='0')t[i].removeAttribute('tabindex')}}
+var cur='m';try{cur=localStorage.getItem(K)||'m'}catch(e){}
+apply(cur);
+var bs=d.querySelectorAll('.fs-btn');for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){var v=this.getAttribute('data-fs');apply(v);try{localStorage.setItem(K,v)}catch(e){}});
+w.addEventListener('resize',function(){hdr();tbl()});w.addEventListener('load',function(){hdr();tbl()});var nc=d.getElementById('nav-check');if(nc)nc.addEventListener('change',hdr);
+function foc(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(x){}}}
+function opn(g){var r=false;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){p.open=true;r=true}return r}
+function go(id,push,focus){var g=d.getElementById(id);if(!g)return false;opn(g);var c=d.getElementById('nav-check');if(c&&c.checked){c.checked=false;hdr()}
+if(push&&w.history&&history.pushState&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+if(focus){if(!g.hasAttribute('tabindex'))g.setAttribute('tabindex','-1');foc(g)}
+w.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+(w.pageYOffset||h.scrollTop||0)-hd()-16));return true}
+var ls=d.querySelectorAll('.toc a,.toc-jump');for(var j=0;j<ls.length;j++)ls[j].addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var id=(this.getAttribute('href')||'').slice(1);if(id&&go(id,true,true))e.preventDefault()});
+function fix(){var hs=location.hash.slice(1);try{hs=decodeURIComponent(hs)}catch(e){}var g0=hs&&d.getElementById(hs);if(g0&&opn(g0)){go(hs,false,false);return}var m=/^#(sec-\d+|toc|refs(-\d+)?)$/.exec(location.hash);if(!m)return;var g=d.getElementById(m[1]);if(!g)return;var t=g.getBoundingClientRect().top;if(t<hd()||t>(w.innerHeight||600)/2)go(m[1],false,false)}
+w.addEventListener('load',function(){if((w.pageYOffset||0)<5||location.hash)setTimeout(fix,0)});w.addEventListener('hashchange',fix);
+var pr=null;function bp(){if(pr)return;pr=[];var r=d.querySelectorAll('details.refs');for(var i=0;i<r.length;i++)if(!r[i].open){r[i].open=true;pr.push(r[i])}}function ap(){if(!pr)return;for(var i=0;i<pr.length;i++)pr[i].open=false;pr=null}
+w.addEventListener('beforeprint',bp);w.addEventListener('afterprint',ap);if(w.matchMedia){var mq=w.matchMedia('print'),mf=function(e){if(e.matches)bp();else ap()};if(mq.addEventListener)mq.addEventListener('change',mf);else if(mq.addListener)mq.addListener(mf)}
+d.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;var id=a.getAttribute('href').slice(1);try{id=decodeURIComponent(id)}catch(x){}var g=id&&d.getElementById(id);if(!g)return;for(var p=g;p&&p!==d.body;p=p.parentNode)if(p.tagName==='DETAILS'&&!p.open){go(id,true,true);e.preventDefault();return}});
+var t=d.querySelector('.to-top');if(t){var on=false;var chk=function(){var y=w.pageYOffset||h.scrollTop||0,s=y>(w.innerHeight||h.clientHeight)*1.5;if(s!==on){on=s;if(s)t.removeAttribute('hidden');else t.setAttribute('hidden','')}};
+w.addEventListener('scroll',chk);chk();
+t.addEventListener('click',function(){var m=d.getElementById('main');if(m){m.setAttribute('tabindex','-1');foc(m)}w.scrollTo(0,0)})}
+})();</script><!--/elder-ui-->
 </body>
 </html>
